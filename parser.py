@@ -8,6 +8,8 @@ import openpyxl
 from base_parser import (
     HEADERS,
     DAYS_ORDER,
+    TEACHER_PATTERN,
+    extract_teachers,
     get_latest_xlsx_url as base_get_latest_xlsx_url,
     download_file,
     compute_semester_string,
@@ -145,8 +147,6 @@ def parse_lesson_text(txt):
     sub_cleans = [s.strip() for s in clean.split(";") if s.strip()]
     subgroups = []
     
-    teacher_pattern = r"[А-ЯЁ][а-яё]+(?:-[А-ЯЁ][а-яё]+)?\s+[А-ЯЁ]\.(?:\s*[А-ЯЁ]\.?)?"
-
     for sub in sub_cleans:
         building = ""
         room = ""
@@ -182,7 +182,7 @@ def parse_lesson_text(txt):
                     room = candidate
 
         # 3. Teachers
-        teachers = re.findall(teacher_pattern, sub)
+        teachers = extract_teachers(sub)
         room_list = [r.strip() for r in re.split(r'[,/]', room) if r.strip()] if room else []
 
         if len(teachers) > 1 and len(room_list) > 1 and len(teachers) == len(room_list):
@@ -232,7 +232,7 @@ def parse_lesson_text(txt):
         if idx != -1:
             subject = subject[:idx]
     
-    all_teachers = re.findall(teacher_pattern, clean)
+    all_teachers = re.findall(TEACHER_PATTERN, clean)
     for t in all_teachers:
         subject = subject.replace(t, "")
     

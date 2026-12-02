@@ -142,8 +142,12 @@ def download_file(url, local_path, headers=HEADERS, retries=3):
                 time.sleep(2)
     return False
 
+def normalize_teacher_initials(names):
+    """Canonicalize paired initials in an extracted teacher or comma-separated list."""
+    return re.sub(r'\b([А-ЯЁ])\.\s*([А-ЯЁ])\.?(?=\s*(?:,|$))', r'\1.\2.', names)
+
 def extract_teachers(text):
-    return re.findall(TEACHER_PATTERN, text)
+    return [normalize_teacher_initials(name) for name in re.findall(TEACHER_PATTERN, text)]
 
 def extract_url(text):
     url_match = re.search(r"https?://[^\s,\);]+", text)
@@ -171,7 +175,7 @@ def preserve_lesson_ids(database, previous):
             lesson.get("timeStart"),
             lesson.get("timeEnd"),
             lesson.get("subject"),
-            lesson.get("teacher"),
+            normalize_teacher_initials(lesson.get("teacher") or ""),
             lesson.get("room")
         )
 

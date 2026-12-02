@@ -2,6 +2,13 @@ import unittest
 from parser import extract_explicit_weeks, parse_lesson_text
 
 class IvmiitWeeksTests(unittest.TestCase):
+    def test_initials_have_one_spelling_without_changing_lesson_text(self):
+        for initials in ("Т.Т", "Т.Т.", "Т. Т", "Т. Т."):
+            text = f"Математический анализ. Нгуен {initials}, ауд. 409 (Кремл.35)"
+            lesson, = parse_lesson_text(text)
+            self.assertEqual(lesson["teacher"], "Нгуен Т.Т.")
+            self.assertEqual(lesson["subject"], "Математический анализ")
+
     def test_composite_week_ranges(self):
         text = '(1-9, 11-18 нед.) Иностранный язык. Еремеева Г.Р. ауд. 312 (Кремл. 35)'
         weeks = extract_explicit_weeks(text)

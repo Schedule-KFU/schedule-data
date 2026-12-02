@@ -19,6 +19,23 @@ from base_parser import (
 PHYSICS_URL = "https://kpfu.ru/physics/raspisanie-zanyatij"
 OUTPUT_FILE = "schedule_physics.json"
 
+LESSON_TIME_RANGE = re.compile(
+    r'(?<![\d.:])([01]?\d|2[0-3])[.:]([0-5]\d)\s*[-–—]\s*'
+    r'([01]?\d|2[0-3])[.:]([0-5]\d)(?!\d|[.:]\d)'
+)
+
+def lesson_times(lesson, row_start, row_end):
+    """Use the interval printed in a PE lesson, scoped to this lesson's text."""
+    subject = lesson.get("subject", "").lower()
+    if "культур" in subject and ("физ" in subject or "спорт" in subject):
+        match = LESSON_TIME_RANGE.search(lesson.get("rawText", ""))
+        if match:
+            h1, m1, h2, m2 = match.groups()
+            start, end = f"{int(h1):02d}:{m1}", f"{int(h2):02d}:{m2}"
+            if start < end:
+                return start, end
+    return row_start, row_end
+
 def preserve_physics_lesson_ids(database, previous):
     """Keep IDs for unchanged lessons when newly parsed rows alter their order."""
     def entries(data):
@@ -29,7 +46,7 @@ def preserve_physics_lesson_ids(database, previous):
 
     def key(group, day, lesson):
         return (group.get("id", group.get("group")), day.get("dayIndex"),
-                lesson.get("timeStart"), lesson.get("timeEnd"), lesson.get("subject"),
+                *lesson_times(lesson, lesson.get("timeStart"), lesson.get("timeEnd")), lesson.get("subject"),
                 lesson.get("teacher"), lesson.get("room"))
 
     old_ids = defaultdict(deque)
@@ -301,7 +318,7 @@ def clean_subject(raw_text, raw_teachers, room):
     
     # 3. Strip URLs, times, weeks
     s = re.sub(r'https?://\S+', ' ', s)
-    s = re.sub(r'\b\d{1,2}[.:]\d{2}\s*-\s*\d{1,2}[.:]\d{2}\b', ' ', s)
+    s = LESSON_TIME_RANGE.sub(' ', s)
     s = re.sub(r'(?:с\s+)?\b\d{1,2}(?:\s*-\s*\d{1,2})?(?:\s*,\s*\d{1,2}(?:\s*-\s*\d{1,2})?)*\s*н\.?', ' ', s, flags=re.I)
     s = re.sub(r'\bс\s+\d{1,2}\s*н\.?', ' ', s, flags=re.I)
     
@@ -758,7 +775,9 @@ def parse_schedule_xlsx(file_path, source_url):
                     continue
 
                 for p in parsed_list:
-                    key = f"{g['col']}_{cur_day_idx}_{cur_time}_{p['subject']}_{p['weekStart']}_{p['weekEnd']}_{p['weekType']}_{p['teacher']}_{p['room']}"
+                    start, end = lesson_times(p, cur_start, cur_end)
+                    time = f"{start}-{end}"
+                    key = f"{g['col']}_{cur_day_idx}_{time}_{p['subject']}_{p['weekStart']}_{p['weekEnd']}_{p['weekType']}_{p['teacher']}_{p['room']}"
                     if key in seen_keys:
                         continue
                     seen_keys.add(key)
@@ -777,9 +796,9 @@ def parse_schedule_xlsx(file_path, source_url):
                         "weekType": p["weekType"],
                         "weekStart": p["weekStart"],
                         "weekEnd": p["weekEnd"],
-                        "time": cur_time,
-                        "timeStart": cur_start,
-                        "timeEnd": cur_end
+                        "time": time,
+                        "timeStart": start,
+                        "timeEnd": end
                     }
                     if p.get("weeks") is not None:
                         lesson["weeks"] = p["weeks"]

@@ -7,6 +7,20 @@ from parser_physics import extract_weeks, extract_explicit_weeks, parse_physics_
 
 
 class PhysicsCellTests(unittest.TestCase):
+    def test_pe_uses_its_own_valid_clock_range(self):
+        from parser_physics import lesson_times
+        slot = ("08:30", "10:00")
+        for raw, expected in (
+            ("Физическая культура и спорт КСК УНИКС 08.00 - 09.30", ("08:00", "09:30")),
+            ("Элективные курсы по фиической культуре и спорту 12:00–13:30", ("12:00", "13:30")),
+            ("Физическая культура и спорт 14.00—15.30", ("14:00", "15:30")),
+            ("Физическая культура и спорт", slot),
+            ("Физическая культура и спорт 08.70 - 09.30", slot),
+            ("Оптика 12.00-13.30", slot),
+        ):
+            lesson, = parse_physics_cell(raw)
+            self.assertEqual(lesson_times(lesson, *slot), expected)
+
     def test_subject_with_capitalized_second_word_is_not_mistaken_for_teacher(self):
         lessons = parse_physics_cell("История России (пр)\nИбрагимов Р.Р.\n5-15н, 809")
         self.assertEqual(lessons[0]["subject"], "История России")

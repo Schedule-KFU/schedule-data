@@ -10,7 +10,7 @@
     "academicWeeksCount": 18,
     "weekParityRule": "odd_first"
   },
-  "updatedAt": "2026-11-21T00:40:08Z",
+  "updatedAt": "2026-12-02T10:30:53Z",
   "sourceUrl": "http://kpfu.ru/portal/docs/F_1547660522/Raspisanie.zanyatij.na.osennij.semestr_2026_2027_20.11.xlsx",
   "groups": [
     {
@@ -141,9 +141,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "08:30-10:00",
-              "timeStart": "08:30",
-              "timeEnd": "10:00"
+              "time": "08:00-09:30",
+              "timeStart": "08:00",
+              "timeEnd": "09:30"
             },
             {
               "id": "06-601-54",
@@ -459,9 +459,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "08:30-10:00",
-              "timeStart": "08:30",
-              "timeEnd": "10:00"
+              "time": "08:00-09:30",
+              "timeStart": "08:00",
+              "timeEnd": "09:30"
             },
             {
               "id": "06-601-216",
@@ -793,9 +793,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "08:30-10:00",
-              "timeStart": "08:30",
-              "timeEnd": "10:00"
+              "time": "08:00-09:30",
+              "timeStart": "08:00",
+              "timeEnd": "09:30"
             },
             {
               "id": "06-602-55",
@@ -1032,9 +1032,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "08:30-10:00",
-              "timeStart": "08:30",
-              "timeEnd": "10:00"
+              "time": "08:00-09:30",
+              "timeStart": "08:00",
+              "timeEnd": "09:30"
             },
             {
               "id": "06-602-218",
@@ -1282,9 +1282,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "08:30-10:00",
-              "timeStart": "08:30",
-              "timeEnd": "10:00"
+              "time": "08:00-09:30",
+              "timeStart": "08:00",
+              "timeEnd": "09:30"
             },
             {
               "id": "06-611-56",
@@ -1548,9 +1548,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "08:30-10:00",
-              "timeStart": "08:30",
-              "timeEnd": "10:00"
+              "time": "08:00-09:30",
+              "timeStart": "08:00",
+              "timeEnd": "09:30"
             },
             {
               "id": "06-611-219",
@@ -1852,9 +1852,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "08:30-10:00",
-              "timeStart": "08:30",
-              "timeEnd": "10:00"
+              "time": "08:00-09:30",
+              "timeStart": "08:00",
+              "timeEnd": "09:30"
             },
             {
               "id": "06-621-57",
@@ -2145,9 +2145,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "08:30-10:00",
-              "timeStart": "08:30",
-              "timeEnd": "10:00"
+              "time": "08:00-09:30",
+              "timeStart": "08:00",
+              "timeEnd": "09:30"
             },
             {
               "id": "06-621-220",
@@ -2287,9 +2287,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "08:30-10:00",
-              "timeStart": "08:30",
-              "timeEnd": "10:00"
+              "time": "08:00-09:30",
+              "timeStart": "08:00",
+              "timeEnd": "09:30"
             },
             {
               "id": "06-631-58",
@@ -2543,9 +2543,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "08:30-10:00",
-              "timeStart": "08:30",
-              "timeEnd": "10:00"
+              "time": "08:00-09:30",
+              "timeStart": "08:00",
+              "timeEnd": "09:30"
             },
             {
               "id": "06-631-222",
@@ -2773,9 +2773,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "08:30-10:00",
-              "timeStart": "08:30",
-              "timeEnd": "10:00"
+              "time": "08:00-09:30",
+              "timeStart": "08:00",
+              "timeEnd": "09:30"
             },
             {
               "id": "06-632-59",
@@ -3029,9 +3029,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "08:30-10:00",
-              "timeStart": "08:30",
-              "timeEnd": "10:00"
+              "time": "08:00-09:30",
+              "timeStart": "08:00",
+              "timeEnd": "09:30"
             },
             {
               "id": "06-632-225",
@@ -3313,9 +3313,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "08:30-10:00",
-              "timeStart": "08:30",
-              "timeEnd": "10:00"
+              "time": "08:00-09:30",
+              "timeStart": "08:00",
+              "timeEnd": "09:30"
             },
             {
               "id": "06-645-60",
@@ -3620,9 +3620,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "08:30-10:00",
-              "timeStart": "08:30",
-              "timeEnd": "10:00"
+              "time": "08:00-09:30",
+              "timeStart": "08:00",
+              "timeEnd": "09:30"
             },
             {
               "id": "06-645-238",
@@ -3799,9 +3799,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "08:30-10:00",
-              "timeStart": "08:30",
-              "timeEnd": "10:00"
+              "time": "08:00-09:30",
+              "timeStart": "08:00",
+              "timeEnd": "09:30"
             },
             {
               "id": "06-651-61",
@@ -4072,9 +4072,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "08:30-10:00",
-              "timeStart": "08:30",
-              "timeEnd": "10:00"
+              "time": "08:00-09:30",
+              "timeStart": "08:00",
+              "timeEnd": "09:30"
             },
             {
               "id": "06-651-228",
@@ -4271,9 +4271,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "08:30-10:00",
-              "timeStart": "08:30",
-              "timeEnd": "10:00"
+              "time": "08:00-09:30",
+              "timeStart": "08:00",
+              "timeEnd": "09:30"
             },
             {
               "id": "06-652-62",
@@ -4578,9 +4578,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "08:30-10:00",
-              "timeStart": "08:30",
-              "timeEnd": "10:00"
+              "time": "08:00-09:30",
+              "timeStart": "08:00",
+              "timeEnd": "09:30"
             },
             {
               "id": "06-652-229",
@@ -4811,9 +4811,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "08:30-10:00",
-              "timeStart": "08:30",
-              "timeEnd": "10:00"
+              "time": "08:00-09:30",
+              "timeStart": "08:00",
+              "timeEnd": "09:30"
             },
             {
               "id": "06-661-63",
@@ -5050,9 +5050,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "08:30-10:00",
-              "timeStart": "08:30",
-              "timeEnd": "10:00"
+              "time": "08:00-09:30",
+              "timeStart": "08:00",
+              "timeEnd": "09:30"
             },
             {
               "id": "06-661-230",
@@ -5266,9 +5266,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "08:30-10:00",
-              "timeStart": "08:30",
-              "timeEnd": "10:00"
+              "time": "08:00-09:30",
+              "timeStart": "08:00",
+              "timeEnd": "09:30"
             },
             {
               "id": "06-691-64",
@@ -5592,9 +5592,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "08:30-10:00",
-              "timeStart": "08:30",
-              "timeEnd": "10:00"
+              "time": "08:00-09:30",
+              "timeStart": "08:00",
+              "timeEnd": "09:30"
             },
             {
               "id": "06-691-231",
@@ -5734,9 +5734,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "12:10-13:40",
-              "timeStart": "12:10",
-              "timeEnd": "13:40"
+              "time": "12:00-13:30",
+              "timeStart": "12:00",
+              "timeEnd": "13:30"
             },
             {
               "id": "06-501-327",
@@ -6057,9 +6057,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "12:10-13:40",
-              "timeStart": "12:10",
-              "timeEnd": "13:40"
+              "time": "12:00-13:30",
+              "timeStart": "12:00",
+              "timeEnd": "13:30"
             },
             {
               "id": "06-501-493",
@@ -6364,9 +6364,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "12:10-13:40",
-              "timeStart": "12:10",
-              "timeEnd": "13:40"
+              "time": "12:00-13:30",
+              "timeStart": "12:00",
+              "timeEnd": "13:30"
             },
             {
               "id": "06-502-328",
@@ -6620,9 +6620,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "12:10-13:40",
-              "timeStart": "12:10",
-              "timeEnd": "13:40"
+              "time": "12:00-13:30",
+              "timeStart": "12:00",
+              "timeEnd": "13:30"
             },
             {
               "id": "06-502-494",
@@ -6921,9 +6921,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "12:10-13:40",
-              "timeStart": "12:10",
-              "timeEnd": "13:40"
+              "time": "12:00-13:30",
+              "timeStart": "12:00",
+              "timeEnd": "13:30"
             },
             {
               "id": "06-511-329",
@@ -7208,9 +7208,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "12:10-13:40",
-              "timeStart": "12:10",
-              "timeEnd": "13:40"
+              "time": "12:00-13:30",
+              "timeStart": "12:00",
+              "timeEnd": "13:30"
             },
             {
               "id": "06-511-495",
@@ -7573,9 +7573,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "12:10-13:40",
-              "timeStart": "12:10",
-              "timeEnd": "13:40"
+              "time": "12:00-13:30",
+              "timeStart": "12:00",
+              "timeEnd": "13:30"
             },
             {
               "id": "06-521-330",
@@ -7826,9 +7826,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "12:10-13:40",
-              "timeStart": "12:10",
-              "timeEnd": "13:40"
+              "time": "12:00-13:30",
+              "timeStart": "12:00",
+              "timeEnd": "13:30"
             },
             {
               "id": "06-521-496",
@@ -8124,9 +8124,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "12:10-13:40",
-              "timeStart": "12:10",
-              "timeEnd": "13:40"
+              "time": "12:00-13:30",
+              "timeStart": "12:00",
+              "timeEnd": "13:30"
             },
             {
               "id": "06-531-332",
@@ -8346,9 +8346,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "12:10-13:40",
-              "timeStart": "12:10",
-              "timeEnd": "13:40"
+              "time": "12:00-13:30",
+              "timeStart": "12:00",
+              "timeEnd": "13:30"
             },
             {
               "id": "06-531-497",
@@ -8596,9 +8596,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "12:10-13:40",
-              "timeStart": "12:10",
-              "timeEnd": "13:40"
+              "time": "12:00-13:30",
+              "timeStart": "12:00",
+              "timeEnd": "13:30"
             },
             {
               "id": "06-532-333",
@@ -8818,9 +8818,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "12:10-13:40",
-              "timeStart": "12:10",
-              "timeEnd": "13:40"
+              "time": "12:00-13:30",
+              "timeStart": "12:00",
+              "timeEnd": "13:30"
             },
             {
               "id": "06-532-498",
@@ -9068,9 +9068,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "12:10-13:40",
-              "timeStart": "12:10",
-              "timeEnd": "13:40"
+              "time": "12:00-13:30",
+              "timeStart": "12:00",
+              "timeEnd": "13:30"
             }
           ]
         },
@@ -9290,9 +9290,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "12:10-13:40",
-              "timeStart": "12:10",
-              "timeEnd": "13:40"
+              "time": "12:00-13:30",
+              "timeStart": "12:00",
+              "timeEnd": "13:30"
             }
           ]
         },
@@ -9489,9 +9489,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "12:10-13:40",
-              "timeStart": "12:10",
-              "timeEnd": "13:40"
+              "time": "12:00-13:30",
+              "timeStart": "12:00",
+              "timeEnd": "13:30"
             },
             {
               "id": "06-551-344",
@@ -9796,9 +9796,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "12:10-13:40",
-              "timeStart": "12:10",
-              "timeEnd": "13:40"
+              "time": "12:00-13:30",
+              "timeStart": "12:00",
+              "timeEnd": "13:30"
             },
             {
               "id": "06-551-499",
@@ -10063,9 +10063,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "12:10-13:40",
-              "timeStart": "12:10",
-              "timeEnd": "13:40"
+              "time": "12:00-13:30",
+              "timeStart": "12:00",
+              "timeEnd": "13:30"
             },
             {
               "id": "06-552-334",
@@ -10421,9 +10421,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "12:10-13:40",
-              "timeStart": "12:10",
-              "timeEnd": "13:40"
+              "time": "12:00-13:30",
+              "timeStart": "12:00",
+              "timeEnd": "13:30"
             },
             {
               "id": "06-552-500",
@@ -10688,9 +10688,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "12:10-13:40",
-              "timeStart": "12:10",
-              "timeEnd": "13:40"
+              "time": "12:00-13:30",
+              "timeStart": "12:00",
+              "timeEnd": "13:30"
             },
             {
               "id": "06-561-335",
@@ -10927,9 +10927,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "12:10-13:40",
-              "timeStart": "12:10",
-              "timeEnd": "13:40"
+              "time": "12:00-13:30",
+              "timeStart": "12:00",
+              "timeEnd": "13:30"
             }
           ]
         },
@@ -11205,9 +11205,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "12:10-13:40",
-              "timeStart": "12:10",
-              "timeEnd": "13:40"
+              "time": "12:00-13:30",
+              "timeStart": "12:00",
+              "timeEnd": "13:30"
             },
             {
               "id": "06-591-336",
@@ -11445,9 +11445,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "12:10-13:40",
-              "timeStart": "12:10",
-              "timeEnd": "13:40"
+              "time": "12:00-13:30",
+              "timeStart": "12:00",
+              "timeEnd": "13:30"
             }
           ]
         },
@@ -11608,9 +11608,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "12:10-13:40",
-              "timeStart": "12:10",
-              "timeEnd": "13:40"
+              "time": "12:00-13:30",
+              "timeStart": "12:00",
+              "timeEnd": "13:30"
             },
             {
               "id": "06-592-337",
@@ -11871,9 +11871,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "12:10-13:40",
-              "timeStart": "12:10",
-              "timeEnd": "13:40"
+              "time": "12:00-13:30",
+              "timeStart": "12:00",
+              "timeEnd": "13:30"
             }
           ]
         },
@@ -12070,9 +12070,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "13:50-15:20",
-              "timeStart": "13:50",
-              "timeEnd": "15:20"
+              "time": "14:00-15:30",
+              "timeStart": "14:00",
+              "timeEnd": "15:30"
             },
             {
               "id": "06-401-705",
@@ -12309,9 +12309,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "13:50-15:20",
-              "timeStart": "13:50",
-              "timeEnd": "15:20"
+              "time": "14:00-15:30",
+              "timeStart": "14:00",
+              "timeEnd": "15:30"
             }
           ]
         },
@@ -12544,9 +12544,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "13:50-15:20",
-              "timeStart": "13:50",
-              "timeEnd": "15:20"
+              "time": "14:00-15:30",
+              "timeStart": "14:00",
+              "timeEnd": "15:30"
             },
             {
               "id": "06-402-706",
@@ -12912,9 +12912,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "13:50-15:20",
-              "timeStart": "13:50",
-              "timeEnd": "15:20"
+              "time": "14:00-15:30",
+              "timeStart": "14:00",
+              "timeEnd": "15:30"
             },
             {
               "id": "06-402-859",
@@ -13247,9 +13247,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "13:50-15:20",
-              "timeStart": "13:50",
-              "timeEnd": "15:20"
+              "time": "14:00-15:30",
+              "timeStart": "14:00",
+              "timeEnd": "15:30"
             }
           ]
         },
@@ -13537,9 +13537,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "13:50-15:20",
-              "timeStart": "13:50",
-              "timeEnd": "15:20"
+              "time": "14:00-15:30",
+              "timeStart": "14:00",
+              "timeEnd": "15:30"
             }
           ]
         },
@@ -13827,9 +13827,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "13:50-15:20",
-              "timeStart": "13:50",
-              "timeEnd": "15:20"
+              "time": "14:00-15:30",
+              "timeStart": "14:00",
+              "timeEnd": "15:30"
             },
             {
               "id": "06-421-707",
@@ -14134,9 +14134,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "13:50-15:20",
-              "timeStart": "13:50",
-              "timeEnd": "15:20"
+              "time": "14:00-15:30",
+              "timeStart": "14:00",
+              "timeEnd": "15:30"
             }
           ]
         },
@@ -14446,9 +14446,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "13:50-15:20",
-              "timeStart": "13:50",
-              "timeEnd": "15:20"
+              "time": "14:00-15:30",
+              "timeStart": "14:00",
+              "timeEnd": "15:30"
             }
           ]
         },
@@ -14753,9 +14753,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "13:50-15:20",
-              "timeStart": "13:50",
-              "timeEnd": "15:20"
+              "time": "14:00-15:30",
+              "timeStart": "14:00",
+              "timeEnd": "15:30"
             }
           ]
         },
@@ -15020,9 +15020,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "13:50-15:20",
-              "timeStart": "13:50",
-              "timeEnd": "15:20"
+              "time": "14:00-15:30",
+              "timeStart": "14:00",
+              "timeEnd": "15:30"
             }
           ]
         },
@@ -15430,9 +15430,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "13:50-15:20",
-              "timeStart": "13:50",
-              "timeEnd": "15:20"
+              "time": "14:00-15:30",
+              "timeStart": "14:00",
+              "timeEnd": "15:30"
             },
             {
               "id": "06-445-861",
@@ -15657,9 +15657,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "13:50-15:20",
-              "timeStart": "13:50",
-              "timeEnd": "15:20"
+              "time": "14:00-15:30",
+              "timeStart": "14:00",
+              "timeEnd": "15:30"
             },
             {
               "id": "06-451-708",
@@ -15913,9 +15913,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "13:50-15:20",
-              "timeStart": "13:50",
-              "timeEnd": "15:20"
+              "time": "14:00-15:30",
+              "timeStart": "14:00",
+              "timeEnd": "15:30"
             }
           ]
         },
@@ -16180,9 +16180,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "13:50-15:20",
-              "timeStart": "13:50",
-              "timeEnd": "15:20"
+              "time": "14:00-15:30",
+              "timeStart": "14:00",
+              "timeEnd": "15:30"
             },
             {
               "id": "06-452-709",
@@ -16402,9 +16402,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "13:50-15:20",
-              "timeStart": "13:50",
-              "timeEnd": "15:20"
+              "time": "14:00-15:30",
+              "timeStart": "14:00",
+              "timeEnd": "15:30"
             }
           ]
         },
@@ -16742,9 +16742,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "13:50-15:20",
-              "timeStart": "13:50",
-              "timeEnd": "15:20"
+              "time": "14:00-15:30",
+              "timeStart": "14:00",
+              "timeEnd": "15:30"
             }
           ]
         },
@@ -16964,9 +16964,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "13:50-15:20",
-              "timeStart": "13:50",
-              "timeEnd": "15:20"
+              "time": "14:00-15:30",
+              "timeStart": "14:00",
+              "timeEnd": "15:30"
             },
             {
               "id": "06-461-1667",
@@ -17174,9 +17174,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "13:50-15:20",
-              "timeStart": "13:50",
-              "timeEnd": "15:20"
+              "time": "14:00-15:30",
+              "timeStart": "14:00",
+              "timeEnd": "15:30"
             }
           ]
         },
@@ -17434,9 +17434,9 @@
               "weekType": "all",
               "weekStart": 1,
               "weekEnd": 18,
-              "time": "13:50-15:20",
-              "timeStart": "13:50",
-              "timeEnd": "15:20"
+              "time": "14:00-15:30",
+              "timeStart": "14:00",
+              "timeEnd": "15:30"
             },
             {
               "id": "06-491-863",
