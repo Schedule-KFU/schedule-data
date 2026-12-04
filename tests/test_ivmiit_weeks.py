@@ -36,5 +36,26 @@ class IvmiitWeeksTests(unittest.TestCase):
         self.assertTrue(len(res) > 0)
         self.assertEqual(res[0]['weeks'], [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18])
 
+    def test_uniks_preserves_room_and_omits_sportcomplex(self):
+        regular, = parse_lesson_text(
+            '(10-18 нед.) Дискретная математика. Шарафулисламова Ч.М., Шахматный центр им.Карпова, ауд. 501 (УНИКС, ул. проф. Нужина, 2/27)'
+        )
+        self.assertEqual(regular['subject'], 'Дискретная математика')
+        self.assertEqual(regular['room'], '501')
+        self.assertEqual(regular['building'], 'УНИКС')
+        self.assertEqual(regular['type'], 'practice')
+
+        coworking, = parse_lesson_text(
+            'Управление IT-проектами. Гурьянова Е.О. ауд. Коворкинг, УНИКС конц.'
+        )
+        self.assertEqual(coworking['room'], 'Коворкинг')
+        self.assertEqual(coworking['building'], 'УНИКС')
+
+        pe, = parse_lesson_text(
+            'Элективные курсы по физической культуре и спорту. КСК КФУ ауд. УНИКС (Проф.Нужина 2/27). Занятие проводится 14.00-15.30.'
+        )
+        self.assertEqual(pe['room'], '')
+        self.assertEqual(pe['building'], 'УНИКС')
+
 if __name__ == '__main__':
     unittest.main()

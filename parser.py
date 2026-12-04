@@ -168,13 +168,11 @@ def parse_lesson_text(txt):
         room_pattern = r"(?:ауд\.?\s*)+(.*?)(?=\s*(?:\(?\s*[Кк]р(?:ем|ме)[л\.]*|\(?\s*[Сс]партаковская|\(?\s*УНИКС|\(?\s*[Нн]ужина|\s*\-\s*д\.|\s*\-\s*лек\.|\s*\-\s*лаб\.|\s*\-\s*пр\.|\;|\)|$))"
         r_match = re.search(room_pattern, sub, flags=re.IGNORECASE)
         if r_match:
-            r_str = r_match.group(1).strip(" ,.-;()\\t\\n")
-            if r_str:
+            r_str = r_match.group(1).strip(" ,.-;()\t\n")
+            if r_str and r_str.lower() not in ("уникс", "кск уникс", "кск кфу", "спорткомплекс"):
                 room = r_str
 
-        if building == "УНИКС" or "уникс" in sub.lower() or "спорткомплекс" in sub.lower():
-            room = "спорткомплекс"
-        elif not room and building:
+        if not room and building:
             f_match = re.search(r"\b(\d{3,4}[А-Яа-яA-Za-z]?)\b", sub)
             if f_match:
                 candidate = f_match.group(1).strip()
@@ -299,7 +297,7 @@ def parse_lesson_text(txt):
                         t_type = "lecture"
                     else:
                         t_type = "practice"
-                elif "спартак" in b_str.lower():
+                elif "спартак" in b_str.lower() or b_str == "УНИКС":
                     t_type = "practice"
             elif b_str == "УНИКС" or "спорт" in clean_low or "культур" in clean_low:
                 t_type = "practice"

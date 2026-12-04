@@ -75,8 +75,6 @@ def extract_ifmib_room_building(text):
         room = f'учеб. комната {m_uk.group(1)}'
     elif 'учеб.ком' in text.lower() or 'учеб. ком' in text.lower():
         room = 'учеб. комната'
-    elif 'бустан' in text.lower():
-        room = 'спорткомплекс'
 
     return room, building
 
