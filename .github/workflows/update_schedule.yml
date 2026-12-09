@@ -16,6 +16,8 @@ on:
           - ivmiit
           - physics
           - ifmib
+          - itis
+          - sessions_ivmiit
           - curriculum_ivmiit
           - curriculum_physics
           - curriculum_ifmib
@@ -69,15 +71,23 @@ jobs:
         if: github.event_name == 'schedule' || inputs.target == 'all' || inputs.target == 'curriculum_ifmib'
         run: python curriculum_parser_ifmib.py
 
+      - name: Run schedule parser (ITIS)
+        if: github.event_name == 'schedule' || inputs.target == 'all' || inputs.target == 'itis'
+        run: python parser_itis.py
+
+      - name: Run session parser (IVMIIT)
+        if: github.event_name == 'schedule' || inputs.target == 'all' || inputs.target == 'sessions_ivmiit'
+        run: python session_parser_ivmiit.py
+
       - name: Run unit tests
         run: python -m unittest discover tests
 
-      - name: Merge schedules (IVMIIT + Physics + IFMiB)
-        if: github.event_name == 'schedule' || inputs.target == 'all' || inputs.target == 'ivmiit' || inputs.target == 'physics' || inputs.target == 'ifmib'
+      - name: Merge schedules (IVMIIT + Physics + IFMiB + ITIS)
+        if: github.event_name == 'schedule' || inputs.target == 'all' || inputs.target == 'ivmiit' || inputs.target == 'physics' || inputs.target == 'ifmib' || inputs.target == 'itis'
         run: python merge_schedules.py
 
       - name: Validate merged schedule sanity
-        if: github.event_name == 'schedule' || inputs.target == 'all' || inputs.target == 'ivmiit' || inputs.target == 'physics' || inputs.target == 'ifmib'
+        if: github.event_name == 'schedule' || inputs.target == 'all' || inputs.target == 'ivmiit' || inputs.target == 'physics' || inputs.target == 'ifmib' || inputs.target == 'itis'
         run: |
           python -c "
           import json, sys
@@ -94,7 +104,8 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add schedule.json curriculum_ivmiit.json schedule_physics.json curriculum_physics.json schedule_ifmib.json curriculum_ifmib.json schedule_combined.json
+          git add schedule.json curriculum_ivmiit.json schedule_physics.json curriculum_physics.json schedule_ifmib.json curriculum_ifmib.json schedule_itis.json sessions_ivmiit.json schedule_combined.json
+          [ -f credits_ivmiit.json ] && git add credits_ivmiit.json || true
           if git diff --staged --quiet; then
             echo "No changes in schedule or curriculum."
           else

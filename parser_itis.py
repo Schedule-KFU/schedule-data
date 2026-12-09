@@ -79,9 +79,9 @@ def fetch_itis_group_options() -> list[dict]:
         is_master = group_code.startswith("11.")
         if m_course:
             course_num = m_course.group(1)
-            course = f"{course_num} курс (маг.)" if is_master else f"{course_num} курс"
+            course = f"{course_num} курс (магистратура)" if is_master else f"{course_num} курс"
         else:
-            course = "Магистратура" if is_master else ""
+            course = "1 курс (магистратура)" if is_master else ""
         major = "09.04.04 Программная инженерия" if is_master else "09.03.04 Программная инженерия"
 
         options.append({

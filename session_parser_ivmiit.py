@@ -407,7 +407,7 @@ def parse_ivmiit_session_workbook(
 
             course_label = current_course
             if ".04." in major and "маг" not in course_label.lower():
-                course_label = f"{course_label} (маг.)" if course_label else "Магистратура"
+                course_label = f"{course_label} (магистратура)" if course_label else "1 курс (магистратура)"
 
             link_raw = str(cell_val(max(1, header_row - 1), c) or "").strip()
             consult_link = link_raw if link_raw.startswith("http") else ""
