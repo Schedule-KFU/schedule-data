@@ -1,9 +1,10 @@
 # VPare KFU Data Provider
 
-Automated schedule provider and curriculum parser for:
-- **Institute of Computational Mathematics and Information Technologies (IVMIIT)**
-- **Institute of Physics**
-- **Institute of Fundamental Medicine and Biology (IFMiB)**
+Automated schedule provider, session parser, and curriculum parser for:
+- **Institute of Computational Mathematics and Information Technologies (IVMIIT)** (`09-xxx`)
+- **Institute of Physics** (`06-xxx`)
+- **Institute of Fundamental Medicine and Biology (IFMiB)** (`01-xxx`, `01.2-xxx`)
+- **Institute of Information Technology and Intelligent Systems (ITIS)** (`11-xxx`, `11.1-xxx`)
 at Kazan Federal University (KFU).
 
 ## API Endpoints
@@ -34,6 +35,20 @@ at Kazan Federal University (KFU).
 - **Raw GitHub Endpoint:**  
   `https://raw.githubusercontent.com/Schedule-KFU/schedule-data/main/schedule_ifmib.json`
 
+#### Institute of Information Technology and Intelligent Systems (ITIS):
+- **Full Schedule (GitHub Pages):**  
+  `https://schedule-kfu.github.io/schedule-data/schedule_itis.json`
+- **Raw GitHub Endpoint:**  
+  `https://raw.githubusercontent.com/Schedule-KFU/schedule-data/main/schedule_itis.json`
+
+### 🎓 Exam & Session Endpoints
+
+#### IVMIIT Exams & Consultations:
+- **Full Session Schedule (GitHub Pages):**  
+  `https://schedule-kfu.github.io/schedule-data/sessions_ivmiit.json`
+- **Raw GitHub Endpoint:**  
+  `https://raw.githubusercontent.com/Schedule-KFU/schedule-data/main/sessions_ivmiit.json`
+
 ### 📚 Curriculum Endpoints (Study Plans)
 
 #### IVMIIT:
@@ -48,6 +63,12 @@ at Kazan Federal University (KFU).
 - **Raw GitHub Endpoint:**  
   `https://raw.githubusercontent.com/Schedule-KFU/schedule-data/main/curriculum_physics.json`
 
+#### Institute of Fundamental Medicine and Biology (IFMiB):
+- **Full Curriculum (GitHub Pages):**  
+  `https://schedule-kfu.github.io/schedule-data/curriculum_ifmib.json`
+- **Raw GitHub Endpoint:**  
+  `https://raw.githubusercontent.com/Schedule-KFU/schedule-data/main/curriculum_ifmib.json`
+
 ## Automated Updates
 
 The schedule and curriculum plans are automatically updated twice daily (06:00 and 22:00 MSK / UTC+3) directly from `kpfu.ru` via GitHub Actions.
@@ -60,8 +81,10 @@ This section describes the structure of `schedule.json` and `schedule_physics.js
 
 > [!NOTE]
 > **Institute Differences:**
-> - **IVMIIT:** Group identifiers follow the `09-xxx` format (e.g. `09-441`, `09-122`). Primary building: `Кремл. 35` (Second High-Rise Building).
+> - **IVMIIT:** Group identifiers follow the `09-xxx` format (e.g. `09-441`, `09-562`). Primary building: `Кремл. 35` (Second High-Rise Building). Exam session schedules are additionally published in `sessions_ivmiit.json` via `session_parser_ivmiit.py`.
 > - **Institute of Physics:** Group identifiers follow the `06-xxx` format (e.g. `06-401`, `06-601`, `06-502`). Primary building: `Кремл. 16А` (Physics Building). Teacher-training tracks also attend classes at `Межлаука 1`, and astronomy sessions take place at `Астрономическая 18` (Observatory).
+> - **IFMiB:** Group identifiers follow the `01-xxx` / `01.2-xxx` format. Parsed via `parser_ifmib.py`.
+> - **ITIS:** Group identifiers follow the `11-xxx` (Bachelor) and `11.1-xxx` (Master) formats. Parsed directly from the official KFU portal (`p_faculty=6895`) via `parser_itis.py`; primary building: `Кремл. 35`.
 
 ### Root Object
 ```json
@@ -370,3 +393,52 @@ if (discipline) {
   console.log(`${lesson.subject}: assessment method -> ${controlType}`);
 }
 ```
+
+---
+
+## Session Schedule Data Structure (`sessions_ivmiit.json`)
+
+Published by `session_parser_ivmiit.py` and consumed automatically by the Apple, Android, and Windows clients (matching the shared `SessionDatabase` contract):
+
+```json
+{
+  "version": 1,
+  "kind": "exams",
+  "sourceFile": "Raspisanie_zimnei__sessii_2026_2027_uch_g_1_sem_ot_08_12_2026_.xlsx",
+  "sourceUrl": "https://kpfu.ru/portal/docs/.../Raspisanie_zimnei__sessii_....xlsx",
+  "updatedAt": "2026-12-09T20:18:13Z",
+  "academicYear": "2026/2027",
+  "semester": "1 семестр 2026/2027",
+  "groups": [
+    {
+      "id": "09-562",
+      "group": "09-562",
+      "course": "2 курс",
+      "major": "ИНФОРМАЦИОННЫЕ СИСТЕМЫ И ТЕХНОЛОГИИ (09.03.02)",
+      "events": [
+        {
+          "id": "a1b2c3d4e5f60718",
+          "kind": "exam",
+          "date": "2027-01-09",
+          "dateLabel": "9 января (суббота)",
+          "time": "15:00–18:00",
+          "timeStart": "15:00",
+          "timeEnd": "18:00",
+          "subject": "Дискретная математика",
+          "teacher": "Калимуллин И.Ш.",
+          "room": "905",
+          "building": "Кремл. 35",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "..."
+        }
+      ]
+    }
+  ]
+}
+```
+
+- **`kind`**: `"exams"` or `"credits"` (root), and `"exam"`, `"consultation"`, `"credit"`, or `"diff_credit"` (per event).
+- **`date`**: ISO calendar date (`YYYY-MM-DD`) in Kazan time (`Europe/Kazan`).
+
