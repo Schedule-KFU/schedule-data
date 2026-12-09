@@ -10,6 +10,7 @@ INSTITUTES = [
     ("schedule.json", "IVMIIT"),
     ("schedule_physics.json", "Physics"),
     ("schedule_ifmib.json", "IFMiB"),
+    ("schedule_itis.json", "ITIS"),
 ]
 
 def merge_schedules():

@@ -13,7 +13,8 @@ from base_parser import (
     get_latest_xlsx_url as base_get_latest_xlsx_url,
     download_file,
     compute_semester_string,
-    compute_semester_meta
+    compute_semester_meta,
+    is_calendar_year
 )
 
 PHYSICS_URL = "https://kpfu.ru/physics/raspisanie-zanyatij"
@@ -192,7 +193,7 @@ def extract_room(text):
 
     # 4. Multi-digit rooms or single digit + letter
     m_multi = re.findall(r'\b([0-9]{3,4}[а-мА-Мо-яО-Яa-zA-Z]?|[1-9][а-мА-Мо-яО-Яa-zA-Z])\b', cleaned)
-    valid_rooms = [r for r in m_multi if r not in ["2024", "2025", "2026", "2027", "2028"]]
+    valid_rooms = [r for r in m_multi if not is_calendar_year(r)]
     if valid_rooms:
         res = ", ".join(valid_rooms)
         if lyaf_room:
@@ -417,7 +418,7 @@ def expand_colon_line(line):
     base_subj = m.group(1).strip()
     rest = m.group(2).strip()
     
-    if not re.search(r'(?:с\s+)?\d+.*(?:н|нед).*-(?:\s*лек|\s*л\b|\s*пр|\s*лаб|\s*вся)', rest, re.I):
+    if not re.search(r'(?:с\s+)?\d{1,2}[^;\n]{0,40}(?:н|нед)[^;\n]{0,80}-(?:\s*лек|\s*л\b|\s*пр|\s*лаб|\s*вся)', rest, re.I):
         return [line]
         
     parts = [p.strip() for p in rest.split(';') if p.strip()]

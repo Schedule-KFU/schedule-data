@@ -14,6 +14,7 @@ from base_parser import (
     download_file,
     compute_semester_string,
     compute_semester_meta,
+    is_calendar_year,
     save_database_with_cache_check
 )
 
@@ -34,8 +35,11 @@ def split_cell_into_lesson_texts(text):
 
 def extract_explicit_weeks(text):
     """Return an exact list of weeks when the text specifies a discontinuous set or comma-separated list of weeks."""
+    if not text or "н" not in text.lower():
+        return None
     found = set()
-    pattern = r'(\d{1,2}(?:\s*[-–]\s*\d{1,2})?(?:\s*(?:,|;|\.|\s)\s*(?:с\s+)?\d{1,2}(?:\s*[-–]\s*\d{1,2})?)*)\s*н(?:ед(?:ел[яьиь]*)?)?\.?'
+    # Non-overlapping separator alternation + bounded repeat prevents ReDoS backtracking.
+    pattern = r'(\d{1,2}(?:[ \t]*[-–][ \t]*\d{1,2})?(?:(?:[ \t]*[,;.][ \t]*|[ \t]+)(?:с[ \t]+)?\d{1,2}(?:[ \t]*[-–][ \t]*\d{1,2})?){0,24})[ \t]*н(?:ед(?:ел[яьиь]*)?)?\.?'
     for match in re.finditer(pattern, text, re.I):
         raw_parts = re.split(r'[,;]|\s+и\s+', match.group(1))
         for part in raw_parts:
@@ -176,7 +180,7 @@ def parse_lesson_text(txt):
             f_match = re.search(r"\b(\d{3,4}[А-Яа-яA-Za-z]?)\b", sub)
             if f_match:
                 candidate = f_match.group(1).strip()
-                if candidate not in ["2024", "2025", "2026", "2027"]:
+                if not is_calendar_year(candidate):
                     room = candidate
 
         # 3. Teachers

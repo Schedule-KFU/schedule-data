@@ -133,26 +133,15 @@ def split_multiteacher_chunk(chunk):
 
 def get_ifmib_xlsx_urls(retries=3):
     """Scrape the IFMiB schedule page to dynamically discover active 1-3 course XLSX URLs."""
-    html = ""
-    for attempt in range(retries):
-        try:
-            if requests is not None:
-                resp = requests.get(IFMIB_SCHEDULE_URL, headers=HEADERS, timeout=35)
-                resp.encoding = "windows-1251"
-                html = resp.text
-            else:
-                import urllib.request
-                req = urllib.request.Request(IFMIB_SCHEDULE_URL, headers=HEADERS)
-                with urllib.request.urlopen(req, timeout=35) as resp:
-                    html = resp.read().decode("windows-1251", errors="replace")
-            if html:
-                break
-        except Exception as e:
-            print(f"[Warning] Attempt {attempt+1}/{retries} to fetch {IFMIB_SCHEDULE_URL} failed: {e}", file=sys.stderr)
-            if attempt < retries - 1:
-                import time
-                time.sleep(2)
+    from base_parser import safe_http_get, validate_kfu_url
 
+    try:
+        raw_bytes, final_url = safe_http_get(IFMIB_SCHEDULE_URL, headers=HEADERS, timeout=35, retries=retries)
+    except Exception as e:
+        print(f"[Warning] Failed to fetch {IFMIB_SCHEDULE_URL}: {e}", file=sys.stderr)
+        return []
+
+    html = raw_bytes.decode("windows-1251", errors="replace")
     if not html:
         return []
 
@@ -166,22 +155,27 @@ def get_ifmib_xlsx_urls(retries=3):
         text_low = text.lower()
 
         if 'ias_utils.file_download' in href and href_low.endswith('.xlsx'):
+            try:
+                safe_url = validate_kfu_url(href, base_url=final_url)
+            except ValueError as err:
+                print(f"[Security] Rejected non-KFU XLSX URL: {err}", file=sys.stderr)
+                continue
             if any(ex in href_low or ex in text_low for ex in ['dop', 'komiss', 'sessii', 'сесси', 'пересдач', 'lekcionnyj']):
                 continue
-            if href in seen_urls:
+            if safe_url in seen_urls:
                 continue
 
             m_kurs = re.search(r'\b([1-3])\s*(?:kurs|курс|course)\b', text_low) or re.search(r'([1-3])\.kurs', href_low)
             if m_kurs:
                 c_num = int(m_kurs.group(1))
                 is_angl = 'angl' in href_low or 'course' in text_low or 'англ' in text_low
-                seen_urls.add(href)
+                seen_urls.add(safe_url)
                 selected.append({
                     'courseNum': c_num,
                     'course': f'{c_num} курс',
                     'isAngl': is_angl,
                     'label': f'{c_num} курс' + (' (англ)' if is_angl else ''),
-                    'url': href
+                    'url': safe_url
                 })
 
     selected.sort(key=lambda x: (x['courseNum'], x['isAngl']))
@@ -665,30 +659,14 @@ def main():
 
     all_groups = []
     import io
+    from base_parser import safe_http_get, validate_xlsx_zip_bounds
     for it in url_items:
         print(f"Downloading and parsing {it['label']}...")
-        content = None
-        for attempt in range(3):
-            try:
-                if requests is not None:
-                    resp = requests.get(it['url'], headers=HEADERS, timeout=45)
-                    resp.raise_for_status()
-                    content = resp.content
-                else:
-                    import urllib.request
-                    req = urllib.request.Request(it['url'], headers=HEADERS)
-                    with urllib.request.urlopen(req, timeout=45) as resp:
-                        content = resp.read()
-                if content:
-                    break
-            except Exception as e:
-                print(f"[Warning] Download attempt {attempt+1}/3 failed for {it['label']}: {e}", file=sys.stderr)
-                if attempt < 2:
-                    import time
-                    time.sleep(2)
-
-        if not content:
-            print(f"Failed to download {it['label']}", file=sys.stderr)
+        try:
+            content, _ = safe_http_get(it['url'], headers=HEADERS, timeout=35, retries=3)
+            validate_xlsx_zip_bounds(content)
+        except Exception as e:
+            print(f"Failed to download/validate {it['label']}: {e}", file=sys.stderr)
             sys.exit(1)
 
         wb = openpyxl.load_workbook(io.BytesIO(content), data_only=True)

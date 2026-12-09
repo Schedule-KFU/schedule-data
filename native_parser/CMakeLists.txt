@@ -1,0 +1,42 @@
+cmake_minimum_required(VERSION 3.18)
+project(vpare_parser VERSION 1.0.0 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+# Link MSVC runtime statically (/MT) so vpare_parser.dll has zero VCRUNTIME140/MSVCP140 DLL dependencies.
+if(MSVC)
+    set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded")
+endif()
+
+option(VPARE_BUILD_SHARED "Build shared library (.so/.dll/.dylib)" ON)
+option(VPARE_BUILD_STATIC "Build static library (.a/.lib)" ON)
+option(VPARE_BUILD_CLI    "Build standalone offline CLI" ON)
+
+if(VPARE_BUILD_STATIC)
+    add_library(vpare_parser_static STATIC src/vpare_parser.cpp)
+    target_include_directories(vpare_parser_static PUBLIC include)
+    target_compile_definitions(vpare_parser_static PUBLIC VPARE_PARSER_STATIC)
+    if(MSVC)
+        target_compile_options(vpare_parser_static PRIVATE /W4 /utf-8)
+    else()
+        target_compile_options(vpare_parser_static PRIVATE -Wall -Wextra -O3)
+    endif()
+endif()
+
+if(VPARE_BUILD_SHARED)
+    add_library(vpare_parser SHARED src/vpare_parser.cpp)
+    target_include_directories(vpare_parser PUBLIC include)
+    target_compile_definitions(vpare_parser PRIVATE VPARE_PARSER_EXPORTS)
+    if(MSVC)
+        target_compile_options(vpare_parser PRIVATE /W4 /utf-8)
+    else()
+        target_compile_options(vpare_parser PRIVATE -Wall -Wextra -O3 -fvisibility=hidden)
+    endif()
+endif()
+
+if(VPARE_BUILD_CLI AND VPARE_BUILD_STATIC)
+    add_executable(vpare_parser_cli src/cli_main.cpp)
+    target_link_libraries(vpare_parser_cli PRIVATE vpare_parser_static)
+endif()

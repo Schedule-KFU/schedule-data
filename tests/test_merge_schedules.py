@@ -39,7 +39,12 @@ class MergeSchedulesTests(unittest.TestCase):
         self.assertEqual(self.output.read_text(encoding="utf-8"), "previous")
 
     def test_identical_merge_is_byte_identical(self):
-        for name, group in (("schedule.json", "09-1"), ("schedule_physics.json", "06-1"), ("schedule_ifmib.json", "01-1")):
+        for name, group in (
+            ("schedule.json", "09-1"),
+            ("schedule_physics.json", "06-1"),
+            ("schedule_ifmib.json", "01-1"),
+            ("schedule_itis.json", "11-601"),
+        ):
             self.write_source(name, group)
         merge_schedules.merge_schedules()
         previous = self.output.read_bytes()
@@ -47,7 +52,12 @@ class MergeSchedulesTests(unittest.TestCase):
         self.assertEqual(self.output.read_bytes(), previous)
 
     def test_large_drop_in_combined_output_is_rejected(self):
-        for name, group in (("schedule.json", "09-1"), ("schedule_physics.json", "06-1"), ("schedule_ifmib.json", "01-1")):
+        for name, group in (
+            ("schedule.json", "09-1"),
+            ("schedule_physics.json", "06-1"),
+            ("schedule_ifmib.json", "01-1"),
+            ("schedule_itis.json", "11-601"),
+        ):
             self.write_source(name, group)
         old = {"groups": [{"group": str(i), "days": [{"lessons": [{"id": str(i)}]}]} for i in range(10)]}
         self.output.write_text(json.dumps(old), encoding="utf-8")
@@ -57,7 +67,12 @@ class MergeSchedulesTests(unittest.TestCase):
         self.assertEqual(self.output.read_bytes(), previous)
 
     def test_mismatched_semesters_are_rejected(self):
-        for name, group in (("schedule.json", "09-1"), ("schedule_physics.json", "06-1"), ("schedule_ifmib.json", "01-1")):
+        for name, group in (
+            ("schedule.json", "09-1"),
+            ("schedule_physics.json", "06-1"),
+            ("schedule_ifmib.json", "01-1"),
+            ("schedule_itis.json", "11-601"),
+        ):
             self.write_source(name, group)
         source = self.root / "schedule_ifmib.json"
         data = json.loads(source.read_text(encoding="utf-8"))

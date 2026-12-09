@@ -1,16 +1,122 @@
 import sys
 import os
 import re
+import io
 import json
+import time
+import zipfile
 import tempfile
 from collections import defaultdict, deque
 from datetime import datetime, timezone, timedelta
+from urllib.parse import urljoin, urlparse, urlunparse
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 try:
     import requests
 except ImportError:
     requests = None
+
+ALLOWED_KFU_HOSTS = frozenset({"kpfu.ru", "www.kpfu.ru", "shelly.kpfu.ru"})
+MAX_DOWNLOAD_BYTES = 30 * 1024 * 1024  # 30 MB hard limit for KFU HTML/XLSX downloads
+MAX_XLSX_UNCOMPRESSED_BYTES = 64 * 1024 * 1024  # 64 MB zip-bomb guard
+
+
+def validate_kfu_url(url, base_url=None):
+    """Validate URL against strict KFU HTTPS host allowlist to prevent SSRF."""
+    if not url or not isinstance(url, str):
+        raise ValueError("Empty URL")
+    candidate = urljoin(base_url, url.strip()) if base_url else url.strip()
+    parsed = urlparse(candidate)
+    host = (parsed.hostname or "").lower()
+    if host not in ALLOWED_KFU_HOSTS:
+        raise ValueError(f"Disallowed host '{host}' in URL: {candidate}")
+    if parsed.scheme not in ("https", "http"):
+        raise ValueError(f"Disallowed URL scheme '{parsed.scheme}' in URL: {candidate}")
+    if parsed.username or parsed.password:
+        raise ValueError("Credentials in URL are not allowed")
+    # Upgrade http:// to https:// on allowlisted KFU hosts to prevent MITM downgrade.
+    if parsed.scheme == "http":
+        parsed = parsed._replace(scheme="https")
+        candidate = urlunparse(parsed)
+    return candidate
+
+
+def safe_http_get(url, headers=None, timeout=35, retries=3, max_bytes=MAX_DOWNLOAD_BYTES, max_redirects=5):
+    """Fetch an allowlisted KFU URL with redirect host validation, raise_for_status, backoff, and size cap."""
+    req_headers = headers or HEADERS
+    last_err = None
+    for attempt in range(retries):
+        try:
+            current_url = validate_kfu_url(url)
+            if requests is not None:
+                for _ in range(max_redirects + 1):
+                    with requests.get(
+                        current_url,
+                        headers=req_headers,
+                        timeout=timeout,
+                        allow_redirects=False,
+                        stream=True,
+                    ) as resp:
+                        if resp.status_code in (301, 302, 303, 307, 308):
+                            loc = resp.headers.get("Location")
+                            if not loc:
+                                raise ValueError(f"Redirect without Location from {current_url}")
+                            current_url = validate_kfu_url(loc, base_url=current_url)
+                            continue
+                        resp.raise_for_status()
+                        chunks = []
+                        total = 0
+                        for chunk in resp.iter_content(chunk_size=65536):
+                            if not chunk:
+                                continue
+                            total += len(chunk)
+                            if total > max_bytes:
+                                raise ValueError(f"Response from {current_url} exceeded {max_bytes} byte limit")
+                            chunks.append(chunk)
+                        return b"".join(chunks), current_url
+                raise ValueError(f"Too many redirects fetching {url}")
+            else:
+                import urllib.request
+
+                class _NoRedirect(urllib.request.HTTPRedirectHandler):
+                    def redirect_request(self, req, fp, code, msg, headers, newurl):
+                        return None
+
+                opener = urllib.request.build_opener(_NoRedirect())
+                for _ in range(max_redirects + 1):
+                    req = urllib.request.Request(current_url, headers=req_headers)
+                    try:
+                        with opener.open(req, timeout=timeout) as resp:
+                            data = resp.read(max_bytes + 1)
+                            if len(data) > max_bytes:
+                                raise ValueError(f"Response from {current_url} exceeded {max_bytes} byte limit")
+                            return data, current_url
+                    except urllib.error.HTTPError as http_err:
+                        if http_err.code in (301, 302, 303, 307, 308):
+                            loc = http_err.headers.get("Location")
+                            if not loc:
+                                raise
+                            current_url = validate_kfu_url(loc, base_url=current_url)
+                            continue
+                        raise
+                raise ValueError(f"Too many redirects fetching {url}")
+        except Exception as e:
+            last_err = e
+            print(f"[Warning] Attempt {attempt+1}/{retries} to fetch {url} failed: {e}", file=sys.stderr)
+            if attempt < retries - 1:
+                time.sleep(2 * (attempt + 1))
+    raise RuntimeError(f"Failed to fetch {url} after {retries} attempts: {last_err}")
+
+
+def validate_xlsx_zip_bounds(raw_bytes, max_uncompressed=MAX_XLSX_UNCOMPRESSED_BYTES):
+    """Verify ZIP decompressed size bounds before handing untrusted XLSX bytes to openpyxl."""
+    with zipfile.ZipFile(io.BytesIO(raw_bytes)) as zf:
+        total = 0
+        for info in zf.infolist():
+            total += info.file_size
+            if total > max_uncompressed:
+                raise ValueError(f"XLSX archive uncompressed size ({total} B) exceeds safety limit ({max_uncompressed} B)")
+    return True
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
@@ -78,28 +184,24 @@ def get_latest_xlsx_url(web_url, headers=HEADERS, exclude_keywords=None, retries
     if exclude_keywords is None:
         exclude_keywords = ["peresdach", "sessii", "zachet", "komissij", "zachislenie", "praktik", "dop"]
 
-    html = ""
-    for attempt in range(retries):
-        try:
-            if requests is not None:
-                resp = requests.get(web_url, headers=headers, timeout=35)
-                resp.encoding = resp.apparent_encoding
-                html = resp.text
-            else:
-                import urllib.request
-                req = urllib.request.Request(web_url, headers=headers)
-                with urllib.request.urlopen(req, timeout=35) as resp:
-                    html = resp.read().decode("utf-8", errors="ignore")
-            if html:
-                break
-        except Exception as e:
-            print(f"[Warning] Attempt {attempt+1}/{retries} to fetch {web_url} failed: {e}", file=sys.stderr)
-            if attempt < retries - 1:
-                import time
-                time.sleep(2)
+    try:
+        raw_bytes, final_url = safe_http_get(web_url, headers=headers, timeout=35, retries=retries)
+    except Exception as e:
+        print(f"[Warning] Failed to fetch schedule index {web_url}: {e}", file=sys.stderr)
+        return None
+
+    html = raw_bytes.decode("windows-1251", errors="replace")
+    if "charset=utf-8" in html[:2048].lower():
+        html = raw_bytes.decode("utf-8", errors="replace")
 
     pattern = r'href=["\'](https?://kpfu\.ru/portal/docs/[^"\']*?\.xlsx)["\']'
-    matches = re.findall(pattern, html, flags=re.IGNORECASE)
+    raw_matches = re.findall(pattern, html, flags=re.IGNORECASE)
+    matches = []
+    for m in raw_matches:
+        try:
+            matches.append(validate_kfu_url(m, base_url=final_url))
+        except ValueError:
+            continue
 
     for m in matches:
         m_low = m.lower()
@@ -121,26 +223,16 @@ def get_latest_xlsx_url(web_url, headers=HEADERS, exclude_keywords=None, retries
     return None
 
 def download_file(url, local_path, headers=HEADERS, retries=3):
-    for attempt in range(retries):
-        try:
-            if requests is not None:
-                r = requests.get(url, headers=headers, timeout=45)
-                r.raise_for_status()
-                with open(local_path, "wb") as f:
-                    f.write(r.content)
-            else:
-                import urllib.request
-                req = urllib.request.Request(url, headers=headers)
-                with urllib.request.urlopen(req, timeout=45) as resp:
-                    with open(local_path, "wb") as f:
-                        f.write(resp.read())
-            return True
-        except Exception as e:
-            print(f"[Warning] Download attempt {attempt+1}/{retries} failed: {e}", file=sys.stderr)
-            if attempt < retries - 1:
-                import time
-                time.sleep(2)
-    return False
+    try:
+        raw_bytes, _ = safe_http_get(url, headers=headers, timeout=35, retries=retries)
+        if local_path.lower().endswith(".xlsx"):
+            validate_xlsx_zip_bounds(raw_bytes)
+        with open(local_path, "wb") as f:
+            f.write(raw_bytes)
+        return True
+    except Exception as e:
+        print(f"[Warning] Download failed for {url}: {e}", file=sys.stderr)
+        return False
 
 def normalize_teacher_initials(names):
     """Canonicalize paired initials in an extracted teacher or comma-separated list."""
@@ -250,3 +342,12 @@ def save_database_with_cache_check(db, output_file):
 
     total_lessons = sum(len(d['lessons']) for g in db['groups'] for d in g['days'])
     print(f"Success! Saved {len(db['groups'])} groups and {total_lessons} lessons to {output_file}")
+
+
+def is_calendar_year(token: str) -> bool:
+    """Return True if token is a 4-digit calendar year (2020..2099) rather than a room number."""
+    if not token:
+        return False
+    stripped = token.strip()
+    return len(stripped) == 4 and stripped.isdigit() and 2020 <= int(stripped) <= 2099
+
