@@ -69,6 +69,12 @@ at Kazan Federal University (KFU).
 - **Raw GitHub Endpoint:**  
   `https://raw.githubusercontent.com/Schedule-KFU/schedule-data/main/curriculum_ifmib.json`
 
+#### Institute of Information Technology and Intelligent Systems (ITIS):
+- **Full Curriculum (GitHub Pages):**  
+  `https://schedule-kfu.github.io/schedule-data/curriculum_itis.json`
+- **Raw GitHub Endpoint:**  
+  `https://raw.githubusercontent.com/Schedule-KFU/schedule-data/main/curriculum_itis.json`
+
 ## Automated Updates
 
 The schedule and curriculum plans are automatically updated twice daily (06:00 and 22:00 MSK / UTC+3) directly from `kpfu.ru` via GitHub Actions.

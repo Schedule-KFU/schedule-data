@@ -21,6 +21,7 @@ on:
           - curriculum_ivmiit
           - curriculum_physics
           - curriculum_ifmib
+          - curriculum_itis
 
 permissions:
   contents: write
@@ -75,6 +76,10 @@ jobs:
         if: github.event_name == 'schedule' || inputs.target == 'all' || inputs.target == 'itis'
         run: python parser_itis.py
 
+      - name: Run curriculum parser (ITIS)
+        if: github.event_name == 'schedule' || inputs.target == 'all' || inputs.target == 'curriculum_itis'
+        run: python curriculum_parser_itis.py
+
       - name: Run session parser (IVMIIT)
         if: github.event_name == 'schedule' || inputs.target == 'all' || inputs.target == 'sessions_ivmiit'
         run: python session_parser_ivmiit.py
@@ -104,7 +109,7 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add schedule.json curriculum_ivmiit.json schedule_physics.json curriculum_physics.json schedule_ifmib.json curriculum_ifmib.json schedule_itis.json sessions_ivmiit.json schedule_combined.json
+          git add schedule.json curriculum_ivmiit.json schedule_physics.json curriculum_physics.json schedule_ifmib.json curriculum_ifmib.json schedule_itis.json curriculum_itis.json sessions_ivmiit.json schedule_combined.json
           [ -f credits_ivmiit.json ] && git add credits_ivmiit.json || true
           if git diff --staged --quiet; then
             echo "No changes in schedule or curriculum."
