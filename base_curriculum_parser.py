@@ -4,28 +4,73 @@ import re
 import json
 import time
 import tempfile
+import threading
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
 try:
     import requests
+    from requests.adapters import HTTPAdapter
 except ImportError:
     requests = None
+    HTTPAdapter = None
 
 BASE_URL = "https://shelly.kpfu.ru/e-ksu/study_plan_for_web"
+DEFAULT_MAX_WORKERS = int(os.environ.get("CURRICULUM_MAX_WORKERS", "6"))
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
     "Accept-Language": "ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7",
 }
 
+_TAG_RE = re.compile(r"<[^>]+>")
+_NON_DIGIT_RE = re.compile(r"[^\d]")
+_SCRIPT_RE = re.compile(r"<script\b[^>]*>.*?</script>", re.DOTALL | re.IGNORECASE)
+_TABLE_RE = re.compile(r"<table\b[^>]*>.*?</table>", re.DOTALL | re.IGNORECASE)
+_TR_RE = re.compile(r"<tr\b[^>]*>(.*?)</tr>", re.DOTALL | re.IGNORECASE)
+_CELL_RE = re.compile(r"<t[dh]\b[^>]*>(.*?)</t[dh]>", re.DOTALL | re.IGNORECASE)
+_COURSE_RE = re.compile(r"(\d+)\s*курс", re.IGNORECASE)
+_SEMESTER_RE = re.compile(r"(\d+)\s*семестр", re.IGNORECASE)
+
+_thread_local = threading.local()
+
+def _get_session():
+    if requests is None:
+        return None
+    # Respect unittest.mock patches on requests.get / requests.post directly
+    if (
+        getattr(getattr(requests, "get", None), "__module__", "") != "requests.api"
+        or getattr(getattr(requests, "post", None), "__module__", "") != "requests.api"
+    ):
+        return None
+    sess = getattr(_thread_local, "session", None)
+    if sess is None:
+        sess = requests.Session()
+        sess.headers.update(HEADERS)
+        if HTTPAdapter is not None:
+            adapter = HTTPAdapter(pool_connections=16, pool_maxsize=16)
+            sess.mount("https://", adapter)
+            sess.mount("http://", adapter)
+        _thread_local.session = sess
+    return sess
+
 def fetch_url(url, post_data=None, retries=3, backoff=1.5):
+    sess = _get_session()
     for attempt in range(retries):
         try:
-            if requests:
+            if sess is not None:
                 if post_data is not None:
-                    resp = requests.post(url, data=post_data, headers=HEADERS, timeout=25)
+                    resp = sess.post(url, data=post_data, timeout=(20, 30))
                 else:
-                    resp = requests.get(url, headers=HEADERS, timeout=25)
+                    resp = sess.get(url, timeout=(20, 30))
+                resp.raise_for_status()
+                resp.encoding = "windows-1251"
+                html = resp.text
+            elif requests:
+                if post_data is not None:
+                    resp = requests.post(url, data=post_data, headers=HEADERS, timeout=(20, 30))
+                else:
+                    resp = requests.get(url, headers=HEADERS, timeout=(20, 30))
                 resp.raise_for_status()
                 resp.encoding = "windows-1251"
                 html = resp.text
@@ -55,11 +100,11 @@ def fetch_url(url, post_data=None, retries=3, backoff=1.5):
     return None
 
 def clean_html(text):
-    return re.sub(r'<[^>]+>', '', text).replace('&nbsp;', ' ').strip()
+    return _TAG_RE.sub('', text).replace('&nbsp;', ' ').strip()
 
 def to_int(val):
     try:
-        clean = re.sub(r'[^\d]', '', str(val))
+        clean = _NON_DIGIT_RE.sub('', str(val))
         return int(clean) if clean else 0
     except (ValueError, TypeError):
         return 0
@@ -155,8 +200,8 @@ def parse_study_plan_tables(faculty_id, spec_id, plan_id):
     if not html:
         return []
 
-    clean_markup = re.sub(r'<script\b[^>]*>.*?</script>', '', html, flags=re.DOTALL)
-    tables = re.findall(r'<table\b[^>]*>.*?</table>', clean_markup, flags=re.DOTALL | re.IGNORECASE)
+    clean_markup = _SCRIPT_RE.sub('', html)
+    tables = _TABLE_RE.findall(clean_markup)
     if len(tables) <= 1:
         return []
 
@@ -164,28 +209,28 @@ def parse_study_plan_tables(faculty_id, spec_id, plan_id):
     disciplines_by_code = {}
 
     for course_idx, table_html in enumerate(course_tables, 1):
-        rows = re.findall(r'<tr\b[^>]*>(.*?)</tr>', table_html, flags=re.DOTALL | re.IGNORECASE)
+        rows = _TR_RE.findall(table_html)
         if len(rows) < 3:
             continue
 
-        r0 = [clean_html(c) for c in re.findall(r'<t[dh]\b[^>]*>(.*?)</t[dh]>', rows[0], flags=re.DOTALL | re.I)]
+        r0 = [clean_html(c) for c in _CELL_RE.findall(rows[0])]
         course_num = course_idx
         for c in r0:
-            cm = re.search(r'(\d+)\s*курс', c, re.I)
+            cm = _COURSE_RE.search(c)
             if cm:
                 course_num = int(cm.group(1))
 
-        r1 = [clean_html(c) for c in re.findall(r'<t[dh]\b[^>]*>(.*?)</t[dh]>', rows[1], flags=re.DOTALL | re.I)]
+        r1 = [clean_html(c) for c in _CELL_RE.findall(rows[1])]
         semesters = []
         for c in r1:
-            sem_m = re.search(r'(\d+)\s*семестр', c, re.I)
+            sem_m = _SEMESTER_RE.search(c)
             if sem_m:
                 semesters.append(int(sem_m.group(1)))
 
         current_section = "Дисциплины (модули)"
 
         for row in rows[3:]:
-            cells = [clean_html(c) for c in re.findall(r'<t[dh]\b[^>]*>(.*?)</t[dh]>', row, flags=re.DOTALL | re.I)]
+            cells = [clean_html(c) for c in _CELL_RE.findall(row)]
             if len(cells) < 2:
                 continue
 
@@ -246,15 +291,16 @@ def parse_study_plan_tables(faculty_id, spec_id, plan_id):
                 for s in sem_list:
                     if s["semester"] not in existing_sems:
                         disciplines_by_code[code]["semesters"].append(s)
-                disciplines_by_code[code]["semesters"].sort(key=lambda x: x["semester"])
 
     all_codes = set(disciplines_by_code.keys())
     top_level = []
 
+    # Resolve strictly 2-level hierarchy (Rule 4): every child attaches to its top-most
+    # existing ancestor block so no 3-level nesting violates isBlock=false on children.
     for code, disc in disciplines_by_code.items():
         parts = code.split('.')
         parent_code = None
-        for i in range(len(parts) - 1, 0, -1):
+        for i in range(1, len(parts)):
             cand = '.'.join(parts[:i])
             if cand in all_codes:
                 parent_code = cand
@@ -262,6 +308,8 @@ def parse_study_plan_tables(faculty_id, spec_id, plan_id):
 
         disc["parentCode"] = parent_code
         if parent_code is not None:
+            disc["isBlock"] = False
+            disc["childDisciplines"] = []
             disciplines_by_code[parent_code]["childDisciplines"].append(disc)
             disciplines_by_code[parent_code]["isBlock"] = True
         else:
@@ -270,40 +318,69 @@ def parse_study_plan_tables(faculty_id, spec_id, plan_id):
     for disc in disciplines_by_code.values():
         if "isBlock" not in disc:
             disc["isBlock"] = False
+        if disc["semesters"]:
+            disc["semesters"].sort(key=lambda x: (x["course"], x["semester"]))
         if disc["childDisciplines"]:
             disc["childDisciplines"].sort(key=lambda x: x["code"])
 
+    top_level.sort(key=lambda x: x["code"])
     return top_level
 
-def run_curriculum_crawler(faculty_id, faculty_name, output_filename):
+
+def _numeric_id_key(raw_id):
+    text = str(raw_id)
+    return (0, int(text), text) if text.isdigit() else (1, 0, text)
+
+
+def run_curriculum_crawler(faculty_id, faculty_name, output_filename, max_workers=None):
     start_time = time.time()
-    print(f"=== Starting KFU Curriculum Parser for faculty {faculty_id} ({faculty_name}) ===")
+    workers = max(1, int(max_workers or DEFAULT_MAX_WORKERS))
+    print(f"=== Starting KFU Curriculum Parser for faculty {faculty_id} ({faculty_name}) [workers={workers}] ===")
     specialities = parse_specialities(faculty_id)
+    specialities.sort(key=lambda s: (s.get("code", ""), _numeric_id_key(s.get("id", ""))))
     print(f"Found {len(specialities)} specialities for faculty {faculty_id} ({faculty_name})")
 
+    # Reuse one worker pool across Phase 1 & Phase 2 so each worker keeps its TLS session open.
+    plan_tasks = []
     parsed_plans = []
-    total_plans_discovered = 0
     failed_plans = []
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        if specialities:
+            plans_by_spec = list(
+                pool.map(lambda s: parse_plans_for_speciality(faculty_id, s["id"]), specialities)
+            )
+            for s_idx, (spec, plans) in enumerate(zip(specialities, plans_by_spec), 1):
+                plans_sorted = sorted(plans, key=lambda p: _numeric_id_key(p.get("id", "")))
+                print(f"[{s_idx}/{len(specialities)}] {spec['code']} {spec['name']} ({len(plans_sorted)} plans)")
+                for plan in plans_sorted:
+                    plan_tasks.append((spec, plan))
 
-    for s_idx, spec in enumerate(specialities, 1):
-        spec_id = spec["id"]
-        spec_code = spec["code"]
-        spec_name = spec["name"]
-        degree = spec["degree"]
+        total_plans_discovered = len(plan_tasks)
+        print(f"\nDiscovered {total_plans_discovered} total study plans. Fetching tables concurrently...")
 
-        plans = parse_plans_for_speciality(faculty_id, spec_id)
-        total_plans_discovered += len(plans)
-        print(f"\n[{s_idx}/{len(specialities)}] {spec_code} {spec_name} ({len(plans)} plans)")
+        if plan_tasks:
+            def _fetch_plan_task(task):
+                spec, plan = task
+                disciplines = parse_study_plan_tables(faculty_id, spec["id"], plan["id"])
+                return spec, plan, disciplines
 
-        for plan in plans:
+            fetched_results = list(pool.map(_fetch_plan_task, plan_tasks))
+        else:
+            fetched_results = []
+
+    if fetched_results:
+        for spec, plan, disciplines in fetched_results:
+            spec_id = spec["id"]
+            spec_code = spec["code"]
+            spec_name = spec["name"]
+            degree = spec["degree"]
             plan_id = plan["id"]
             plan_name = plan["name"]
             profile = plan["profile"]
             year = plan["year"]
             form = plan["form"]
 
-            print(f"  -> Fetching plan {plan_id}: {plan_name} ...", end="", flush=True)
-            disciplines = parse_study_plan_tables(faculty_id, spec_id, plan_id)
+            print(f"  -> Plan {plan_id} ({spec_code}): {plan_name} ...", end="", flush=True)
 
             if not disciplines:
                 print(" [No table data]")
@@ -339,7 +416,13 @@ def run_curriculum_crawler(faculty_id, faculty_name, output_filename):
                 "disciplines": disciplines
             })
 
-            time.sleep(0.1)
+    parsed_plans.sort(
+        key=lambda p: (
+            p.get("specialityCode", ""),
+            _numeric_id_key(p.get("specialityId", "")),
+            _numeric_id_key(p.get("id", "")),
+        )
+    )
 
     if failed_plans:
         raise ValueError(f"Failed to parse {len(failed_plans)} of {total_plans_discovered} discovered plans: {', '.join(failed_plans)}; previous output was preserved")

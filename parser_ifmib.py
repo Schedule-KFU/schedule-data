@@ -165,7 +165,7 @@ def get_ifmib_xlsx_urls(retries=3):
             if safe_url in seen_urls:
                 continue
 
-            m_kurs = re.search(r'\b([1-3])\s*(?:kurs|курс|course)\b', text_low) or re.search(r'([1-3])\.kurs', href_low)
+            m_kurs = re.search(r'\b([1-6])\s*(?:kurs|курс|course)\b', text_low) or re.search(r'([1-6])\.kurs', href_low)
             if m_kurs:
                 c_num = int(m_kurs.group(1))
                 is_angl = 'angl' in href_low or 'course' in text_low or 'англ' in text_low

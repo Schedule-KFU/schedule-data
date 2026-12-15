@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       target:
-        description: 'Which parser(s) to run'
+        description: 'Which schedule parser(s) to run'
         required: true
         default: 'all'
         type: choice
@@ -18,10 +18,6 @@ on:
           - ifmib
           - itis
           - sessions_ivmiit
-          - curriculum_ivmiit
-          - curriculum_physics
-          - curriculum_ifmib
-          - curriculum_itis
 
 permissions:
   contents: write
@@ -33,7 +29,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
 
     steps:
       - name: Checkout repository
@@ -52,33 +48,17 @@ jobs:
         if: github.event_name == 'schedule' || inputs.target == 'all' || inputs.target == 'ivmiit'
         run: python parser.py
 
-      - name: Run curriculum parser (IVMIIT)
-        if: github.event_name == 'schedule' || inputs.target == 'all' || inputs.target == 'curriculum_ivmiit'
-        run: python curriculum_parser.py
-
       - name: Run schedule parser (Physics)
         if: github.event_name == 'schedule' || inputs.target == 'all' || inputs.target == 'physics'
         run: python parser_physics.py
-
-      - name: Run curriculum parser (Physics)
-        if: github.event_name == 'schedule' || inputs.target == 'all' || inputs.target == 'curriculum_physics'
-        run: python curriculum_parser_physics.py
 
       - name: Run schedule parser (IFMiB)
         if: github.event_name == 'schedule' || inputs.target == 'all' || inputs.target == 'ifmib'
         run: python parser_ifmib.py
 
-      - name: Run curriculum parser (IFMiB)
-        if: github.event_name == 'schedule' || inputs.target == 'all' || inputs.target == 'curriculum_ifmib'
-        run: python curriculum_parser_ifmib.py
-
       - name: Run schedule parser (ITIS)
         if: github.event_name == 'schedule' || inputs.target == 'all' || inputs.target == 'itis'
         run: python parser_itis.py
-
-      - name: Run curriculum parser (ITIS)
-        if: github.event_name == 'schedule' || inputs.target == 'all' || inputs.target == 'curriculum_itis'
-        run: python curriculum_parser_itis.py
 
       - name: Run session parser (IVMIIT)
         if: github.event_name == 'schedule' || inputs.target == 'all' || inputs.target == 'sessions_ivmiit'
@@ -109,11 +89,11 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add schedule.json curriculum_ivmiit.json schedule_physics.json curriculum_physics.json schedule_ifmib.json curriculum_ifmib.json schedule_itis.json curriculum_itis.json sessions_ivmiit.json schedule_combined.json
+          git add schedule.json schedule_physics.json schedule_ifmib.json schedule_itis.json sessions_ivmiit.json schedule_combined.json
           [ -f credits_ivmiit.json ] && git add credits_ivmiit.json || true
           if git diff --staged --quiet; then
-            echo "No changes in schedule or curriculum."
+            echo "No changes in schedule."
           else
-            git commit -m "Automated data update (target: ${{ github.event_name == 'schedule' && 'all' || inputs.target }}) [skip ci]"
+            git commit -m "Automated schedule update (target: ${{ github.event_name == 'schedule' && 'all' || inputs.target }}) [skip ci]"
             git push
           fi

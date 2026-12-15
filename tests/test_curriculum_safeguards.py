@@ -37,6 +37,35 @@ class CurriculumSafeguardTests(unittest.TestCase):
                     crawler.run_curriculum_crawler(1, "Faculty", "curriculum.json")
             self.assertEqual(output.read_bytes(), previous)
 
+    def test_deterministic_ordering_produces_byte_identical_output(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            output = root / "curriculum.json"
+            spec_a = {"id": "10", "code": "09.03.04", "name": "SE", "degree": "бакалавриат"}
+            spec_b = {"id": "2", "code": "09.04.04", "name": "SE MSc", "degree": "магистратура"}
+            plan_1 = {"id": "71713", "name": "Plan A", "profile": "A", "year": 2026, "form": "очное"}
+            plan_2 = {"id": "71714", "name": "Plan B", "profile": "B", "year": 2026, "form": "очное"}
+
+            def fake_tables(_fid, _sid, pid):
+                return [
+                    {"code": "Б1.О.01", "name": f"Subj {pid}", "isBlock": False, "parentCode": None, "semesters": [{"course": 1, "semester": 1, "exam": True, "credit": False}], "childDisciplines": []},
+                ]
+
+            with patch.object(crawler, "__file__", str(root / "parser.py")), \
+                 patch.object(crawler, "parse_specialities", return_value=[spec_b, spec_a]), \
+                 patch.object(crawler, "parse_plans_for_speciality", side_effect=lambda _f, sid: [plan_2, plan_1] if sid == "10" else [plan_1]), \
+                 patch.object(crawler, "parse_study_plan_tables", side_effect=fake_tables):
+                crawler.run_curriculum_crawler(6895, "ITIS", "curriculum.json")
+            first_bytes = output.read_bytes()
+
+            # Second run with reversed server response order must produce byte-identical file
+            with patch.object(crawler, "__file__", str(root / "parser.py")), \
+                 patch.object(crawler, "parse_specialities", return_value=[spec_a, spec_b]), \
+                 patch.object(crawler, "parse_plans_for_speciality", side_effect=lambda _f, sid: [plan_1, plan_2] if sid == "10" else [plan_1]), \
+                 patch.object(crawler, "parse_study_plan_tables", side_effect=fake_tables):
+                crawler.run_curriculum_crawler(6895, "ITIS", "curriculum.json")
+            self.assertEqual(output.read_bytes(), first_bytes)
+
 
 if __name__ == "__main__":
     unittest.main()

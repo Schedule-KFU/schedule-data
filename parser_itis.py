@@ -1,11 +1,14 @@
 import concurrent.futures
 import html as html_lib
+import os
 import re
 import sys
+import threading
 import time
 from datetime import date, datetime, timezone
 
 import requests
+from requests.adapters import HTTPAdapter
 
 from base_parser import (
     DAYS_ORDER,
@@ -35,15 +38,43 @@ TIME_SLOT_RE = re.compile(r"(\d{1,2})[.:](\d{2})\s*[-–—]\s*(\d{1,2})[.:](\d{
 GROUP_OPT_RE = re.compile(r"^([0-9]+(?:\.[0-9]+)?-\d+[а-яёa-z]?)\s*(?:\(([^)]*)\))?", re.I)
 
 
+_thread_local = threading.local()
+ITIS_MAX_WORKERS = max(1, int(os.environ.get("ITIS_MAX_WORKERS", "6")))
+
+
+def _get_session() -> requests.Session | None:
+    if (
+        getattr(getattr(requests, "get", None), "__module__", "") != "requests.api"
+        or getattr(getattr(requests, "post", None), "__module__", "") != "requests.api"
+    ):
+        return None
+    sess = getattr(_thread_local, "session", None)
+    if sess is None:
+        sess = requests.Session()
+        sess.headers.update(HEADERS)
+        adapter = HTTPAdapter(pool_connections=12, pool_maxsize=12)
+        sess.mount("https://", adapter)
+        sess.mount("http://", adapter)
+        _thread_local.session = sess
+    return sess
+
+
 def _request_cp1251(url: str, data: dict | None = None, attempts: int = 3) -> str:
     safe_url = validate_kfu_url(url)
+    sess = _get_session()
     last_err = None
     for attempt in range(attempts):
         try:
-            if data is None:
-                resp = requests.get(safe_url, headers=HEADERS, timeout=25)
+            if sess is not None:
+                if data is None:
+                    resp = sess.get(safe_url, timeout=(20, 30))
+                else:
+                    resp = sess.post(safe_url, data=data, timeout=(20, 30))
             else:
-                resp = requests.post(safe_url, data=data, headers=HEADERS, timeout=25)
+                if data is None:
+                    resp = requests.get(safe_url, headers=HEADERS, timeout=(20, 30))
+                else:
+                    resp = requests.post(safe_url, data=data, headers=HEADERS, timeout=(20, 30))
             resp.raise_for_status()
             return resp.content.decode("windows-1251", errors="replace")
         except Exception as exc:
@@ -411,7 +442,8 @@ def main() -> int:
     parsed_groups = []
     failed_groups = []
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+    workers = min(ITIS_MAX_WORKERS, max(1, len(group_options)))
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
         futures = {
             pool.submit(
                 _fetch_and_parse_group,
@@ -438,9 +470,12 @@ def main() -> int:
                 print(f"[Error] Failed to fetch ITIS group {opt['group']}: {exc}", file=sys.stderr)
 
     if failed_groups:
-        print(f"Error: {len(failed_groups)} ITIS groups failed to download: {failed_groups[:5]}", file=sys.stderr)
-        if len(failed_groups) > max(3, len(group_options) // 5):
-            return 1
+        print(
+            f"Error: {len(failed_groups)} ITIS groups failed to download: {failed_groups[:5]}; "
+            "preserving previous schedule_itis.json.",
+            file=sys.stderr,
+        )
+        return 1
 
     parsed_groups.sort(key=lambda g: g["group"])
     if not parsed_groups:

@@ -21,6 +21,7 @@ CURRICULUM_FILES = [
     "curriculum_ivmiit.json",
     "curriculum_physics.json",
     "curriculum_ifmib.json",
+    "curriculum_itis.json",
 ]
 
 

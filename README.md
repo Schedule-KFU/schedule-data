@@ -77,7 +77,8 @@ at Kazan Federal University (KFU).
 
 ## Automated Updates
 
-The schedule and curriculum plans are automatically updated twice daily (06:00 and 22:00 MSK / UTC+3) directly from `kpfu.ru` via GitHub Actions.
+- **Schedules & exam sessions** (`Update Schedule` workflow): automatically updated twice daily (06:00 and 22:00 MSK / UTC+3) directly from `kpfu.ru` via GitHub Actions.
+- **Curriculum plans** (`Update Curriculum` workflow): automatically updated weekly on Sunday (05:00 MSK / UTC+3) and on manual dispatch via GitHub Actions.
 
 ---
 

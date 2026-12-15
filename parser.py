@@ -433,10 +433,24 @@ def parse_schedule_xlsx(file_path, source_url):
 
             course_name = cur_course
             is_master = ".04." in cur_major or "магистр" in cur_major.lower() or "магистр" in cur_course.lower()
+            master_course_num = None
             if is_master:
-                if "09-6" in final_name:
+                m_master_digit = re.search(r"^09-(\d)", final_name)
+                if m_master_digit:
+                    from datetime import datetime
+                    from zoneinfo import ZoneInfo
+                    now_kzn = datetime.now(ZoneInfo("Europe/Kazan"))
+                    acad_start = now_kzn.year if now_kzn.month >= 9 else now_kzn.year - 1
+                    first_yr_digit = acad_start % 10
+                    second_yr_digit = (acad_start - 1) % 10
+                    d = int(m_master_digit.group(1))
+                    if d == first_yr_digit:
+                        master_course_num = 1
+                    elif d == second_yr_digit:
+                        master_course_num = 2
+                if master_course_num == 1:
                     course_name = "1 курс (магистратура)"
-                elif "09-5" in final_name:
+                elif master_course_num == 2:
                     course_name = "2 курс (магистратура)"
                 else:
                     course_name = "Магистратура"
@@ -452,7 +466,7 @@ def parse_schedule_xlsx(file_path, source_url):
             spec = rem.strip(" ()")
 
             if is_master:
-                c_num = "1 курс" if "09-6" in base else "2 курс"
+                c_num = f"{master_course_num} курс" if master_course_num in (1, 2) else "2 курс"
                 if subgrp:
                     clean_name = f"{base} ({subgrp}) ({c_num})"
                     short_name = f"{base} ({subgrp})"

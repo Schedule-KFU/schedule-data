@@ -1,0 +1,75 @@
+name: Update Curriculum
+
+on:
+  schedule:
+    # Weekly on Sunday at 05:00 Moscow / Kazan time (UTC+3) -> 02:00 UTC
+    - cron: '0 2 * * 0'
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'Which curriculum parser(s) to run'
+        required: true
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - curriculum_ivmiit
+          - curriculum_physics
+          - curriculum_ifmib
+          - curriculum_itis
+
+permissions:
+  contents: write
+
+concurrency:
+  group: schedule-data-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run curriculum parser (IVMIIT)
+        if: github.event_name == 'schedule' || inputs.target == 'all' || inputs.target == 'curriculum_ivmiit'
+        run: python curriculum_parser.py
+
+      - name: Run curriculum parser (Physics)
+        if: github.event_name == 'schedule' || inputs.target == 'all' || inputs.target == 'curriculum_physics'
+        run: python curriculum_parser_physics.py
+
+      - name: Run curriculum parser (IFMiB)
+        if: github.event_name == 'schedule' || inputs.target == 'all' || inputs.target == 'curriculum_ifmib'
+        run: python curriculum_parser_ifmib.py
+
+      - name: Run curriculum parser (ITIS)
+        if: github.event_name == 'schedule' || inputs.target == 'all' || inputs.target == 'curriculum_itis'
+        run: python curriculum_parser_itis.py
+
+      - name: Run unit tests
+        run: python -m unittest discover tests
+
+      - name: Commit and push if changed
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add curriculum_ivmiit.json curriculum_physics.json curriculum_ifmib.json curriculum_itis.json
+          if git diff --staged --quiet; then
+            echo "No changes in curriculum."
+          else
+            git commit -m "Automated curriculum update (target: ${{ github.event_name == 'schedule' && 'all' || inputs.target }}) [skip ci]"
+            git push
+          fi
