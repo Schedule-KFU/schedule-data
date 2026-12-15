@@ -1,0 +1,86 @@
+name: Update Sessions (Exams & Credits)
+
+on:
+  schedule:
+    # Daily at 07:00 Moscow / Kazan time (UTC+3) -> 04:00 UTC
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'Which session parser(s) to run'
+        required: true
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - sessions_ivmiit
+          - sessions_physics
+          - sessions_ifmib
+          - sessions_itis
+
+permissions:
+  contents: write
+
+concurrency:
+  group: schedule-data-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+          cache-dependency-path: requirements-sessions.txt
+
+      - name: Install session OCR dependencies
+        run: pip install -r requirements-sessions.txt
+
+      - name: Build native C++20 parser library
+        run: |
+          g++ -O2 -std=c++20 -shared -fPIC \
+            -Inative_parser/include \
+            native_parser/src/vpare_parser.cpp \
+            -o /tmp/libvpare_parser.so
+          echo "VPARE_PARSER_LIB=/tmp/libvpare_parser.so" >> "$GITHUB_ENV"
+
+      - name: Run session parser (IVMIIT)
+        if: github.event_name == 'schedule' || inputs.target == 'all' || inputs.target == 'sessions_ivmiit'
+        run: python session_parser_ivmiit.py
+
+      - name: Run session parser (Physics PDF)
+        if: github.event_name == 'schedule' || inputs.target == 'all' || inputs.target == 'sessions_physics'
+        run: python session_parser_physics.py
+
+      - name: Run session parser (IFMiB PDF)
+        if: github.event_name == 'schedule' || inputs.target == 'all' || inputs.target == 'sessions_ifmib'
+        run: python session_parser_ifmib.py
+
+      - name: Run session parser (ITIS PDF)
+        if: github.event_name == 'schedule' || inputs.target == 'all' || inputs.target == 'sessions_itis'
+        run: python session_parser_itis.py
+
+      - name: Run unit tests
+        run: python -m unittest discover tests
+
+      - name: Commit and push if changed
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          for f in sessions_ivmiit.json credits_ivmiit.json sessions_physics.json credits_physics.json sessions_ifmib.json credits_ifmib.json sessions_itis.json; do
+            [ -f "$f" ] && git add "$f" || true
+          done
+          if git diff --staged --quiet; then
+            echo "No changes in session schedules."
+          else
+            git commit -m "Automated sessions update (target: ${{ github.event_name == 'schedule' && 'all' || inputs.target }}) [skip ci]"
+            git push
+          fi

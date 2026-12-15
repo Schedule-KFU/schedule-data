@@ -1025,6 +1025,43 @@ static LocationInfo extract_location(const std::string& text) {
         }
     }
 
+    // Fallback for ITIS / informal room phrasing like "в 1409", "в 1509", "B 1308", "B1408"
+    if (loc.room.empty() && !loc.is_distance) {
+        for (size_t i = 0; i + 4 < text.size(); ++i) {
+            bool is_v = false;
+            size_t after_v = 0;
+            // Cyrillic 'в' (0xD0 0xB2) or 'В' (0xD0 0x92), or OCR-confused Latin 'B'/'b'
+            unsigned char b0 = static_cast<unsigned char>(text[i]);
+            if (b0 == 0xD0 && i + 1 < text.size() &&
+                (static_cast<unsigned char>(text[i + 1]) == 0xB2 || static_cast<unsigned char>(text[i + 1]) == 0x92)) {
+                is_v = (i == 0 || text[i - 1] == ' ' || text[i - 1] == ',');
+                after_v = i + 2;
+            } else if ((text[i] == 'B' || text[i] == 'b') && (i == 0 || text[i - 1] == ' ' || text[i - 1] == ',')) {
+                is_v = true;
+                after_v = i + 1;
+            }
+            if (!is_v) continue;
+            size_t j = after_v;
+            while (j < text.size() && text[j] == ' ') ++j;
+            // Expect a 3-4 digit room number (100..1999) not followed by ':' or '.' (not a time or year)
+            size_t dstart = j;
+            while (j < text.size() && std::isdigit(static_cast<unsigned char>(text[j]))) ++j;
+            size_t dlen = j - dstart;
+            if (dlen == 3 || dlen == 4) {
+                if (j < text.size() && (text[j] == ':' || text[j] == '.')) continue;
+                int num = std::atoi(text.substr(dstart, dlen).c_str());
+                if (num >= 100 && num <= 1999) {
+                    // Optional single Cyrillic/Latin room letter suffix like "108А"
+                    size_t rend = j;
+                    if (rend < text.size() && std::isalpha(static_cast<unsigned char>(text[rend]))) ++rend;
+                    loc.room = text.substr(dstart, rend - dstart);
+                    loc.cut_pos = std::min(loc.cut_pos, i);
+                    break;
+                }
+            }
+        }
+    }
+
     return loc;
 }
 
@@ -1469,7 +1506,7 @@ static std::vector<HeaderBlock> detect_group_columns(const SheetTable& sheet) {
     std::vector<int> anchor_cols;
     for (const auto& [c, v] : hdr_row) {
         std::string low = utf8_lower(v);
-        if (contains_ci(low, "дата") || contains_ci(low, "день")) {
+        if (contains_ci(low, "дат") || contains_ci(low, "день")) {
             anchor_cols.push_back(c);
         }
     }
@@ -2739,17 +2776,38 @@ static VpareParseResult parse_text_lines_internal(
                 }
                 if (tbl_rows.empty()) continue;
 
-                // First try row-per-event table (IFMiB / Physics style)
-                if (!try_parse_row_per_event_table(tbl_rows, active_group, active_course, active_major, ctx, kind, row_table_groups)) {
-                    // Otherwise keep as column-per-group sheet (IVMIIT spreadsheet-style PDF)
+                // Check if this table already has a multi-group column header row (e.g. ITIS / IVMIIT wide grid)
+                bool is_multi_group_grid = false;
+                for (size_t rr = 0; rr < std::min<size_t>(3, tbl_rows.size()); ++rr) {
+                    int g_hits = 0;
+                    for (const auto& cell : tbl_rows[rr]) {
+                        std::string gclean;
+                        if (is_kfu_group_header(cell, gclean)) ++g_hits;
+                    }
+                    if (g_hits >= 2) {
+                        is_multi_group_grid = true;
+                        break;
+                    }
+                }
+
+                // First try row-per-event table (IFMiB / Physics style) unless this is a multi-group column grid
+                if (is_multi_group_grid || !try_parse_row_per_event_table(tbl_rows, active_group, active_course, active_major, ctx, kind, row_table_groups)) {
+                    // Otherwise keep as column-per-group sheet (IVMIIT / ITIS spreadsheet-style PDF)
                     SheetTable st;
                     st.name = "Table " + std::to_string(++tbl_idx);
+                    int r_offset = 0;
+                    if (!active_course.empty()) {
+                        st.cells[1][1] = active_course;
+                        r_offset = 1;
+                    }
                     for (size_t r = 0; r < tbl_rows.size(); ++r) {
                         for (size_t c = 0; c < tbl_rows[r].size(); ++c) {
                             if (!tbl_rows[r][c].empty()) {
-                                st.cells[static_cast<int>(r + 1)][static_cast<int>(c + 1)] = tbl_rows[r][c];
-                                st.max_row = std::max(st.max_row, static_cast<int>(r + 1));
-                                st.max_col = std::max(st.max_col, static_cast<int>(c + 1));
+                                int rr = static_cast<int>(r + 1 + r_offset);
+                                int cc = static_cast<int>(c + 1);
+                                st.cells[rr][cc] = tbl_rows[r][c];
+                                st.max_row = std::max(st.max_row, rr);
+                                st.max_col = std::max(st.max_col, cc);
                             }
                         }
                     }
@@ -3263,6 +3321,45 @@ static std::string reconstruct_grid_page_internal(
         size_t ncols = t.v_lines.size() - 1;
         std::vector<std::vector<std::vector<OcrItem>>> grid(nrows, std::vector<std::vector<OcrItem>>(ncols));
 
+        // If the table's top border line was light/missed by scan thresholding, check a narrow band
+        // immediately above t.y1 for a header row containing group codes or "Дата"/"Дни" aligned to t.v_lines.
+        int header_band_px = std::max(28, std::min(75, (t.y2 - t.y1) / std::max<int>(4, static_cast<int>(nrows))));
+        float hdr_y_min = std::max(0.0f, (t.y1 - header_band_px) / fh);
+        std::vector<size_t> hdr_candidates;
+        int hdr_group_hits = 0;
+        for (size_t i = 0; i < items.size(); ++i) {
+            if (used[i]) continue;
+            const auto& it = items[i];
+            float raw_px = it.cx * fw;
+            float raw_py = it.cy * fh;
+            int px = static_cast<int>(std::lround(raw_px + best_slope * (raw_py - cy0)));
+            int py = static_cast<int>(std::lround(raw_py - best_slope * (raw_px - cx0)));
+            float dcx = px / fw;
+            float dcy = py / fh;
+            if (dcx >= tx1 && dcx <= tx2 && dcy >= hdr_y_min && dcy < ty1) {
+                hdr_candidates.push_back(i);
+                std::string gclean;
+                if (is_kfu_group_header(it.text, gclean)) ++hdr_group_hits;
+            }
+        }
+        std::vector<std::vector<OcrItem>> synth_hdr_row;
+        if (hdr_group_hits >= 2) {
+            synth_hdr_row.resize(ncols);
+            for (size_t idx : hdr_candidates) {
+                const auto& it = items[idx];
+                float raw_px = it.cx * fw;
+                float raw_py = it.cy * fh;
+                int px = static_cast<int>(std::lround(raw_px + best_slope * (raw_py - cy0)));
+                size_t c = (px < t.v_lines[0]) ? 0 : (ncols - 1);
+                for (size_t ci = 0; ci < ncols; ++ci) {
+                    if (px >= t.v_lines[ci] - 3 && px <= t.v_lines[ci + 1] + 3) { c = ci; break; }
+                }
+                synth_hdr_row[c].push_back(it);
+                used[idx] = true;
+            }
+            ty1 = hdr_y_min;
+        }
+
         for (size_t i = 0; i < items.size(); ++i) {
             if (used[i]) continue;
             const auto& it = items[i];
@@ -3287,6 +3384,16 @@ static std::string reconstruct_grid_page_internal(
         }
 
         std::string tbl_text = "===TABLE_START===\n";
+        if (!synth_hdr_row.empty()) {
+            std::string hline;
+            for (size_t c = 0; c < ncols; ++c) {
+                if (c > 0) hline.push_back('\t');
+                if (!synth_hdr_row[c].empty()) {
+                    hline += clean_spaces(join_ocr_items_as_lines(std::move(synth_hdr_row[c])), false);
+                }
+            }
+            tbl_text += hline + "\n";
+        }
         for (size_t r = 0; r < nrows; ++r) {
             bool any = false;
             std::string row_line;

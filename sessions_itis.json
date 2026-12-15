@@ -1,0 +1,2007 @@
+{
+  "version": 1,
+  "kind": "exams",
+  "sourceFile": "экзамены 1 курс 1 семестр 26-27.pdf, экзамены 2 курс 1 семестр  26-27.pdf, экзамены 3 курс 1 семестр 26-27.pdf, экзамены 4 курс 1 семестр 26-27.pdf, экзамены 1 семестр магистратура 26-27.pdf",
+  "sourceUrl": "https://kpfu.ru/itis/obuchenie-v-itis",
+  "updatedAt": "2026-12-15T14:09:02Z",
+  "academicYear": "2026/2027",
+  "semester": "1 семестр 2026/2027",
+  "groups": [
+    {
+      "id": "11-301",
+      "group": "11-301",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "56cf2193e10b6398",
+          "kind": "exam",
+          "date": "2027-01-11",
+          "dateLabel": "11.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Технологии искусственного интеллекта",
+          "teacher": "Агафонов А.А.",
+          "room": "1405",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Технологии искусственного интеллекта, Агафонов А.А. в 09:00 в 1405"
+        },
+        {
+          "id": "4d05e820a39ad0a3",
+          "kind": "exam",
+          "date": "2027-01-14",
+          "dateLabel": "14.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Теория систем и системный анализ",
+          "teacher": "Липачев Е.К.",
+          "room": "1306",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Теория систем и системный анализ, Липачев Е.К. в 10:00 в 1306"
+        }
+      ]
+    },
+    {
+      "id": "11-302",
+      "group": "11-302",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "682c76f04752f2bc",
+          "kind": "exam",
+          "date": "2027-01-11",
+          "dateLabel": "11.01.2027",
+          "time": "14:00",
+          "timeStart": "14:00",
+          "timeEnd": "",
+          "subject": "Технологии искусственного интеллекта",
+          "teacher": "Агафонов А.А.",
+          "room": "1405",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Технологии искусственного интеллекта, Агафонов А.А. B 14:00 в 1405"
+        },
+        {
+          "id": "4756d1bf992d2ea3",
+          "kind": "exam",
+          "date": "2027-01-14",
+          "dateLabel": "14.01.2027",
+          "time": "14:00",
+          "timeStart": "14:00",
+          "timeEnd": "",
+          "subject": "Теория систем и системный анализ, Липачев E.К. B",
+          "teacher": "",
+          "room": "1306",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Теория систем и системный анализ, Липачев E.К. B 14:00 в 1306"
+        }
+      ]
+    },
+    {
+      "id": "11-303",
+      "group": "11-303",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "ca12631080ccc292",
+          "kind": "exam",
+          "date": "2027-01-12",
+          "dateLabel": "12.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Технологии искусственного интеллекта",
+          "teacher": "Агафонов А.А.",
+          "room": "1405",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Технологии искусственного интеллекта, Агафонов А.А. в 09:00 в 1405"
+        },
+        {
+          "id": "3eb7644757016cea",
+          "kind": "exam",
+          "date": "2027-01-15",
+          "dateLabel": "15.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Теория систем и системный анализ",
+          "teacher": "Липачев Е.К.",
+          "room": "1306",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Теория систем и системный анализ, Липачев Е.К. в 10:00 B 1306"
+        }
+      ]
+    },
+    {
+      "id": "11-304",
+      "group": "11-304",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "47eb4900b1cd7138",
+          "kind": "exam",
+          "date": "2027-01-12",
+          "dateLabel": "12.01.2027",
+          "time": "14:00",
+          "timeStart": "14:00",
+          "timeEnd": "",
+          "subject": "Технологии искусственного интеллекта",
+          "teacher": "Агафонов А.А.",
+          "room": "1405",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Технологии искусственного интеллекта, Агафонов А.А. в 14:00 в 1405"
+        },
+        {
+          "id": "91aae00b4f745144",
+          "kind": "exam",
+          "date": "2027-01-15",
+          "dateLabel": "15.01.2027",
+          "time": "14:00",
+          "timeStart": "14:00",
+          "timeEnd": "",
+          "subject": "Теория снстем и системный анализ",
+          "teacher": "Липачев Е.К.",
+          "room": "1306",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Теория снстем и системный анализ, Липачев Е.К. в 14:00 в 1306"
+        }
+      ]
+    },
+    {
+      "id": "11-305",
+      "group": "11-305",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "3e0678df7c4c4f0d",
+          "kind": "exam",
+          "date": "2027-01-09",
+          "dateLabel": "09.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Теория снстем и системный анализ, Еникеева 3.А. в",
+          "teacher": "",
+          "room": "1412",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Теория снстем и системный анализ, Еникеева 3.А. в 10:00 в 1412"
+        },
+        {
+          "id": "5113fceb7fbb0143",
+          "kind": "exam",
+          "date": "2027-01-13",
+          "dateLabel": "13.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Технологии искусственного интеллекта",
+          "teacher": "Агафонов А.А.",
+          "room": "1405",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Технологии искусственного интеллекта, Агафонов А.А. B 09:00 в 1405"
+        }
+      ]
+    },
+    {
+      "id": "11-306",
+      "group": "11-306",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "f57a44f6de8517da",
+          "kind": "exam",
+          "date": "2027-01-09",
+          "dateLabel": "09.01.2027",
+          "time": "14:00",
+          "timeStart": "14:00",
+          "timeEnd": "",
+          "subject": "Теория систем и системный анализ, Еникеева 3.А. в",
+          "teacher": "",
+          "room": "1412",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Теория систем и системный анализ, Еникеева 3.А. в 14:00 в 1412"
+        },
+        {
+          "id": "3895018c2fc7db13",
+          "kind": "exam",
+          "date": "2027-01-13",
+          "dateLabel": "13.01.2027",
+          "time": "14:00",
+          "timeStart": "14:00",
+          "timeEnd": "",
+          "subject": "Технологии искусственного интеллекта",
+          "teacher": "Агафонов А.А.",
+          "room": "1405",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Технологии искусственного интеллекта, Агафонов А.А. в 14:00 в 1405"
+        }
+      ]
+    },
+    {
+      "id": "11-307",
+      "group": "11-307",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "bf45115b3b26072a",
+          "kind": "exam",
+          "date": "2027-01-11",
+          "dateLabel": "11.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Теория систем и системный анализ, Еникеева 3.А. в",
+          "teacher": "",
+          "room": "1412",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Теория систем и системный анализ, Еникеева 3.А. в 10:00 в 1412"
+        },
+        {
+          "id": "c5b6dbf28e43359b",
+          "kind": "exam",
+          "date": "2027-01-14",
+          "dateLabel": "14.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Технологии искусственного интеллекта",
+          "teacher": "Агафонов А.А.",
+          "room": "1405",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Технологии искусственного интеллекта, Агафонов А.А. в 09:00 в 1405"
+        }
+      ]
+    },
+    {
+      "id": "11-308",
+      "group": "11-308",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "5586dbd3335dcc72",
+          "kind": "exam",
+          "date": "2027-01-11",
+          "dateLabel": "11.01.2027",
+          "time": "14:00",
+          "timeStart": "14:00",
+          "timeEnd": "",
+          "subject": "Теория систем и системный анализ, Еникеева 3.А. в",
+          "teacher": "",
+          "room": "1412",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Теория систем и системный анализ, Еникеева 3.А. в 14:00 в 1412"
+        },
+        {
+          "id": "9a60883c2c487a65",
+          "kind": "exam",
+          "date": "2027-01-14",
+          "dateLabel": "14.01.2027",
+          "time": "14:00",
+          "timeStart": "14:00",
+          "timeEnd": "",
+          "subject": "Технологии искусствснного интеллекта",
+          "teacher": "Агафонов А.А.",
+          "room": "1405",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Технологии искусствснного интеллекта, Агафонов А.А. B 14:00 B 1405"
+        }
+      ]
+    },
+    {
+      "id": "11-311",
+      "group": "11-311",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "2dd5efdbdb1e391a",
+          "kind": "exam",
+          "date": "2027-01-09",
+          "dateLabel": "09.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Технологии искусственного интеллекта",
+          "teacher": "Мухамеджанов А.И.",
+          "room": "",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Технологии искусственного интеллекта, Мухамеджанов А.И. B 09:00 .ru/j/7067270198"
+        },
+        {
+          "id": "ab201f8eda3fd52d",
+          "kind": "exam",
+          "date": "2027-01-13",
+          "dateLabel": "13.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Методология научной деятельности",
+          "teacher": "Елизаров А.М.",
+          "room": "",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Методология научной деятельности, Елизаров А.М. в 10:00 https://telemost.yandex.ru/j /44253034470392"
+        }
+      ]
+    },
+    {
+      "id": "11-312",
+      "group": "11-312",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "818186daa75e1fc9",
+          "kind": "exam",
+          "date": "2027-01-09",
+          "dateLabel": "09.01.2027",
+          "time": "14:00",
+          "timeStart": "14:00",
+          "timeEnd": "",
+          "subject": "Технологии искусственного интеллекта",
+          "teacher": "Мухамеджанов А.И.",
+          "room": "",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Технологии искусственного интеллекта, Мухамеджанов А.И. B 14:00 https://telemost.360.yandexhttps://telemost.360.yandex.r w/j/7067270198"
+        },
+        {
+          "id": "f99aaff74ed469a6",
+          "kind": "exam",
+          "date": "2027-01-13",
+          "dateLabel": "13.01.2027",
+          "time": "15:00",
+          "timeStart": "15:00",
+          "timeEnd": "",
+          "subject": "деятельности",
+          "teacher": "Елизаров А.М.",
+          "room": "",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "деятельности, Елизаров А.М. в 15:00 https://telemost.yandex.ru/j/ 44253034470392"
+        }
+      ]
+    },
+    {
+      "id": "11-314a",
+      "group": "11-314a",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "cee00bc1f045d556",
+          "kind": "exam",
+          "date": "2027-01-12",
+          "dateLabel": "12.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "деятельности",
+          "teacher": "Абрамский М.М.",
+          "room": "1509",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "деятельности, Абрамский М.М. в 10:00 в 1509"
+        },
+        {
+          "id": "7d3525cebf99dd75",
+          "kind": "exam",
+          "date": "2027-01-16",
+          "dateLabel": "16.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Технологии искусственного интеллекта",
+          "teacher": "Мухамеджанов А.И.",
+          "room": "1409",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Технологии искусственного интеллекта, Мухамеджанов А.И. в 10:00 в 1409"
+        }
+      ]
+    },
+    {
+      "id": "11-400",
+      "group": "11-400",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "6b6d8d747282f5b0",
+          "kind": "exam",
+          "date": "2027-01-14",
+          "dateLabel": "14.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Теория информации и кодирования",
+          "teacher": "Салимов Ф.И.",
+          "room": "1405",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Теория информации и кодирования, Салимов Ф.И. в 09:00 в 1405"
+        }
+      ]
+    },
+    {
+      "id": "11-401",
+      "group": "11-401",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "8285c3ea799d82e0",
+          "kind": "exam",
+          "date": "2027-01-15",
+          "dateLabel": "15.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Теория информации и кодирования",
+          "teacher": "Салимов Ф.И.",
+          "room": "1405",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Теория информации и кодирования, Салимов Ф.И. в 09:00 в 1405"
+        }
+      ]
+    },
+    {
+      "id": "11-403",
+      "group": "11-403",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "b49e2e5d7cd78d99",
+          "kind": "exam",
+          "date": "2027-01-15",
+          "dateLabel": "15.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Операционные системы",
+          "teacher": "Валиуллин Р.М.",
+          "room": "1305",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Операционные системы, Валиуллин Р.М. в 09:00 в 1305"
+        }
+      ]
+    },
+    {
+      "id": "11-404",
+      "group": "11-404",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "d28ef3510ad0ec15",
+          "kind": "exam",
+          "date": "2027-01-09",
+          "dateLabel": "09.01.2027",
+          "time": "13:00",
+          "timeStart": "13:00",
+          "timeEnd": "",
+          "subject": "Веб-разработка.Дополнительные главы",
+          "teacher": "Дубровец В.О.",
+          "room": "1409",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": true,
+          "rawText": "Дисциплина по выбору: Веб-разработка.Дополнительные главы, Дубровец В.О. в 13:00 в 1409"
+        },
+        {
+          "id": "c78d85b5bf57ac50",
+          "kind": "exam",
+          "date": "2027-01-11",
+          "dateLabel": "11.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Веб-разработка.Дополнительные главы",
+          "teacher": "Кошарский И.Е.",
+          "room": "1508",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": true,
+          "rawText": "Дисциплины по выбору: Веб-разработка.Дополнительные главы, Кошарский И.Е. в 9:00 в 1508, Ахметов Д.Ю. в 18:00 в 1304 Исследование данных, Лернер Э.Ю. в 11:00 в 1305, Чупин М.М. в 10:10 в 1309 Технологии Jаvа, Фасхутдинов А.Н. в 12:00 в 1311 Технологии №ЕТ, Адмакин Д.А. в 10:30 в 1304 Разработка мобильных приложений. Дополнительные главы, Шайхразиев Н.К. в в 15:00 в 1310, Табаченко А.Г. 17:30 в 1311, Зарипова Д.И. в 17:30 в 1508 Разработка приложений дополненной реальности на Uпіtу, Костюк Д.И. в 10:00 в 1310 Основы робототехники.Часть 1, Чеботарева Э.В. в 9:00 в 1409"
+        },
+        {
+          "id": "8793c7c509fcf6d4",
+          "kind": "exam",
+          "date": "2027-01-15",
+          "dateLabel": "15.01.2027",
+          "time": "14:00",
+          "timeStart": "14:00",
+          "timeEnd": "",
+          "subject": "Операционные системы, в",
+          "teacher": "",
+          "room": "1305",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Операционные системы, в 14:00 в 1305"
+        }
+      ]
+    },
+    {
+      "id": "11-405",
+      "group": "11-405",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "37c247d5f0423e6a",
+          "kind": "exam",
+          "date": "2027-01-14",
+          "dateLabel": "14.01.2027",
+          "time": "10:10",
+          "timeStart": "10:10",
+          "timeEnd": "",
+          "subject": "Параллельное программирование",
+          "teacher": "Насрутдинов М.Ф.",
+          "room": "1310",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Параллельное программирование, Насрутдинов М.Ф. B 10:10 B 1310-1311"
+        }
+      ]
+    },
+    {
+      "id": "11-407",
+      "group": "11-407",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "17a5dbf1be963771",
+          "kind": "exam",
+          "date": "2027-01-15",
+          "dateLabel": "15.01.2027",
+          "time": "10:10",
+          "timeStart": "10:10",
+          "timeEnd": "",
+          "subject": "Параллельное программирование",
+          "teacher": "Насрутдинов М.Ф.",
+          "room": "1310",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Параллельное программирование, Насрутдинов М.Ф. B 10:10 B 1310-1311"
+        }
+      ]
+    },
+    {
+      "id": "11-411",
+      "group": "11-411",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "2d31a78b661fa7d6",
+          "kind": "exam",
+          "date": "2027-01-09",
+          "dateLabel": "09.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Групповая динамика и коммуникации в командной разработке",
+          "teacher": "Гузельбаева Г.Я.",
+          "room": "",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Групповая динамика и коммуникации в командной разработке, Гузельбаева Г.Я. B 09:00 https://my.mts- link.ru/j/125200023/10 644512032"
+        },
+        {
+          "id": "84c2d2f5d3ca18cc",
+          "kind": "exam",
+          "date": "2027-01-13",
+          "dateLabel": "13.01.2027",
+          "time": "15:00",
+          "timeStart": "15:00",
+          "timeEnd": "",
+          "subject": "Программная инженерия",
+          "teacher": "Коростелева Д.М.",
+          "room": "",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Программная инженерия, Коростелева Д.М. B 15:00 https://my.mts- link.ru/j/81830937/240 11435960"
+        }
+      ]
+    },
+    {
+      "id": "11-412",
+      "group": "11-412",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "5f2091d38215a140",
+          "kind": "exam",
+          "date": "2027-01-09",
+          "dateLabel": "09.01.2027",
+          "time": "15:00",
+          "timeStart": "15:00",
+          "timeEnd": "",
+          "subject": "Групповая динамика и коммуникации в командной разработке",
+          "teacher": "Гузельбаева Г.Я.",
+          "room": "",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Групповая динамика и коммуникации в командной разработке, Гузельбаева Г.Я. B 15:00 https://my.mts- link.ru/j/125200023/1 0644512032"
+        },
+        {
+          "id": "11cf1e1efabe0d35",
+          "kind": "exam",
+          "date": "2027-01-13",
+          "dateLabel": "13.01.2027",
+          "time": "13:00",
+          "timeStart": "13:00",
+          "timeEnd": "",
+          "subject": "Программная инженерия",
+          "teacher": "Коростелева Д.М.",
+          "room": "",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Программная инженерия, Коростелева Д.М. в 13:00 https://my.mts- link.ru/j/81830937/24 011435960"
+        }
+      ]
+    },
+    {
+      "id": "11-413a",
+      "group": "11-413a",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "e2b2cf7a99197890",
+          "kind": "exam",
+          "date": "2027-01-09",
+          "dateLabel": "09.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Групповая динамика и коммуникации в командной разработке",
+          "teacher": "Камалова А.А.",
+          "room": "1305",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Групповая динамика и коммуникации в командной разработке, Камалова А.А. B 10:00 в 1305"
+        },
+        {
+          "id": "6b5c2edb90ce0de4",
+          "kind": "exam",
+          "date": "2027-01-12",
+          "dateLabel": "12.01.2027",
+          "time": "10:10",
+          "timeStart": "10:10",
+          "timeEnd": "",
+          "subject": "Системная аналитика",
+          "teacher": "Фаррахова Л.Р.",
+          "room": "1409",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Системная аналитика, Фаррахова Л.Р. B 10:10 в 1409"
+        },
+        {
+          "id": "e1a42dc0e7337107",
+          "kind": "exam",
+          "date": "2027-01-15",
+          "dateLabel": "15.01.2027",
+          "time": "15:30",
+          "timeStart": "15:30",
+          "timeEnd": "",
+          "subject": "Программная инженерия",
+          "teacher": "Коростелева Д.М.",
+          "room": "1302",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Программная инженерия, Коростелева Д.М. в 15:30 в 1302"
+        }
+      ]
+    },
+    {
+      "id": "11-501",
+      "group": "11-501",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "f21b660a14639c4c",
+          "kind": "exam",
+          "date": "2027-01-14",
+          "dateLabel": "14.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Базы данных",
+          "teacher": "Мангушева А.Р.",
+          "room": "1509",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Базы данных, Мангушева А.Р. в 09:00 в 1509"
+        }
+      ]
+    },
+    {
+      "id": "11-502",
+      "group": "11-502",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "c1957b803e4be6a8",
+          "kind": "exam",
+          "date": "2027-01-14",
+          "dateLabel": "14.01.2027",
+          "time": "13:50",
+          "timeStart": "13:50",
+          "timeEnd": "",
+          "subject": "Базы данных",
+          "teacher": "Мангушева А.Р.",
+          "room": "1509",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Базы данных, Мангушева А.Р. в 13:50 в 1509"
+        }
+      ]
+    },
+    {
+      "id": "11-504",
+      "group": "11-504",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "38c669eff219d94e",
+          "kind": "exam",
+          "date": "2027-01-09",
+          "dateLabel": "09.01.2027",
+          "time": "12:00",
+          "timeStart": "12:00",
+          "timeEnd": "",
+          "subject": "Введение в бэкенд-разработку",
+          "teacher": "Дубровец В.О.",
+          "room": "1409",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": true,
+          "rawText": "Дисциплина по выбору: Введение в бэкенд-разработку, Дубровец В.О. в 12:00 в 1409"
+        },
+        {
+          "id": "ef480ea5b974d552",
+          "kind": "exam",
+          "date": "2027-01-11",
+          "dateLabel": "11.01.2027",
+          "time": "16:00",
+          "timeStart": "16:00",
+          "timeEnd": "",
+          "subject": "Введение в корпоративную разработку",
+          "teacher": "Кондратьев А.А.",
+          "room": "1409",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": true,
+          "rawText": "Введение в корпоративную разработку, Кондратьев А.А. в 16:00 в 1409, Живова Е.Б. в 16:00 в 1309 Дисциплины по выбору: Введение в фронтенд-разработку, Морозова А.Э. в 18:00 в 1308 Введение в разработку мобильных приложений, Фасхетдинов Р.Р. в 15:00 в 1305 Введение в разработку игровых приложений, Хафизов М.Р. в 10:00 в 1408 Введение в программирование на С++, Аббясов Б.Р. в 10:00 в 1303 Введение в фулстек-разработку, Фаттахов А.Д. в 8:30 в 1509"
+        }
+      ]
+    },
+    {
+      "id": "11-506",
+      "group": "11-506",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "b7bc2d34327906eb",
+          "kind": "exam",
+          "date": "2027-01-15",
+          "dateLabel": "15.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Базы данных",
+          "teacher": "Хайруллин А.Ф.",
+          "room": "1307",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Базы данных, Хайруллин А.Ф. в 10:00 в 1307"
+        }
+      ]
+    },
+    {
+      "id": "11-511",
+      "group": "11-511",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "1de98a8128459348",
+          "kind": "exam",
+          "date": "2027-01-09",
+          "dateLabel": "09.01.2027",
+          "time": "12:00",
+          "timeStart": "12:00",
+          "timeEnd": "",
+          "subject": "Дополнительные главы алгоритмов и структур данных",
+          "teacher": "Будревич А.Д.",
+          "room": "1308",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Дополнительные главы алгоритмов и структур данных, Будревич А.Д. B 12:00 B 1308"
+        },
+        {
+          "id": "3a042d4f92849bf1",
+          "kind": "exam",
+          "date": "2027-01-15",
+          "dateLabel": "15.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Базы данных, Мангушева A.Р. в",
+          "teacher": "",
+          "room": "1509",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Базы данных, Мангушева A.Р. в 09:00 в 1509"
+        }
+      ]
+    },
+    {
+      "id": "11-512",
+      "group": "11-512",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "9230b6cc8746f0e7",
+          "kind": "exam",
+          "date": "2027-01-09",
+          "dateLabel": "09.01.2027",
+          "time": "12:00",
+          "timeStart": "12:00",
+          "timeEnd": "",
+          "subject": "Дополнительные главы алгоритмов и структур данных",
+          "teacher": "Бикмуллин Т.Е.",
+          "room": "1309",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Дополнительные главы алгоритмов и структур данных, Бикмуллин Т.Е. в 12:00 B 1309"
+        },
+        {
+          "id": "358f1e3d6f89aa43",
+          "kind": "exam",
+          "date": "2027-01-15",
+          "dateLabel": "15.01.2027",
+          "time": "13:50",
+          "timeStart": "13:50",
+          "timeEnd": "",
+          "subject": "Базы данных",
+          "teacher": "Мангушева А.Р.",
+          "room": "1509",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Базы данных, Мангушева А.Р. в 13:50 в 1509"
+        }
+      ]
+    },
+    {
+      "id": "11-521",
+      "group": "11-521",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "46e6a7772cd05152",
+          "kind": "exam",
+          "date": "2027-01-12",
+          "dateLabel": "12.01.2027",
+          "time": "17:30",
+          "timeStart": "17:30",
+          "timeEnd": "",
+          "subject": "Введение в бэкенд-разработку",
+          "teacher": "Семенова С.",
+          "room": "",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": true,
+          "rawText": "Дисциплины по выбору: Введение в бэкенд-разработку, Семенова С.B. в 17:30 https://telemost.yandex.ru/j/14194713380084 Введение в разработку мобильных приложений, Гарифуллина А.Д. в 17:30 https://telemost.yandex.ru/j/44358422514271 Введение в фронтенд-разработку, Морозова А.Э. в 17:00 https://telemost.yandex.ru/j/88361189756731"
+        },
+        {
+          "id": "9f25e8773a64f751",
+          "kind": "exam",
+          "date": "2027-01-15",
+          "dateLabel": "15.01.2027",
+          "time": "11:00",
+          "timeStart": "11:00",
+          "timeEnd": "",
+          "subject": "Основы разработки информационных систем",
+          "teacher": "Леухин А.Д.",
+          "room": "",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Основы разработки информационных систем, Леухин А.Д. в 11:00 https://kpfu.mts- link.ru/j/82067161/2482 251306"
+        }
+      ]
+    },
+    {
+      "id": "11-531",
+      "group": "11-531",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "b7e27d4f8b792ac6",
+          "kind": "exam",
+          "date": "2027-01-09",
+          "dateLabel": "09.01.2027",
+          "time": "13:50",
+          "timeStart": "13:50",
+          "timeEnd": "",
+          "subject": "Введение в разработку мобильных приложений",
+          "teacher": "Сапарина В.Т.",
+          "room": "1408",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": true,
+          "rawText": "Дисциплины по выбору: Введение в разработку мобильных приложений, Сапарина В.Т. в 13:50 в 1408 Введение в бэкенд- разработку, Теренин Д.М. B 12:10 B 1304"
+        },
+        {
+          "id": "3c23b47e1c9fffba",
+          "kind": "exam",
+          "date": "2027-01-14",
+          "dateLabel": "14.01.2027",
+          "time": "11:00",
+          "timeStart": "11:00",
+          "timeEnd": "",
+          "subject": "Основы разработки информационных систем",
+          "teacher": "Леухин А.Д.",
+          "room": "1408",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Основы разработки информационных систем, Леухин А.Д. в 11:00 B1408"
+        }
+      ]
+    },
+    {
+      "id": "11-541",
+      "group": "11-541",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "c630b56c5994e5fd",
+          "kind": "exam",
+          "date": "2027-01-12",
+          "dateLabel": "12.01.2027",
+          "time": "15:50",
+          "timeStart": "15:50",
+          "timeEnd": "",
+          "subject": "Основы дизайна уровней, Мухaмеtханоv И.Р. B",
+          "teacher": "Шубин А.",
+          "room": "1306",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": true,
+          "rawText": "Дисциплины по выбору: Основы дизайна уровней, Мухaмеtханоv И.Р. B 15:50 в 1306 Основы игрового дизайна, Шубин А.B. в 15:50 в 1305"
+        }
+      ]
+    },
+    {
+      "id": "11-601",
+      "group": "11-601",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "f3af6c6f3f5b0712",
+          "kind": "exam",
+          "date": "2027-01-09",
+          "dateLabel": "09.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Алгебра и геометрия",
+          "teacher": "Арсланов М.М.",
+          "room": "1307",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Алгебра и геометрия, Арсланов М.М. в 10:00 в 1307"
+        },
+        {
+          "id": "5c5d78a57f5ec961",
+          "kind": "exam",
+          "date": "2027-01-14",
+          "dateLabel": "14.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Математический анализ",
+          "teacher": "Валиахметова Д.Н.",
+          "room": "1110",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Математический анализ, Валиахметова Д.Н. в 10:00 в 1110"
+        }
+      ]
+    },
+    {
+      "id": "11-602",
+      "group": "11-602",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "79c3b817290a2300",
+          "kind": "exam",
+          "date": "2027-01-09",
+          "dateLabel": "09.01.2027",
+          "time": "15:00",
+          "timeStart": "15:00",
+          "timeEnd": "",
+          "subject": "Алгебра и геометрия",
+          "teacher": "Арсланов М.М.",
+          "room": "1307",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Алгебра и геометрия, Арсланов М.М. в 15:00 в 1307"
+        },
+        {
+          "id": "8afbdef36aa07891",
+          "kind": "exam",
+          "date": "2027-01-14",
+          "dateLabel": "14.01.2027",
+          "time": "15:00",
+          "timeStart": "15:00",
+          "timeEnd": "",
+          "subject": "Математический анализ",
+          "teacher": "Валиахметова Д.Н.",
+          "room": "1110",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Математический анализ, Валиахметова Д.Н. в 15:00 в 1110"
+        }
+      ]
+    },
+    {
+      "id": "11-603",
+      "group": "11-603",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "0be83c464a7f8c1f",
+          "kind": "exam",
+          "date": "2027-01-11",
+          "dateLabel": "11.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Алгебра и геометрия",
+          "teacher": "Арсланов М.М.",
+          "room": "1307",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Алгебра и геометрия, Арсланов М.М. в 10:00 B 1307"
+        },
+        {
+          "id": "f949083359ae2b5b",
+          "kind": "exam",
+          "date": "2027-01-15",
+          "dateLabel": "15.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Математический анализ",
+          "teacher": "Валиахметова Д.Н.",
+          "room": "1110",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Математический анализ, Валиахметова Д.Н. B 10:00 B 1110"
+        }
+      ]
+    },
+    {
+      "id": "11-604",
+      "group": "11-604",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "3b328c5ea0ce440a",
+          "kind": "exam",
+          "date": "2027-01-11",
+          "dateLabel": "11.01.2027",
+          "time": "15:00",
+          "timeStart": "15:00",
+          "timeEnd": "",
+          "subject": "Алгебра и геометрия",
+          "teacher": "Арсланов М.М.",
+          "room": "1307",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Алгебра и геометрия, Арсланов М.М. B 15:00 B 1307"
+        },
+        {
+          "id": "063f26c2d9c3d75e",
+          "kind": "exam",
+          "date": "2027-01-15",
+          "dateLabel": "15.01.2027",
+          "time": "15:00",
+          "timeStart": "15:00",
+          "timeEnd": "",
+          "subject": "Математический анализ",
+          "teacher": "Валиахметова Д.Н.",
+          "room": "1110",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Математический анализ, Валиахметова Д.Н. в 15:00 в 1110"
+        }
+      ]
+    },
+    {
+      "id": "11-605",
+      "group": "11-605",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "5dbb4fe9dc64c949",
+          "kind": "exam",
+          "date": "2027-01-11",
+          "dateLabel": "11.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Алгебра и геометрия",
+          "teacher": "Ильин С.Н.",
+          "room": "1308",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Алгебра и геометрия, Ильин С.Н. в 10:00 B 1308"
+        }
+      ]
+    },
+    {
+      "id": "11-606",
+      "group": "11-606",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "3b61c6d1db5c960f",
+          "kind": "exam",
+          "date": "2027-01-12",
+          "dateLabel": "12.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Алгебра и геометрия",
+          "teacher": "ИльинС.Н.",
+          "room": "1308",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Алгебра и геометрия, ИльинС.Н. в 10:00 B 1308"
+        },
+        {
+          "id": "ff6a6b67a53d8835",
+          "kind": "exam",
+          "date": "2027-01-15",
+          "dateLabel": "15.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Информатика и программирование",
+          "teacher": "Салимов Р.Ф.",
+          "room": "1308",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Информатика и программирование, Салимов Р.Ф. в 10:00 в 1308"
+        }
+      ]
+    },
+    {
+      "id": "11-607",
+      "group": "11-607",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "b3e1afa5b1d03ede",
+          "kind": "exam",
+          "date": "2027-01-13",
+          "dateLabel": "13.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Алгебра и геометрия",
+          "teacher": "Ильин С.Н.",
+          "room": "1308",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Алгебра и геометрия, Ильин С.Н. в 10:00 в 1308"
+        },
+        {
+          "id": "289047ec26b7c2c2",
+          "kind": "exam",
+          "date": "2027-01-16",
+          "dateLabel": "16.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Информатика и программирование",
+          "teacher": "Салимов Р.Ф.",
+          "room": "1308",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Информатика и программирование, Салимов Р.Ф. в 10:00 в 1308"
+        }
+      ]
+    },
+    {
+      "id": "11-608",
+      "group": "11-608",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "1b0fcab9e22e9246",
+          "kind": "exam",
+          "date": "2027-01-14",
+          "dateLabel": "14.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Алгебра и геометрия",
+          "teacher": "Ильин С.Н.",
+          "room": "1308",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Алгебра и геометрия, Ильин С.Н. в 10:00 в 1308"
+        }
+      ]
+    },
+    {
+      "id": "11-611",
+      "group": "11-611",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "bcab67f9caa28a75",
+          "kind": "exam",
+          "date": "2027-01-09",
+          "dateLabel": "09.01.2027",
+          "time": "11:00",
+          "timeStart": "11:00",
+          "timeEnd": "",
+          "subject": "Информатика и программирование",
+          "teacher": "Еникеев К.Ш.",
+          "room": "1306",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Информатика и программирование, Еникеев К.Ш. в 11:00 в 1306"
+        },
+        {
+          "id": "88577ae6e92cef52",
+          "kind": "exam",
+          "date": "2027-01-14",
+          "dateLabel": "14.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Математический анализ",
+          "teacher": "Широкова Е.",
+          "room": "1409",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Математический анализ, Широкова Е.A. в 09:00 в 1409"
+        }
+      ]
+    },
+    {
+      "id": "11-612",
+      "group": "11-612",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "21a99aeff6696a3e",
+          "kind": "exam",
+          "date": "2027-01-11",
+          "dateLabel": "11.01.2027",
+          "time": "11:00",
+          "timeStart": "11:00",
+          "timeEnd": "",
+          "subject": "Информатика и программирование",
+          "teacher": "Еникеев К.Ш.",
+          "room": "1509",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Информатика и программирование, Еникеев К.Ш. в 11:00 в 1509"
+        },
+        {
+          "id": "b4adb4784120f81f",
+          "kind": "exam",
+          "date": "2027-01-15",
+          "dateLabel": "15.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Математический анализ",
+          "teacher": "Широкова Е.А.",
+          "room": "1409",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Математический анализ, Широкова Е.А. в 09:00 в 1409"
+        }
+      ]
+    },
+    {
+      "id": "11-621",
+      "group": "11-621",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "ad89643fba75135e",
+          "kind": "exam",
+          "date": "2027-01-11",
+          "dateLabel": "11.01.2027",
+          "time": "13:00",
+          "timeStart": "13:00",
+          "timeEnd": "",
+          "subject": "Математический анализ для ИТ",
+          "teacher": "Гарипов И.Б.",
+          "room": "1110",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Математический анализ для ИТ, Гарипов И.Б. в 13:00 B 1110"
+        },
+        {
+          "id": "3ed535ec7349d943",
+          "kind": "exam",
+          "date": "2027-01-15",
+          "dateLabel": "15.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Информатика и программирование",
+          "teacher": "Еникеев К.Ш.",
+          "room": "1408",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Информатика и программирование, Еникеев К.Ш. B 9:00 B 1408"
+        }
+      ]
+    },
+    {
+      "id": "11-631",
+      "group": "11-631",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "af061bb802e37587",
+          "kind": "exam",
+          "date": "2027-01-09",
+          "dateLabel": "09.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Информатика и программирование",
+          "teacher": "Абрамский М.М.",
+          "room": "1509",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Информатика и программирование, Абрамский М.М. в 10:00 в 1509"
+        },
+        {
+          "id": "b08e97292554bfbf",
+          "kind": "exam",
+          "date": "2027-01-13",
+          "dateLabel": "13.01.2027",
+          "time": "12:00",
+          "timeStart": "12:00",
+          "timeEnd": "",
+          "subject": "Математический анализ для ИТ",
+          "teacher": "Мухамеджанова С.А.",
+          "room": "1509",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Математический анализ для ИТ, Мухамеджанова С.А. B 12:00 B 1509"
+        }
+      ]
+    },
+    {
+      "id": "11-641",
+      "group": "11-641",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "cd7c87f106814426",
+          "kind": "exam",
+          "date": "2027-01-11",
+          "dateLabel": "11.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Математический анализ для IТ",
+          "teacher": "Гарипов И.Б.",
+          "room": "1110",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Математический анализ для IТ, Гарипов И.Б. в 9:00 в 1110"
+        },
+        {
+          "id": "9701b79ded949ab2",
+          "kind": "exam",
+          "date": "2027-01-15",
+          "dateLabel": "15.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Компьютерная математика, Саченков O.A. в",
+          "teacher": "",
+          "room": "1309",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Компьютерная математика, Саченков O.A. в 10:00 в 1309"
+        }
+      ]
+    },
+    {
+      "id": "11.1-521",
+      "group": "11.1-521",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "19c1d7c515f672a5",
+          "kind": "exam",
+          "date": "2027-01-09",
+          "dateLabel": "09.01.2027",
+          "time": "18:00",
+          "timeStart": "18:00",
+          "timeEnd": "",
+          "subject": "Анализ и управление требованиями",
+          "teacher": "Сабирзянов Р.Р.",
+          "room": "1412",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Анализ и управление требованиями, Сабирзянов Р.Р. в 18:00 ауд 1412"
+        }
+      ]
+    },
+    {
+      "id": "11.1-522",
+      "group": "11.1-522",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "ff8009f9ac384d6a",
+          "kind": "exam",
+          "date": "2027-01-13",
+          "dateLabel": "13.01.2027",
+          "time": "18:00",
+          "timeStart": "18:00",
+          "timeEnd": "",
+          "subject": "Анялиз и управление требованиями",
+          "teacher": "Сабирзинов Р.Р.",
+          "room": "",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Анялиз и управление требованиями, Сабирзинов Р.Р. в 18:00 aуд 1412"
+        }
+      ]
+    },
+    {
+      "id": "11.1-531",
+      "group": "11.1-531",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "ae5be7f7ab64a600",
+          "kind": "exam",
+          "date": "2027-01-13",
+          "dateLabel": "13.01.2027",
+          "time": "19:10",
+          "timeStart": "19:10",
+          "timeEnd": "",
+          "subject": "Основы искусственного интеллекта Таланов M.O. B https://telemost.yandex.ru",
+          "teacher": "",
+          "room": "",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Основы искусственного интеллекта Таланов M.O. B 19:10 https://telemost.yandex.ru"
+        }
+      ]
+    },
+    {
+      "id": "11.1-551",
+      "group": "11.1-551",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "b1ab8d43b3cf3f65",
+          "kind": "exam",
+          "date": "2027-01-09",
+          "dateLabel": "09.01.2027",
+          "time": "19:10",
+          "timeStart": "19:10",
+          "timeEnd": "",
+          "subject": "Оценка рисков и экономической эффективности применения искусственного интеллекта в",
+          "teacher": "Лукьяничева Е.О.",
+          "room": "",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Оценка рисков и экономической эффективности применения искусственного интеллекта в 19:10 Лукьяничева Е.О. https://kpfu.mts- link.ruj/91499745/7870 51350/stream- new/825718755"
+        },
+        {
+          "id": "0d0824fbe99e1911",
+          "kind": "exam",
+          "date": "2027-01-12",
+          "dateLabel": "12.01.2027",
+          "time": "17:30",
+          "timeStart": "17:30",
+          "timeEnd": "",
+          "subject": "Соцнальные и янтропологические вопросы нскусственного интеллекта Котляр I.C. B https:/telemost.360.yand ex.ru/j/1450720678",
+          "teacher": "",
+          "room": "",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Соцнальные и янтропологические вопросы нскусственного интеллекта Котляр I.C. B 17:30 https:/telemost.360.yand ex.ru/j/1450720678"
+        }
+      ]
+    },
+    {
+      "id": "11.1-552",
+      "group": "11.1-552",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "202ff48c7f060a54",
+          "kind": "exam",
+          "date": "2027-01-09",
+          "dateLabel": "09.01.2027",
+          "time": "17:30",
+          "timeStart": "17:30",
+          "timeEnd": "",
+          "subject": "Оценка рисков и 3KOHOMичeсKOй эффективности применения искусственного интеллокта в",
+          "teacher": "Лукьяничева Е.О.",
+          "room": "1303",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Оценка рисков и 3KOHOMичeсKOй эффективности применения искусственного интеллокта в 17:30 в 1303 Лукьяничева Е.О. https://kpfu.mts- link.ru/j/91499745/787051 350/stream- new/825718755"
+        }
+      ]
+    },
+    {
+      "id": "11.1-571",
+      "group": "11.1-571",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "55b30fe3c5e8b9c3",
+          "kind": "exam",
+          "date": "2027-01-11",
+          "dateLabel": "11.01.2027",
+          "time": "17:30",
+          "timeStart": "17:30",
+          "timeEnd": "",
+          "subject": "Современные технологии разработки цифровых",
+          "teacher": "Коростелева Д.М.",
+          "room": "",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Современные технологии разработки цифровых Коростелева Д.М. продуктов B 17:30 link.ruj/81830937/2 8930101765"
+        }
+      ]
+    },
+    {
+      "id": "11.1-621",
+      "group": "11.1-621",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "388725ab4cfc2962",
+          "kind": "exam",
+          "date": "2027-01-09",
+          "dateLabel": "09.01.2027",
+          "time": "10:10",
+          "timeStart": "10:10",
+          "timeEnd": "",
+          "subject": "Теория систем и системный анализ",
+          "teacher": "Липачев Е.К.",
+          "room": "",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Теория систем и системный анализ, Липачев Е.К. в 10:10 aуд. 1310"
+        },
+        {
+          "id": "8ef7008156799acb",
+          "kind": "exam",
+          "date": "2027-01-12",
+          "dateLabel": "12.01.2027",
+          "time": "",
+          "timeStart": "",
+          "timeEnd": "",
+          "subject": "Методы анализа и построения ииформацнонных систем",
+          "teacher": "Таланов М.О.",
+          "room": "",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Методы анализа и построения ииформацнонных систем Таланов М.О. https:/telemost.yandex.ru /24009093085018"
+        }
+      ]
+    },
+    {
+      "id": "11.1-631",
+      "group": "11.1-631",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "495226fa0aa86a11",
+          "kind": "exam",
+          "date": "2027-01-09",
+          "dateLabel": "09.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Теория систем и системный анализ",
+          "teacher": "Липачев Е.К.",
+          "room": "1310",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Теория систем и системный анализ, Липачев Е.К. в 10:00 ауд. 1310"
+        },
+        {
+          "id": "778fc54649fbc05e",
+          "kind": "exam",
+          "date": "2027-01-13",
+          "dateLabel": "13.01.2027",
+          "time": "17:30",
+          "timeStart": "17:30",
+          "timeEnd": "",
+          "subject": "Основы технического зрения Абдулганеев P.Р. В в",
+          "teacher": "",
+          "room": "1409",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Основы технического зрения Абдулганеев P.Р. В 17:30 в ауд.1409"
+        }
+      ]
+    },
+    {
+      "id": "11.1-651",
+      "group": "11.1-651",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "72dfdf7e3c72ef55",
+          "kind": "exam",
+          "date": "2027-01-09",
+          "dateLabel": "09.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Математические ОСНОВЫ искусственного интеллекта",
+          "teacher": "Агафонов А.А.",
+          "room": "1405",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Математические ОСНОВЫ искусственного интеллекта, Агафонов А.А. в 10:00 B1405"
+        },
+        {
+          "id": "b0c80f29c0072389",
+          "kind": "exam",
+          "date": "2027-01-12",
+          "dateLabel": "12.01.2027",
+          "time": "19:00",
+          "timeStart": "19:00",
+          "timeEnd": "",
+          "subject": "Введение в программную инженерию Тощев A.C. B",
+          "teacher": "",
+          "room": "1412",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Введение в программную инженерию Тощев A.C. B 19:00 в 1412"
+        }
+      ]
+    },
+    {
+      "id": "11.1-652",
+      "group": "11.1-652",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "233248e7073fde42",
+          "kind": "exam",
+          "date": "2027-01-09",
+          "dateLabel": "09.01.2027",
+          "time": "14:00",
+          "timeStart": "14:00",
+          "timeEnd": "",
+          "subject": "Математические ОСНОВЫ искусственного",
+          "teacher": "Агафонов А.А.",
+          "room": "1405",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Математические ОСНОВЫ искусственного Агафонов А.А. в 14:00 B 1405"
+        },
+        {
+          "id": "cfb847dc5fc76009",
+          "kind": "exam",
+          "date": "2027-01-13",
+          "dateLabel": "13.01.2027",
+          "time": "18:00",
+          "timeStart": "18:00",
+          "timeEnd": "",
+          "subject": "Введение в inedodu инженерию",
+          "teacher": "Тощев А.С.",
+          "room": "1412",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Введение в inedodu инженерию Тощев А.С. в 18:00 B 1412"
+        }
+      ]
+    },
+    {
+      "id": "11.1-661",
+      "group": "11.1-661",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "346d210d99c42e8e",
+          "kind": "exam",
+          "date": "2027-01-13",
+          "dateLabel": "13.01.2027",
+          "time": "17:30",
+          "timeStart": "17:30",
+          "timeEnd": "",
+          "subject": "Практикум по цифровым",
+          "teacher": "Мифтахов А.И.",
+          "room": "1305",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Практикум по цифровым Мифтахов А.И., B 17:30 ауд. 1305"
+        }
+      ]
+    },
+    {
+      "id": "11.1-671",
+      "group": "11.1-671",
+      "course": "",
+      "major": "",
+      "events": [
+        {
+          "id": "4456ac660f2051f2",
+          "kind": "exam",
+          "date": "2027-01-13",
+          "dateLabel": "13.01.2027",
+          "time": "13:50",
+          "timeStart": "13:50",
+          "timeEnd": "",
+          "subject": "Теория систем и системный анализ, Липачев E.K. в",
+          "teacher": "",
+          "room": "1310",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Теория систем и системный анализ, Липачев E.K. в 13:50 ауд. 1310"
+        }
+      ]
+    }
+  ]
+}

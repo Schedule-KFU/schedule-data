@@ -16,6 +16,14 @@ SCHEDULE_FILES = [
 SESSION_FILES = [
     "sessions_ivmiit.json",
 ]
+OPTIONAL_SESSION_FILES = [
+    "credits_ivmiit.json",
+    "sessions_physics.json",
+    "credits_physics.json",
+    "sessions_ifmib.json",
+    "credits_ifmib.json",
+    "sessions_itis.json",
+]
 VALID_SESSION_EVENT_KINDS = {"exam", "consultation", "credit", "diff_credit"}
 CURRICULUM_FILES = [
     "curriculum_ivmiit.json",
@@ -113,7 +121,10 @@ class SchemaAndSafeguardsTests(unittest.TestCase):
             self.assertGreater(checked_disciplines, 0, f"No disciplines in {filename}")
 
     def test_published_session_files_conform_to_client_contract(self):
-        for filename in SESSION_FILES:
+        files_to_check = list(SESSION_FILES) + [
+            fn for fn in OPTIONAL_SESSION_FILES if (ROOT / fn).exists()
+        ]
+        for filename in files_to_check:
             path = ROOT / filename
             self.assertTrue(path.exists(), f"Missing session file: {filename}")
             data = json.loads(path.read_text(encoding="utf-8"))

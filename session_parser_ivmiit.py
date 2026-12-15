@@ -177,12 +177,22 @@ def _parse_date_label(raw_label: str, academic_year: str) -> tuple[str, str]:
 
 def _normalize_building(text: str) -> str:
     low = text.lower()
-    m_krem = re.search(r"крем[л\.]*\s*(\d+[а-яёa-z]?)", low)
+    m_krem = re.search(r"к[р]?ем[л\.]*\s*(\d+[а-яёa-z]?)", low)
     if m_krem:
         return f"Кремл. {m_krem.group(1).upper()}"
     m_spart = re.search(r"спартак\w*\s*(\d+[а-яёa-z]?)", low)
     if m_spart:
         return f"Спартаковская {m_spart.group(1).upper()}"
+    if "сайдашев" in low:
+        if any(k in low for k in ("корп. 3", "корп.3", "к.3")):
+            return "Сайдашева 12 (к.3)"
+        return "Сайдашева 12"
+    if "бутлеров" in low:
+        return "Бутлерова 4"
+    if "межлаук" in low:
+        return "Межлаука 1"
+    if "астрономическ" in low:
+        return "Астрономическая 18"
     if "уникс" in low:
         return "УНИКС"
     if "нужина" in low:
@@ -190,8 +200,18 @@ def _normalize_building(text: str) -> str:
     return ""
 
 
+def _strip_outer_punct(text: str) -> str:
+    s = re.sub(r"\s+", " ", text).strip(" .,:;-–—")
+    # Strip unmatched leading/trailing parens without cutting balanced "(практика QT)"
+    while s.startswith("(") and s.count("(") > s.count(")"):
+        s = s[1:].strip(" .,:;-–—")
+    while s.endswith(")") and s.count(")") > s.count("("):
+        s = s[:-1].strip(" .,:;-–—")
+    return s
+
+
 def _split_cell_entries(cell_text: str) -> list[str]:
-    """Split a single Excel cell into distinct events if multiple times appear on separate lines."""
+    """Split a single Excel cell into distinct events if multiple times or ';' parallel teachers appear."""
     lines = [re.sub(r"\s+", " ", ln).strip() for ln in str(cell_text).splitlines()]
     lines = [ln for ln in lines if ln]
     if not lines:
@@ -207,7 +227,19 @@ def _split_cell_entries(cell_text: str) -> list[str]:
             current.append(ln)
     if current:
         entries.append(" ".join(current))
-    return entries
+
+    expanded = []
+    for entry in entries:
+        semi_parts = [p.strip() for p in entry.split(";") if p.strip()]
+        if len(semi_parts) <= 1:
+            expanded.append(entry)
+            continue
+        # Only split on ';' when continuation parts look like parallel teachers/rooms
+        if all(extract_teachers(p) or ROOM_RE.search(p) for p in semi_parts[1:]):
+            expanded.extend(semi_parts)
+        else:
+            expanded.append(entry)
+    return expanded
 
 
 def _clean_group_header(raw_header: str) -> tuple[str, str]:
@@ -230,12 +262,14 @@ def parse_session_entry(
     date_label: str,
     default_kind: str = "exam",
     consult_link: str = "",
+    inherited_subject: str = "",
+    inherited_time: tuple[str, str, str] = ("", "", ""),
 ) -> dict | None:
     text = re.sub(r"\s+", " ", raw_entry).strip()
     if len(text) < 4:
         return None
     low = text.lower()
-    if any(skip in low for skip in ("заместитель директора", "ответственный за расписание", "утверждаю")):
+    if any(skip in low for skip in ("заместитель директора", "зам. дир", "зам.дир", "ответственный за расписание", "утверждаю")):
         return None
 
     # 1. Kind
@@ -293,23 +327,34 @@ def parse_session_entry(
     subj = re.sub(r"\s*[-–—]\s*дистанционно.*$", "", subj, flags=re.I)
     subj = re.sub(r"\bдистанционно\s+по\s+ссылке\b.*$", "", subj, flags=re.I)
     subj = re.sub(r"\bауд\.?\s*[0-9А-Яа-яA-Za-z/,\s-]*(\([^)]*\))?", "", subj, flags=re.I)
-    subj = re.sub(r"\(\s*[Кк]рем[л\.]*[^)]*\)", "", subj)
+    subj = re.sub(r"\(\s*[Кк][р]?ем[л\.]*[^)]*\)", "", subj)
     subj = re.sub(r"\(\s*[Сс]партак[^)]*\)", "", subj)
+    subj = re.sub(r"\(\s*[Сс]айдашев[^)]*\)", "", subj)
+    subj = re.sub(r"\(\s*[Бб]утлеров[^)]*\)", "", subj)
     if teachers:
         first_teacher = teachers[0]
         surname = first_teacher.split()[0]
         idx = subj.find(surname)
-        if idx > 0:
+        if idx >= 0:
             subj = subj[:idx]
-    subj = re.sub(r"\s+", " ", subj).strip(" .,:;-–—()")
+    subj = _strip_outer_punct(subj)
+
+    # Continuation segment for parallel teacher (e.g. "Ситдикова Ф.Б.ауд. 904 (Кремл. 35)")
+    if not subj and inherited_subject and (teacher or room or is_distance):
+        subj = inherited_subject
+        if not time_display and inherited_time[0]:
+            time_display, time_start, time_end = inherited_time
+
     if not subj:
+        if teacher and not time_display and not room and not is_distance:
+            return None
         subj = text[:120]
 
     raw_with_link = text
     if kind == "consultation" and is_distance and consult_link and consult_link not in raw_with_link:
         raw_with_link = f"{text} ({consult_link})"
 
-    stable_key = f"{group_name}|{iso_date}|{time_start}|{kind}|{subj.lower()}|{subgroup or ''}"
+    stable_key = f"{group_name}|{iso_date}|{time_start}|{kind}|{subj.lower()}|{subgroup or ''}|{teacher.lower()}|{room.lower()}"
     event_id = hashlib.sha1(stable_key.encode("utf-8")).hexdigest()[:16]
 
     return {
@@ -401,6 +446,12 @@ def parse_ivmiit_session_workbook(
 
             group_name, profile_hint = _clean_group_header(raw_group_str)
             major_raw = str(cell_val(max(1, header_row - 2), c) or "").strip()
+            if not major_raw and header_row + 1 <= ws.max_row:
+                below_date = cell_val(header_row + 1, current_date_col)
+                if not below_date:
+                    below_val = str(cell_val(header_row + 1, c) or "").strip()
+                    if re.search(r"\b\d{2}\.\d{2}\.\d{2}\b", below_val):
+                        major_raw = below_val
             major = re.sub(r"\s+", " ", major_raw)
             if profile_hint and profile_hint.lower() not in major.lower():
                 major = f"{major} — {profile_hint}" if major else profile_hint
@@ -439,6 +490,8 @@ def parse_ivmiit_session_workbook(
 
                 entries = _split_cell_entries(cell_str)
                 parsed_any = False
+                last_subject = ""
+                last_time = ("", "", "")
                 for entry in entries:
                     ev = parse_session_entry(
                         raw_entry=entry,
@@ -447,9 +500,15 @@ def parse_ivmiit_session_workbook(
                         date_label=date_label,
                         default_kind=default_event_kind,
                         consult_link=meta["consult_link"],
+                        inherited_subject=last_subject,
+                        inherited_time=last_time,
                     )
                     if ev:
                         parsed_any = True
+                        if ev["subject"]:
+                            last_subject = ev["subject"]
+                        if ev["time"]:
+                            last_time = (ev["time"], ev["timeStart"], ev["timeEnd"])
                         grp = groups_by_id.setdefault(
                             meta["group"],
                             {
