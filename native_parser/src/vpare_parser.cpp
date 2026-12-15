@@ -721,36 +721,50 @@ static ParsedDate parse_date_string(const std::string& raw, const AcademicContex
     if (s.empty()) return {};
     std::string low = utf8_lower(s);
 
-    // 1. DD.MM.YYYY or DD.MM.YY
+    // 1. DD.MM.YYYY or DD.MM.YY or DD.MM
     for (size_t i = 0; i + 4 < s.size(); ++i) {
-        if (std::isdigit(static_cast<unsigned char>(s[i]))) {
-            int d = 0, m = 0, y = 0;
-            size_t j = i;
-            while (j < s.size() && std::isdigit(static_cast<unsigned char>(s[j])) && j - i < 2) {
-                d = d * 10 + (s[j++] - '0');
+        if (!std::isdigit(static_cast<unsigned char>(s[i]))) continue;
+        // Left boundary: never start mid-number or mid-dotted-code (e.g. FGOS "03.05.01" -> "05.01")
+        if (i > 0) {
+            unsigned char prev = static_cast<unsigned char>(s[i - 1]);
+            if (std::isdigit(prev) || prev == '.' || prev == '/') continue;
+        }
+
+        int d = 0, m = 0, y = 0;
+        size_t j = i;
+        while (j < s.size() && std::isdigit(static_cast<unsigned char>(s[j])) && j - i < 2) {
+            d = d * 10 + (s[j++] - '0');
+        }
+        if (j >= s.size() || (s[j] != '.' && s[j] != '/')) continue;
+        ++j;
+        size_t ms = j;
+        while (j < s.size() && std::isdigit(static_cast<unsigned char>(s[j])) && j - ms < 2) {
+            m = m * 10 + (s[j++] - '0');
+        }
+        if (j == ms || (j < s.size() && std::isdigit(static_cast<unsigned char>(s[j])))) continue;
+
+        bool has_year = false;
+        if (j + 1 < s.size() && (s[j] == '.' || s[j] == '/') && std::isdigit(static_cast<unsigned char>(s[j + 1]))) {
+            has_year = true;
+            ++j;
+            size_t ys = j;
+            while (j < s.size() && std::isdigit(static_cast<unsigned char>(s[j])) && j - ys < 4) {
+                y = y * 10 + (s[j++] - '0');
             }
-            if (j < s.size() && (s[j] == '.' || s[j] == '/')) {
-                ++j;
-                size_t ms = j;
-                while (j < s.size() && std::isdigit(static_cast<unsigned char>(s[j])) && j - ms < 2) {
-                    m = m * 10 + (s[j++] - '0');
-                }
-                if (d >= 1 && d <= 31 && m >= 1 && m <= 12) {
-                    if (j < s.size() && (s[j] == '.' || s[j] == '/')) {
-                        ++j;
-                        size_t ys = j;
-                        while (j < s.size() && std::isdigit(static_cast<unsigned char>(s[j])) && j - ys < 4) {
-                            y = y * 10 + (s[j++] - '0');
-                        }
-                        if (j - ys == 2) y += 2000;
-                    }
-                    if (y == 0) y = (m >= 9) ? ctx.start_year : ctx.end_year;
-                    if (y >= 2020 && y <= 2035) {
-                        char buf[16];
-                        std::snprintf(buf, sizeof(buf), "%04d-%02d-%02d", y, m, d);
-                        return {buf, s, true};
-                    }
-                }
+            size_t ylen = j - ys;
+            if (j < s.size() && (std::isdigit(static_cast<unsigned char>(s[j])) || s[j] == '.' || s[j] == '/')) {
+                continue;
+            }
+            if (ylen == 2) y += 2000;
+            else if (ylen != 4) continue;
+        }
+
+        if (d >= 1 && d <= 31 && m >= 1 && m <= 12) {
+            if (!has_year) y = (m >= 9) ? ctx.start_year : ctx.end_year;
+            if (y >= 2020 && y <= 2035) {
+                char buf[16];
+                std::snprintf(buf, sizeof(buf), "%04d-%02d-%02d", y, m, d);
+                return {buf, s, true};
             }
         }
     }
@@ -796,7 +810,7 @@ static ParsedTime parse_time_range(const std::string& text) {
     };
 
     for (size_t i = 0; i + 3 < text.size(); ++i) {
-        if (i > 0 && std::isdigit(static_cast<unsigned char>(text[i - 1]))) continue;
+        if (i > 0 && (std::isdigit(static_cast<unsigned char>(text[i - 1])) || text[i - 1] == '.' || text[i - 1] == '/')) continue;
         // Skip date patterns like 23.05.2026 or code 09.03.02
         if (!std::isdigit(static_cast<unsigned char>(text[i]))) continue;
         size_t j = i;
@@ -809,8 +823,14 @@ static ParsedTime parse_time_range(const std::string& text) {
         if (j + 1 >= text.size() || !std::isdigit(static_cast<unsigned char>(text[j])) || !std::isdigit(static_cast<unsigned char>(text[j + 1]))) continue;
         int m1 = (text[j] - '0') * 10 + (text[j + 1] - '0');
         j += 2;
-        // Reject if followed by '.' + digit (that's DD.MM.YY or 09.03.02)
-        if (j + 1 < text.size() && text[j] == '.' && std::isdigit(static_cast<unsigned char>(text[j + 1]))) continue;
+        // Reject if followed by digit ("12.20" inside "17.12.2026"), or '.'/'/' followed by optional spaces + digit ("11.01. 2027", "09.03.02")
+        // Allow trailing sentence period before non-digit text like "12.10. ауд. 1113".
+        if (j < text.size() && std::isdigit(static_cast<unsigned char>(text[j]))) continue;
+        if (j < text.size() && (text[j] == '.' || text[j] == '/')) {
+            size_t p = j + 1;
+            while (p < text.size() && text[p] == ' ') ++p;
+            if (p < text.size() && std::isdigit(static_cast<unsigned char>(text[p]))) continue;
+        }
         if (h1 < 7 || h1 > 22 || m1 < 0 || m1 > 59) continue;
 
         size_t end_pos = j;
@@ -932,6 +952,7 @@ static LocationInfo extract_location(const std::string& text) {
     // Check building keywords (slice right after "кремл" so week numbers like "10-18 нед." never spoof building 18)
     size_t kr_pos = low.find("кремл");
     if (kr_pos == std::string::npos) kr_pos = low.find("крем.");
+    if (kr_pos == std::string::npos) kr_pos = low.find("кемл.");
     if (kr_pos != std::string::npos) {
         std::string kr_window = low.substr(kr_pos, std::min<size_t>(28, low.size() - kr_pos));
         if (contains_ci(kr_window, "16а") || contains_ci(kr_window, "16 а")) loc.building = "Кремл. 16А";
@@ -949,6 +970,18 @@ static LocationInfo extract_location(const std::string& text) {
         loc.building = "Нужина 2";
     } else if (contains_ci(low, "татарстан")) {
         loc.building = "Татарстан 2";
+    } else if (contains_ci(low, "сайдашев")) {
+        if (contains_ci(low, "корп. 3") || contains_ci(low, "корп.3") || contains_ci(low, "к.3")) loc.building = "Сайдашева 12 (к.3)";
+        else loc.building = "Сайдашева 12";
+    } else if (contains_ci(low, "бутлеров")) {
+        loc.building = "Бутлерова 4";
+    } else if (contains_ci(low, "спартаков")) {
+        if (contains_ci(low, "2а") || contains_ci(low, "2 а")) loc.building = "Спартаковская 2А";
+        else loc.building = "Спартаковская 2";
+    } else if (contains_ci(low, "межлаук")) {
+        loc.building = "Межлаука 1";
+    } else if (contains_ci(low, "астрономическ")) {
+        loc.building = "Астрономическая 18";
     } else if (contains_ci(low, "к.маркс") || contains_ci(low, "к. маркс") || contains_ci(low, "карла маркс") || contains_ci(low, "к.марков")) {
         if (contains_ci(low, "76")) loc.building = "К. Маркса 76 (к.2)";
         else if (contains_ci(low, "74а") || contains_ci(low, "74 а")) loc.building = "К. Маркса 74А";
@@ -1011,12 +1044,38 @@ static bool is_footer_or_junk(const std::string& text) {
            contains_ci(low, "департамент образования") ||
            contains_ci(low, "учебно-методическ") ||
            contains_ci(low, "директор института") ||
+           contains_ci(low, "зам. дир") ||
+           contains_ci(low, "зам.дир") ||
            contains_ci(low, "зам. директора") ||
            contains_ci(low, "заместитель директора") ||
-           contains_ci(low, "проректор") ||
-           contains_ci(low, "гришина") ||
-           contains_ci(low, "хафизова") ||
-           contains_ci(low, "яббаров");
+           contains_ci(low, "ответственный за расписание") ||
+           contains_ci(low, "ответственный за составление") ||
+           contains_ci(low, "проректор");
+}
+
+static bool looks_like_major_header_cell(const std::string& text) {
+    std::string s = clean_spaces(text);
+    if (s.empty()) return false;
+    // Detect FGOS major code pattern like "(09.03.02)" or "01.03.02 ..." without an actual time or room
+    bool has_fgos = false;
+    for (size_t i = 0; i + 8 <= s.size(); ++i) {
+        if (std::isdigit(static_cast<unsigned char>(s[i])) &&
+            std::isdigit(static_cast<unsigned char>(s[i + 1])) &&
+            s[i + 2] == '.' &&
+            std::isdigit(static_cast<unsigned char>(s[i + 3])) &&
+            std::isdigit(static_cast<unsigned char>(s[i + 4])) &&
+            s[i + 5] == '.' &&
+            std::isdigit(static_cast<unsigned char>(s[i + 6])) &&
+            std::isdigit(static_cast<unsigned char>(s[i + 7]))) {
+            has_fgos = true;
+            break;
+        }
+    }
+    if (!has_fgos) return false;
+    auto pt = parse_time_range(s);
+    auto loc = extract_location(s);
+    auto tm = extract_teacher(s);
+    return !pt.valid && loc.room.empty() && !loc.is_distance && tm.name.empty();
 }
 
 // ============================================================================
@@ -1105,6 +1164,11 @@ static std::vector<SessionEvent> parse_session_cell(
         }
     }
 
+    std::string last_subject;
+    std::string last_time;
+    std::string last_time_start;
+    std::string last_time_end;
+
     for (const auto& seg : expanded) {
         if (seg.size() < 4 || is_footer_or_junk(seg)) continue;
         std::string work = seg;
@@ -1192,6 +1256,35 @@ static std::vector<SessionEvent> parse_session_cell(
             if (!stripped) break;
         }
         subj = trim_punct(subj);
+
+        // Parallel subgroup/teacher continuation inside the same cell (e.g.
+        // "Иностранный язык. 15.50, Закирова Г.Ш. ауд. 801; Ситдикова Ф.Б. ауд. 904"):
+        // inherit subject and time from the preceding segment instead of using teacher+room as subject.
+        if (subj.empty() && !last_subject.empty() && (!tm.name.empty() || !loc.room.empty() || loc.is_distance)) {
+            subj = last_subject;
+            if (!pt.valid && ev.time.empty() && !last_time.empty()) {
+                ev.time = last_time;
+                ev.time_start = last_time_start;
+                ev.time_end = last_time_end;
+            }
+        } else if (!subj.empty()) {
+            last_subject = subj;
+            if (!ev.time.empty()) {
+                last_time = ev.time;
+                last_time_start = ev.time_start;
+                last_time_end = ev.time_end;
+            }
+        }
+
+        // Skip standalone signature cells containing only a person's name (e.g. footer "Гришина Л.А.")
+        // with no subject, no time, no room, and no online marker.
+        if (subj.empty() && !tm.name.empty() && ev.time.empty() && ev.room.empty() && !ev.is_distance) {
+            std::string trimmed_work = trim_punct(clean_spaces(work));
+            if (trimmed_work.size() <= tm.name.size() + 3) {
+                continue;
+            }
+        }
+
         if (subj.empty()) subj = trim_punct(work);
         ev.subject = subj;
 
@@ -1458,11 +1551,17 @@ static std::vector<HeaderBlock> detect_group_columns(const SheetTable& sheet) {
             if (contains_ci(low_sheet, "курс")) hb.course = sheet.name;
         }
 
-        // Major from meta_row at same col
+        // Major from meta_row at same col, or from row immediately below group header (e.g. IVMIIT credits XLSX)
         if (meta_row >= 1) {
             std::string maj = sheet.get(meta_row, c);
             if (!maj.empty() && !contains_ci(utf8_lower(maj), "курс")) {
                 hb.major = maj;
+            }
+        }
+        if (hb.major.empty()) {
+            std::string below = sheet.get(best_header_row + 1, c);
+            if (looks_like_major_header_cell(below)) {
+                hb.major = clean_spaces(below);
             }
         }
 
@@ -1813,6 +1912,9 @@ static VpareParseResult parse_sheets_internal(
                 if (cit == row_cells.end() || cit->second.empty()) continue;
 
                 ParsedDate pd = current_date_by_anchor[hb.date_or_day_col];
+                if (!pd.valid && (looks_like_major_header_cell(cit->second) || r == hb.group_row + 1)) {
+                    continue;
+                }
                 std::string t_fallback = hb.time_col > 0 ? current_time_by_col[hb.time_col] : "";
                 auto events = parse_session_cell(cit->second, pd, t_fallback, kind);
                 if (events.empty()) continue;
@@ -1988,6 +2090,19 @@ static bool try_parse_row_per_event_table(
         }
     }
 
+    // Reject session-period summary tables ("Направление | Группа | Курс | Зачетная сессия | Экзаменационная сессия")
+    if (header_hits == 0) {
+        std::string first_two_low;
+        for (size_t r = row_offset; r < std::min<size_t>(row_offset + 2, rows.size()); ++r) {
+            for (const auto& cell : rows[r]) {
+                first_two_low += " " + utf8_lower(cell);
+            }
+        }
+        bool has_period_cols = (contains_ci(first_two_low, "зачетная сессия") || contains_ci(first_two_low, "зачётная сессия"))
+            && contains_ci(first_two_low, "экзаменационная сессия");
+        if (has_period_cols) return false;
+    }
+
     size_t data_start = (header_hits >= 2) ? (header_row + 1) : 0;
 
     // 2. Infer any missing columns from actual row content (handles missing/empty header cells!)
@@ -2023,6 +2138,9 @@ static bool try_parse_row_per_event_table(
     if (col_subject < 0) col_subject = pick_best(text_len, 4, {col_teacher, col_date, col_time, col_room});
 
     if (col_subject < 0 || (col_date < 0 && col_time < 0)) return false;
+    // Without recognized schedule headers, require at least one schedule signal beyond dates
+    // (time, teacher, or room) so arbitrary date/group tables are never misparsed as exams.
+    if (header_hits == 0 && col_time < 0 && col_teacher < 0 && col_room < 0) return false;
 
     int added = 0;
     auto& grp = out_groups[active_group];
@@ -2045,6 +2163,8 @@ static bool try_parse_row_per_event_table(
         std::string room_raw = cell_at(col_room);
 
         if (subj.empty() || is_footer_or_junk(subj)) continue;
+        // Skip rows where the "subject" cell is just a group code (e.g. "06-152")
+        if (extract_first_group_in_text(subj) == subj) continue;
         // Skip repeated header rows inside continued tables
         std::string subj_low = utf8_lower(subj);
         if (contains_ci(subj_low, "дисциплина") && subj.size() < 24) continue;
@@ -2129,6 +2249,444 @@ static bool try_parse_row_per_event_table(
     return added > 0;
 }
 
+struct ParsedDateRange {
+    std::string start_iso;
+    std::string display;       // "11.01.2027 – 25.01.2027"
+    std::string short_display; // "11.01 – 25.01"
+};
+
+static std::vector<std::string> extract_all_groups_in_text(const std::string& text) {
+    std::vector<std::string> out;
+    size_t i = 0;
+    while (i < text.size()) {
+        // Group code pattern: 2 digits + '-' (or '.'+digit+'-') + 3..4 digits
+        if (i + 5 < text.size() &&
+            std::isdigit(static_cast<unsigned char>(text[i])) &&
+            std::isdigit(static_cast<unsigned char>(text[i + 1])) &&
+            (i == 0 || !std::isdigit(static_cast<unsigned char>(text[i - 1])))) {
+            size_t p = i + 2;
+            if (p + 2 < text.size() && text[p] == '.' && std::isdigit(static_cast<unsigned char>(text[p + 1]))) {
+                p += 2;
+            }
+            if (p < text.size() && (text[p] == '-' || text[p] == '_')) {
+                size_t ds = p + 1;
+                size_t de = ds;
+                while (de < text.size() && std::isdigit(static_cast<unsigned char>(text[de]))) ++de;
+                if (de - ds >= 3 && de - ds <= 4) {
+                    std::string code = text.substr(i, de - i);
+                    for (char& ch : code) if (ch == '_') ch = '-';
+                    bool dup = false;
+                    for (const auto& ex : out) if (ex == code) { dup = true; break; }
+                    if (!dup) out.push_back(code);
+                    i = de;
+                    continue;
+                }
+            }
+        }
+        ++i;
+    }
+    return out;
+}
+
+static std::vector<ParsedDateRange> extract_all_date_ranges(const std::string& raw, const AcademicContext& ctx) {
+    std::vector<ParsedDateRange> out;
+    // Scan for DD.MM[. ]YYYY (or DD.MM) followed by '-' / en-dash / em-dash and another DD.MM[. ]YYYY
+    auto parse_one = [&](size_t pos, size_t& end_pos, int& d, int& m, int& y) -> bool {
+        if (pos + 4 >= raw.size() || !std::isdigit(static_cast<unsigned char>(raw[pos]))) return false;
+        if (pos > 0 && (std::isdigit(static_cast<unsigned char>(raw[pos - 1])) || raw[pos - 1] == '.')) return false;
+        size_t j = pos;
+        d = 0; m = 0; y = 0;
+        while (j < raw.size() && std::isdigit(static_cast<unsigned char>(raw[j])) && j - pos < 2) d = d * 10 + (raw[j++] - '0');
+        if (j >= raw.size() || raw[j] != '.') return false;
+        ++j;
+        size_t ms = j;
+        while (j < raw.size() && std::isdigit(static_cast<unsigned char>(raw[j])) && j - ms < 2) m = m * 10 + (raw[j++] - '0');
+        if (j == ms || d < 1 || d > 31 || m < 1 || m > 12) return false;
+        if (j < raw.size() && raw[j] == '.') {
+            ++j;
+            while (j < raw.size() && raw[j] == ' ') ++j; // tolerate typo "11.01. 2027"
+            size_t ys = j;
+            while (j < raw.size() && std::isdigit(static_cast<unsigned char>(raw[j])) && j - ys < 4) y = y * 10 + (raw[j++] - '0');
+            if (j - ys == 2) y += 2000;
+            else if (j - ys != 4) return false;
+            if (y < 2020 || y > 2035) return false;
+        } else {
+            y = (m >= 9) ? ctx.start_year : ctx.end_year;
+        }
+        end_pos = j;
+        return true;
+    };
+
+    size_t i = 0;
+    while (i + 12 < raw.size()) {
+        int d1 = 0, m1 = 0, y1 = 0;
+        size_t e1 = 0;
+        if (parse_one(i, e1, d1, m1, y1)) {
+            size_t k = e1;
+            while (k < raw.size() && raw[k] == ' ') ++k;
+            bool is_dash = false;
+            if (k < raw.size() && raw[k] == '-') { is_dash = true; ++k; }
+            else if (k + 2 < raw.size() && static_cast<unsigned char>(raw[k]) == 0xE2 &&
+                     static_cast<unsigned char>(raw[k + 1]) == 0x80 &&
+                     (static_cast<unsigned char>(raw[k + 2]) == 0x93 || static_cast<unsigned char>(raw[k + 2]) == 0x94)) {
+                is_dash = true;
+                k += 3;
+            }
+            if (is_dash) {
+                while (k < raw.size() && raw[k] == ' ') ++k;
+                int d2 = 0, m2 = 0, y2 = 0;
+                size_t e2 = 0;
+                if (parse_one(k, e2, d2, m2, y2)) {
+                    char iso[16], full[48], shrt[24];
+                    std::snprintf(iso, sizeof(iso), "%04d-%02d-%02d", y1, m1, d1);
+                    std::snprintf(full, sizeof(full), "%02d.%02d.%04d \xE2\x80\x93 %02d.%02d.%04d", d1, m1, y1, d2, m2, y2);
+                    std::snprintf(shrt, sizeof(shrt), "%02d.%02d \xE2\x80\x93 %02d.%02d", d1, m1, d2, m2);
+                    out.push_back({iso, full, shrt});
+                    i = e2;
+                    continue;
+                }
+            }
+        }
+        ++i;
+    }
+    return out;
+}
+
+static bool starts_with_fgos_code(const std::string& s) {
+    return s.size() >= 8 &&
+        std::isdigit(static_cast<unsigned char>(s[0])) &&
+        std::isdigit(static_cast<unsigned char>(s[1])) &&
+        s[2] == '.' &&
+        std::isdigit(static_cast<unsigned char>(s[3])) &&
+        std::isdigit(static_cast<unsigned char>(s[4])) &&
+        s[5] == '.' &&
+        std::isdigit(static_cast<unsigned char>(s[6])) &&
+        std::isdigit(static_cast<unsigned char>(s[7])) &&
+        (s.size() == 8 || !std::isdigit(static_cast<unsigned char>(s[8])));
+}
+
+static std::string strip_fgos_prefix(const std::string& s) {
+    if (starts_with_fgos_code(s)) return clean_spaces(s.substr(8));
+    return clean_spaces(s);
+}
+
+static bool is_session_periods_summary_document(const std::vector<std::string>& lines) {
+    bool mentions_sroki = false;
+    bool has_credit_period_col = false;
+    bool has_exam_period_col = false;
+    bool has_schedule_headers = false;
+    int time_count = 0;
+    int date_range_count = 0;
+
+    AcademicContext probe_ctx;
+    for (const auto& raw : lines) {
+        if (raw.empty() || raw == "===TABLE_START===" || raw == "===TABLE_END===" || raw == "===PAGE_BREAK===") continue;
+        std::string low = utf8_lower(raw);
+        if (contains_ci(low, "сроки") && (contains_ci(low, "сесси") || contains_ci(low, "экзаменац") || contains_ci(low, "зачет") || contains_ci(low, "зачёт"))) {
+            mentions_sroki = true;
+        }
+        if (contains_ci(low, "зачетная сессия") || contains_ci(low, "зачётная сессия")) has_credit_period_col = true;
+        if (contains_ci(low, "экзаменационная сессия")) has_exam_period_col = true;
+        if (contains_ci(low, "преподавател") || contains_ci(low, "дисциплин") || contains_ci(low, "аудитор")) has_schedule_headers = true;
+        if (parse_time_range(raw).valid) ++time_count;
+        date_range_count += static_cast<int>(extract_all_date_ranges(raw, probe_ctx).size());
+    }
+
+    if (has_schedule_headers || (time_count >= 2 && date_range_count < 4)) return false;
+    return (mentions_sroki && date_range_count >= 1) || (has_credit_period_col && has_exam_period_col && date_range_count >= 1);
+}
+
+static void append_period_events_for_groups(
+    const std::vector<std::string>& group_codes,
+    const std::vector<std::string>& profiles,
+    const std::string& course_label,
+    const std::vector<ParsedDateRange>& chosen_ranges,
+    VpareImportKind kind,
+    std::map<std::string, SessionGroup>& out_groups
+) {
+    if (group_codes.empty() || chosen_ranges.empty()) return;
+    const bool is_credits = (kind == VPARE_IMPORT_CREDITS);
+    const std::string base_title = is_credits ? "Зачётная сессия" : "Экзаменационная сессия";
+    const std::string ev_kind = is_credits ? "credit" : "exam";
+
+    std::string combined_major;
+    if (!profiles.empty()) {
+        combined_major = profiles[0];
+        if (profiles.size() > 1) {
+            // Keep clean base major without profile suffix if multiple profiles share one group
+            size_t lp = combined_major.find('(');
+            if (lp != std::string::npos && lp > 2) combined_major = clean_spaces(combined_major.substr(0, lp));
+        }
+    }
+
+    for (const auto& gcode : group_codes) {
+        auto& grp = out_groups[gcode];
+        if (grp.id.empty()) {
+            grp.id = gcode;
+            grp.group = gcode;
+            grp.course = course_label;
+            grp.major = combined_major;
+        }
+        for (size_t idx = 0; idx < chosen_ranges.size(); ++idx) {
+            const auto& r = chosen_ranges[idx];
+            SessionEvent ev;
+            ev.kind = ev_kind;
+            ev.date = r.start_iso;
+            ev.date_label = r.display;
+            ev.time = r.short_display;
+            ev.subject = base_title;
+            if (chosen_ranges.size() > 1 && idx < profiles.size() && !profiles[idx].empty()) {
+                ev.subject += " \xE2\x80\x94 " + profiles[idx];
+            }
+            ev.raw_text = ev.subject + " | " + r.display;
+
+            bool dup = false;
+            for (const auto& ex : grp.events) {
+                if (ex.date == ev.date && ex.time == ev.time && ex.subject == ev.subject) {
+                    dup = true;
+                    break;
+                }
+            }
+            if (!dup) grp.events.push_back(std::move(ev));
+        }
+    }
+}
+
+static VpareParseResult parse_session_periods_document(
+    const std::vector<std::string>& lines,
+    VpareImportKind kind,
+    const std::string& filename
+) {
+    if (kind == VPARE_IMPORT_SCHEDULE) {
+        return make_error("This PDF lists session dates (Сроки сессии). Please import it as Credits or Exams.");
+    }
+
+    SheetTable probe_sheet;
+    probe_sheet.name = "PDF";
+    int pr = 0;
+    for (const auto& l : lines) {
+        if (pr >= 30) break;
+        if (!l.empty() && l != "===TABLE_START===" && l != "===TABLE_END===" && l != "===PAGE_BREAK===") {
+            probe_sheet.cells[++pr][1] = l;
+        }
+    }
+    AcademicContext ctx = detect_academic_context(filename, {probe_sheet});
+
+    std::map<std::string, SessionGroup> groups;
+    std::string active_section_course;
+
+    auto detect_section_course = [&](const std::string& low) {
+        if (contains_ci(low, "магистратур")) {
+            active_section_course = "Магистратура";
+            return;
+        }
+        if (contains_ci(low, "курс")) {
+            for (size_t k = 0; k < low.size(); ++k) {
+                if (low[k] >= '1' && low[k] <= '6' &&
+                    (k == 0 || !std::isdigit(static_cast<unsigned char>(low[k - 1]))) &&
+                    (k + 1 == low.size() || !std::isdigit(static_cast<unsigned char>(low[k + 1])))) {
+                    active_section_course = std::string(1, low[k]) + " курс";
+                    return;
+                }
+            }
+        }
+    };
+
+    // Path A: structured tables (===TABLE_START=== ... ===TABLE_END=== from Windows OCR / Vision grid)
+    bool has_tables = false;
+    for (const auto& l : lines) if (l == "===TABLE_START===") { has_tables = true; break; }
+
+    if (has_tables) {
+        for (size_t i = 0; i < lines.size(); ++i) {
+            const auto& raw = lines[i];
+            if (raw == "===PAGE_BREAK===" || raw == "\f") continue;
+            if (raw != "===TABLE_START===") {
+                detect_section_course(utf8_lower(raw));
+                continue;
+            }
+            std::vector<std::vector<std::string>> rows;
+            ++i;
+            while (i < lines.size() && lines[i] != "===TABLE_END===") {
+                if (!lines[i].empty()) rows.push_back(split_tabs(lines[i]));
+                ++i;
+            }
+            if (rows.size() < 2) continue;
+
+            int col_major = 0, col_group = 1, col_course = 2, col_credits = 3, col_exams = 4;
+            size_t data_start = 0;
+            for (size_t r = 0; r < std::min<size_t>(2, rows.size()); ++r) {
+                int hits = 0;
+                for (size_t c = 0; c < rows[r].size(); ++c) {
+                    std::string cl = utf8_lower(rows[r][c]);
+                    if (contains_ci(cl, "направлен") || contains_ci(cl, "специальн")) { col_major = static_cast<int>(c); ++hits; }
+                    else if (contains_ci(cl, "групп")) { col_group = static_cast<int>(c); ++hits; }
+                    else if (contains_ci(cl, "курс")) { col_course = static_cast<int>(c); ++hits; }
+                    else if (contains_ci(cl, "зачет") || contains_ci(cl, "зачёт")) { col_credits = static_cast<int>(c); ++hits; }
+                    else if (contains_ci(cl, "экзамен")) { col_exams = static_cast<int>(c); ++hits; }
+                }
+                if (hits >= 2) { data_start = r + 1; break; }
+            }
+
+            auto cell_at = [&](size_t r, int c) -> std::string {
+                return (c >= 0 && static_cast<size_t>(c) < rows[r].size()) ? clean_spaces(rows[r][static_cast<size_t>(c)]) : "";
+            };
+
+            for (size_t r = data_start; r < rows.size(); ++r) {
+                auto gcodes = extract_all_groups_in_text(cell_at(r, col_group));
+                if (gcodes.empty()) {
+                    // Fallback: scan whole row if column shifted
+                    std::string joined;
+                    for (const auto& cell : rows[r]) joined += " " + cell;
+                    gcodes = extract_all_groups_in_text(joined);
+                }
+                if (gcodes.empty()) continue;
+
+                std::string major_cell = cell_at(r, col_major);
+                std::vector<std::string> profiles;
+                if (!major_cell.empty()) {
+                    // Split multi-profile cells like "03.04.02 Физика (ПФФ) 03.04.02 Физика (МФ)"
+                    std::vector<size_t> fgos_pos;
+                    for (size_t k = 0; k + 8 <= major_cell.size(); ++k) {
+                        if ((k == 0 || major_cell[k - 1] == ' ') && starts_with_fgos_code(major_cell.substr(k))) {
+                            fgos_pos.push_back(k);
+                        }
+                    }
+                    if (fgos_pos.size() >= 2) {
+                        for (size_t fi = 0; fi < fgos_pos.size(); ++fi) {
+                            size_t endp = (fi + 1 < fgos_pos.size()) ? fgos_pos[fi + 1] : major_cell.size();
+                            std::string seg = strip_fgos_prefix(major_cell.substr(fgos_pos[fi], endp - fgos_pos[fi]));
+                            if (!seg.empty()) profiles.push_back(seg);
+                        }
+                    } else {
+                        profiles.push_back(strip_fgos_prefix(major_cell));
+                    }
+                }
+
+                std::string c_val = cell_at(r, col_course);
+                std::string course_lbl = active_section_course;
+                if (c_val.size() == 1 && c_val[0] >= '1' && c_val[0] <= '6') {
+                    course_lbl = active_section_course == "Магистратура"
+                        ? ("Магистратура, " + c_val + " курс")
+                        : (c_val + " курс");
+                }
+
+                auto cred_ranges = extract_all_date_ranges(cell_at(r, col_credits), ctx);
+                auto exam_ranges = extract_all_date_ranges(cell_at(r, col_exams), ctx);
+                const auto& chosen = (kind == VPARE_IMPORT_CREDITS) ? cred_ranges : exam_ranges;
+                append_period_events_for_groups(gcodes, profiles, course_lbl, chosen, kind, groups);
+            }
+        }
+    }
+
+    // Path B: raw text-layer PDF (PDFKit on macOS/iOS, PdfRenderer on Android)
+    if (groups.empty()) {
+        std::vector<std::string> cur_profiles;
+        std::vector<std::string> cur_groups;
+        std::vector<ParsedDateRange> cur_ranges;
+        std::string cur_course;
+
+        auto flush_record = [&]() {
+            if (!cur_groups.empty() && !cur_ranges.empty()) {
+                size_t total = cur_ranges.size();
+                size_t half = total / 2;
+                std::vector<ParsedDateRange> chosen;
+                if (half > 0 && total == half * 2) {
+                    if (kind == VPARE_IMPORT_CREDITS) {
+                        chosen.assign(cur_ranges.begin(), cur_ranges.begin() + static_cast<ptrdiff_t>(half));
+                    } else {
+                        chosen.assign(cur_ranges.begin() + static_cast<ptrdiff_t>(half), cur_ranges.end());
+                    }
+                } else {
+                    chosen = cur_ranges;
+                }
+                append_period_events_for_groups(cur_groups, cur_profiles, cur_course, chosen, kind, groups);
+            }
+            cur_profiles.clear();
+            cur_groups.clear();
+            cur_ranges.clear();
+            cur_course.clear();
+        };
+
+        for (const auto& raw : lines) {
+            if (raw == "===PAGE_BREAK===" || raw == "\f" || raw == "===TABLE_START===" || raw == "===TABLE_END===") {
+                flush_record();
+                continue;
+            }
+            std::string line = clean_spaces(raw);
+            if (line.empty()) continue;
+            std::string low = utf8_lower(line);
+
+            if (contains_ci(low, "сроки") && (contains_ci(low, "сесси") || contains_ci(low, "курс") || contains_ci(low, "магистратур"))) {
+                flush_record();
+                detect_section_course(low);
+                continue;
+            }
+            if ((contains_ci(low, "направлен") || contains_ci(low, "специальн")) &&
+                (contains_ci(low, "зачет") || contains_ci(low, "зачёт") || contains_ci(low, "экзамен"))) {
+                flush_record();
+                continue;
+            }
+
+            bool is_new_fgos = starts_with_fgos_code(line);
+            auto line_groups = extract_all_groups_in_text(line);
+            auto line_ranges = extract_all_date_ranges(line, ctx);
+
+            // Start a new record when an FGOS code arrives after we already collected groups/ranges
+            if (is_new_fgos && (!cur_groups.empty() || !cur_ranges.empty())) {
+                flush_record();
+            }
+
+            // Extract profile/major text (portion before first group code or before date ranges)
+            std::string text_part = line;
+            if (!line_groups.empty()) {
+                size_t gp = text_part.find(line_groups[0]);
+                if (gp != std::string::npos) text_part = clean_spaces(text_part.substr(0, gp));
+            } else if (!line_ranges.empty()) {
+                text_part.clear();
+            }
+            if (!text_part.empty()) {
+                if (starts_with_fgos_code(text_part)) {
+                    cur_profiles.push_back(strip_fgos_prefix(text_part));
+                } else if (!cur_profiles.empty() && cur_groups.empty() && cur_ranges.empty()) {
+                    // Wrapped continuation line of the previous major name
+                    cur_profiles.back() += " " + text_part;
+                }
+            }
+
+            // Detect inline course digit right after the last group code (e.g. "06-609 1 04.12.2026...")
+            if (!line_groups.empty()) {
+                for (const auto& gc : line_groups) {
+                    bool dup = false;
+                    for (const auto& ex : cur_groups) if (ex == gc) { dup = true; break; }
+                    if (!dup) cur_groups.push_back(gc);
+                }
+                size_t lp = line.rfind(line_groups.back());
+                if (lp != std::string::npos) {
+                    std::string after = clean_spaces(line.substr(lp + line_groups.back().size()));
+                    if (!after.empty() && after[0] >= '1' && after[0] <= '6' &&
+                        (after.size() == 1 || after[1] == ' ')) {
+                        std::string d(1, after[0]);
+                        cur_course = (active_section_course == "Магистратура")
+                            ? ("Магистратура, " + d + " курс")
+                            : (d + " курс");
+                    }
+                }
+            }
+            if (cur_course.empty()) cur_course = active_section_course;
+
+            for (auto& r : line_ranges) cur_ranges.push_back(std::move(r));
+        }
+        flush_record();
+    }
+
+    int gcnt = 0, icnt = 0;
+    std::string json = serialize_session_json(kind, filename, ctx, groups, gcnt, icnt);
+    if (gcnt == 0 || icnt == 0) {
+        return make_error("Could not extract session period dates from PDF");
+    }
+    return make_success(json, gcnt, icnt, 0);
+}
+
 static VpareParseResult parse_text_lines_internal(
     const std::string& payload,
     VpareImportKind kind,
@@ -2136,6 +2694,10 @@ static VpareParseResult parse_text_lines_internal(
 ) {
     auto lines = split_lines(payload);
     if (lines.empty()) return make_error("Empty text payload");
+
+    if (is_session_periods_summary_document(lines)) {
+        return parse_session_periods_document(lines, kind, filename);
+    }
 
     // 0. Structured table stream path (===TABLE_START=== ... ===TABLE_END=== from Vision RecognizeDocumentsRequest or C++20 Grid Reconstructor)
     bool has_structured_tables = false;

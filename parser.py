@@ -8,6 +8,7 @@ import openpyxl
 from base_parser import (
     HEADERS,
     DAYS_ORDER,
+    KAZAN_TIMEZONE,
     TEACHER_PATTERN,
     extract_teachers,
     get_latest_xlsx_url as base_get_latest_xlsx_url,
@@ -437,9 +438,7 @@ def parse_schedule_xlsx(file_path, source_url):
             if is_master:
                 m_master_digit = re.search(r"^09-(\d)", final_name)
                 if m_master_digit:
-                    from datetime import datetime
-                    from zoneinfo import ZoneInfo
-                    now_kzn = datetime.now(ZoneInfo("Europe/Kazan"))
+                    now_kzn = datetime.now(KAZAN_TIMEZONE)
                     acad_start = now_kzn.year if now_kzn.month >= 9 else now_kzn.year - 1
                     first_yr_digit = acad_start % 10
                     second_yr_digit = (acad_start - 1) % 10

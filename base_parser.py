@@ -135,8 +135,12 @@ TEACHER_PATTERN = r"[А-ЯЁ][а-яё]+(?:-[А-ЯЁ][а-яё]+)?\s+[А-ЯЁ]\.(?
 try:
     KAZAN_TIMEZONE = ZoneInfo("Europe/Kazan")
 except ZoneInfoNotFoundError:
-    # IANA installations commonly identify Kazan's time zone as Europe/Moscow.
-    KAZAN_TIMEZONE = ZoneInfo("Europe/Moscow")
+    try:
+        # IANA installations commonly identify Kazan's time zone as Europe/Moscow.
+        KAZAN_TIMEZONE = ZoneInfo("Europe/Moscow")
+    except ZoneInfoNotFoundError:
+        # Fixed UTC+3 fallback when neither system tzinfo nor tzdata is installed.
+        KAZAN_TIMEZONE = timezone(timedelta(hours=3))
 
 def compute_semester_string():
     now = datetime.now(KAZAN_TIMEZONE)
