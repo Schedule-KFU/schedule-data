@@ -595,19 +595,27 @@ def save_session_database(db: dict, output_file: str) -> None:
 
     output_path = os.path.abspath(output_file)
     if os.path.exists(output_path):
-        with open(output_path, "r", encoding="utf-8") as f:
-            existing = json.load(f)
-        old_groups = existing.get("groups", [])
-        old_events = sum(len(g.get("events", [])) for g in old_groups)
-        if old_groups and len(groups) < len(old_groups) * 0.7:
-            raise ValueError(f"Session groups shrank suspiciously: {len(old_groups)} -> {len(groups)}")
-        if old_events and events_count < old_events * 0.7:
-            raise ValueError(f"Session events shrank suspiciously: {old_events} -> {events_count}")
-        if {k: v for k, v in existing.items() if k != "updatedAt"} == {
-            k: v for k, v in db.items() if k != "updatedAt"
-        }:
-            db["updatedAt"] = existing.get("updatedAt", db["updatedAt"])
-            print(f"✅ Session content identical to existing {output_file}. Preserving updatedAt.")
+        existing = None
+        try:
+            with open(output_path, "r", encoding="utf-8") as f:
+                existing = json.load(f)
+        except (json.JSONDecodeError, OSError) as exc:
+            print(
+                f"Warning: Existing {output_file} is unreadable/corrupt ({exc}); overwriting with fresh data.",
+                file=sys.stderr,
+            )
+        if isinstance(existing, dict):
+            old_groups = existing.get("groups", [])
+            old_events = sum(len(g.get("events", [])) for g in old_groups)
+            if old_groups and len(groups) < len(old_groups) * 0.7:
+                raise ValueError(f"Session groups shrank suspiciously: {len(old_groups)} -> {len(groups)}")
+            if old_events and events_count < old_events * 0.7:
+                raise ValueError(f"Session events shrank suspiciously: {old_events} -> {events_count}")
+            if {k: v for k, v in existing.items() if k != "updatedAt"} == {
+                k: v for k, v in db.items() if k != "updatedAt"
+            }:
+                db["updatedAt"] = existing.get("updatedAt", db["updatedAt"])
+                print(f"✅ Session content identical to existing {output_file}. Preserving updatedAt.")
 
     directory = os.path.dirname(output_path)
     tmp_path = None
