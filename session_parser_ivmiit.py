@@ -54,9 +54,9 @@ GROUP_CODE_RE = re.compile(r"\b(09-\d{3}[а-яёa-z]?(?:\s*\(\d+\))?)", re.IGNOR
 DATE_RU_RE = re.compile(r"(\d{1,2})\s+([а-яё]+)", re.IGNORECASE)
 DATE_NUM_RE = re.compile(r"\b(\d{1,2})\.(\d{1,2})(?:\.(\d{2,4}))?\b")
 TIME_RANGE_RE = re.compile(
-    r"\b([01]?\d|2[0-3])[.:]([0-5]\d)\s*[-–—]\s*([01]?\d|2[0-3])[.:]([0-5]\d)\b"
+    r"\b([01]?\d|2[0-3])[.:]{1,2}([0-5]\d)\s*[-–—]\s*([01]?\d|2[0-3])[.:]{1,2}([0-5]\d)\b"
 )
-TIME_SINGLE_RE = re.compile(r"\b([01]?\d|2[0-3])[.:]([0-5]\d)\b")
+TIME_SINGLE_RE = re.compile(r"\b([01]?\d|2[0-3])[.:]{1,2}([0-5]\d)\b")
 SUBGROUP_RE = re.compile(r"\b([12])\s*(?:подгр(?:уппа)?\.?|п/?г\.?)", re.IGNORECASE)
 ROOM_RE = re.compile(
     r"ауд\.?\s*([0-9А-Яа-яA-Za-z/-]+(?:\s*,\s*[0-9А-Яа-яA-Za-z/-]+)*)",
@@ -249,6 +249,7 @@ def _clean_group_header(raw_header: str) -> tuple[str, str]:
     if not m:
         return text, ""
     group_name = re.sub(r"\s+", " ", m.group(1)).strip()
+    group_name = re.sub(r"\s*\((\d+)\)$", r" (\1)", group_name)
     remainder = text[m.end():].strip(" -–—:;,")
     if remainder.startswith("(") and remainder.endswith(")"):
         remainder = remainder[1:-1].strip()
@@ -317,8 +318,9 @@ def parse_session_entry(
         subgroup = int(m_sg.group(1))
     is_elective = any(k in low for k in ("по выбору", "электив", "факультатив"))
 
-    # 5. Teacher
-    teachers = extract_teachers(text)
+    # 5. Teacher (normalize occasional KFU comma typo like "Бурнашев , Р.А.")
+    teacher_probe = re.sub(r"([А-ЯЁ][а-яё-]+)\s*,\s*([А-ЯЁ]\.\s*[А-ЯЁ]\.)", r"\1 \2", text)
+    teachers = extract_teachers(teacher_probe)
     teacher = ", ".join(teachers)
 
     # 6. Subject extraction: strip kind prefix, teacher, room, building, distance phrase
@@ -426,15 +428,36 @@ def parse_ivmiit_session_workbook(
             continue
 
         # Map each group column to its nearest left date column, course, major, and consultation link
+        def _extract_course_label(raw_text: str) -> str:
+            cleaned = re.sub(r"\s+", " ", str(raw_text or "")).strip()
+            if not cleaned:
+                return ""
+            m_course = re.search(r"(\d+)\s*курс", cleaned, re.IGNORECASE)
+            if not m_course:
+                return ""
+            num = m_course.group(1)
+            is_mag = any(k in cleaned.lower() for k in ("магистр", "маг."))
+            return f"{num} курс (магистратура)" if is_mag else f"{num} курс"
+
         col_meta: dict[int, dict] = {}
         current_date_col = date_cols[0]
         current_course = ""
         for c in range(1, ws.max_column + 1):
             if c in date_cols:
                 current_date_col = c
-                course_raw = str(cell_val(max(1, header_row - 2), c) or "").strip()
-                if course_raw:
-                    current_course = re.sub(r"\s+", " ", course_raw).capitalize()
+                block_course = ""
+                for look_c in range(c, min(ws.max_column + 1, c + 4)):
+                    for look_r in range(max(1, header_row - 4), header_row):
+                        candidate = _extract_course_label(cell_val(look_r, look_c))
+                        if candidate:
+                            block_course = candidate
+                            break
+                    if block_course:
+                        break
+                if not block_course:
+                    course_raw = str(cell_val(max(1, header_row - 2), c) or "").strip()
+                    block_course = re.sub(r"\s+", " ", course_raw).capitalize() if course_raw else ""
+                current_course = block_course
                 continue
 
             raw_group = ws.cell(header_row, c).value
@@ -445,18 +468,35 @@ def parse_ivmiit_session_workbook(
                 continue
 
             group_name, profile_hint = _clean_group_header(raw_group_str)
-            major_raw = str(cell_val(max(1, header_row - 2), c) or "").strip()
-            if not major_raw and header_row + 1 <= ws.max_row:
+
+            # Check header_row + 1 first (IVMIIT credits format puts major headers under group row),
+            # then fall back to header_row - 2 (IVMIIT exams format), ignoring generic banner lines.
+            major_raw = ""
+            if header_row + 1 <= ws.max_row:
                 below_date = cell_val(header_row + 1, current_date_col)
                 if not below_date:
                     below_val = str(cell_val(header_row + 1, c) or "").strip()
-                    if re.search(r"\b\d{2}\.\d{2}\.\d{2}\b", below_val):
+                    if len(below_val) >= 4 and not re.match(r"^\d{1,2}[.:]{1,2}\d{2}\b", below_val):
                         major_raw = below_val
+            if not major_raw:
+                above_val = str(cell_val(max(1, header_row - 2), c) or "").strip()
+                if above_val and "по направлениям" not in above_val.lower():
+                    major_raw = above_val
+
             major = re.sub(r"\s+", " ", major_raw)
             if profile_hint and profile_hint.lower() not in major.lower():
                 major = f"{major} — {profile_hint}" if major else profile_hint
 
-            course_label = current_course
+            # Resolve course label: prefer column-scoped banner rows (e.g. row 12 in credits sheet),
+            # falling back to block-level current_course from date column.
+            col_course = ""
+            for look_r in range(max(1, header_row - 4), header_row):
+                candidate = _extract_course_label(cell_val(look_r, c))
+                if candidate:
+                    col_course = candidate
+                    current_course = candidate
+                    break
+            course_label = col_course or current_course
             if ".04." in major and "маг" not in course_label.lower():
                 course_label = f"{course_label} (магистратура)" if course_label else "1 курс (магистратура)"
 
