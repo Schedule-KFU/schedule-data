@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "sounds": [
+    {
+      "filename": "alarm_breaking.caf",
+      "category": "ringtone",
+      "sizeBytes": 394961
+    },
+    {
+      "filename": "alarm_quad.caf",
+      "category": "ringtone",
+      "sizeBytes": 218089
+    },
+    {
+      "filename": "alarm_radial.caf",
+      "category": "ringtone",
+      "sizeBytes": 146474
+    },
+    {
+      "filename": "alarm_seedling.caf",
+      "category": "ringtone",
+      "sizeBytes": 536270
+    },
+    {
+      "filename": "alarm_slow_rise.caf",
+      "category": "ringtone",
+      "sizeBytes": 379556
+    },
+    {
+      "filename": "alarm_tease.caf",
+      "category": "ringtone",
+      "sizeBytes": 270605
+    },
+    {
+      "filename": "sleep_birdsong.caf",
+      "category": "wakeUp",
+      "sizeBytes": 976056
+    },
+    {
+      "filename": "sleep_bright_eyed.caf",
+      "category": "wakeUp",
+      "sizeBytes": 940843
+    },
+    {
+      "filename": "sleep_droplets.caf",
+      "category": "wakeUp",
+      "sizeBytes": 736647
+    },
+    {
+      "filename": "sleep_early_riser.caf",
+      "category": "wakeUp",
+      "sizeBytes": 816702
+    },
+    {
+      "filename": "sleep_first_light.caf",
+      "category": "wakeUp",
+      "sizeBytes": 1162010
+    },
+    {
+      "filename": "sleep_helios.caf",
+      "category": "wakeUp",
+      "sizeBytes": 1017148
+    },
+    {
+      "filename": "sleep_orbit.caf",
+      "category": "wakeUp",
+      "sizeBytes": 874700
+    },
+    {
+      "filename": "sleep_springtide.caf",
+      "category": "wakeUp",
+      "sizeBytes": 1080417
+    },
+    {
+      "filename": "sleep_sunny.caf",
+      "category": "wakeUp",
+      "sizeBytes": 918230
+    }
+  ]
+}
