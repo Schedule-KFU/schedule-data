@@ -3,6 +3,7 @@
 // Zero external dependencies (works identically on iOS, macOS, Android NDK, Windows, Linux).
 
 #include <algorithm>
+#include <array>
 #include <cstdint>
 #include <cstring>
 #include <string>
@@ -10,6 +11,27 @@
 #include <vector>
 
 namespace vpare::zip {
+
+constexpr std::array<uint32_t, 256> make_crc32_table() {
+    std::array<uint32_t, 256> tbl{};
+    for (uint32_t i = 0; i < 256; ++i) {
+        uint32_t c = i;
+        for (int k = 0; k < 8; ++k) {
+            c = (c & 1u) ? (0xEDB88320u ^ (c >> 1)) : (c >> 1);
+        }
+        tbl[i] = c;
+    }
+    return tbl;
+}
+
+inline uint32_t compute_crc32(const uint8_t* data, size_t len) {
+    static constexpr auto TABLE = make_crc32_table();
+    uint32_t crc = 0xFFFFFFFFu;
+    for (size_t i = 0; i < len; ++i) {
+        crc = TABLE[(crc ^ data[i]) & 0xFFu] ^ (crc >> 8);
+    }
+    return crc ^ 0xFFFFFFFFu;
+}
 
 struct BitReader {
     const uint8_t* data = nullptr;
@@ -256,6 +278,7 @@ inline bool inflate_raw(const uint8_t* src, size_t src_len, std::string& out, si
 
 struct ZipEntry {
     uint16_t method = 0;
+    uint32_t crc32 = 0;
     uint32_t comp_size = 0;
     uint32_t uncomp_size = 0;
     uint32_t local_header_offset = 0;
@@ -295,6 +318,7 @@ public:
         for (uint16_t i = 0; i < total_entries && pos <= cd_end && (cd_end - pos) >= 46; ++i) {
             if (read_u32(pos) != 0x02014b50u) break;
             uint16_t method = read_u16(pos + 10);
+            uint32_t crc32 = read_u32(pos + 16);
             uint32_t comp_size = read_u32(pos + 20);
             uint32_t uncomp_size = read_u32(pos + 24);
             size_t name_len = static_cast<size_t>(read_u16(pos + 28));
@@ -309,7 +333,7 @@ public:
             for (char& ch : name) {
                 if (ch == '\\') ch = '/';
             }
-            entries_[name] = ZipEntry{method, comp_size, uncomp_size, local_off};
+            entries_[name] = ZipEntry{method, crc32, comp_size, uncomp_size, local_off};
             pos += 46 + tail_len;
         }
         return !entries_.empty();
@@ -353,8 +377,6 @@ public:
         if (e.method == 0) {
             if (comp_size > entry_budget) return false;
             out.assign(reinterpret_cast<const char*>(data_ + data_off), comp_size);
-            total_decompressed_bytes_ += out.size();
-            return true;
         } else if (e.method == 8) {
             // Never trust attacker-controlled uncomp_size for huge upfront allocations.
             const size_t bounded_hint = std::min<size_t>(
@@ -370,10 +392,21 @@ public:
                 out.clear();
                 return false;
             }
-            total_decompressed_bytes_ += out.size();
-            return true;
+        } else {
+            return false;
         }
-        return false;
+
+        if (out.size() != static_cast<size_t>(e.uncomp_size)) {
+            out.clear();
+            return false;
+        }
+        const uint32_t actual_crc = compute_crc32(reinterpret_cast<const uint8_t*>(out.data()), out.size());
+        if (actual_crc != e.crc32) {
+            out.clear();
+            return false;
+        }
+        total_decompressed_bytes_ += out.size();
+        return true;
     }
 
 private:

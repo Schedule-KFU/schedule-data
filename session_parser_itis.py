@@ -6,42 +6,49 @@ Uses official Yandex Disk public metadata API (cloud-api.yandex.net) + shared C+
 
 from __future__ import annotations
 
+import json
 import os
 import re
 import sys
-import time
 from urllib.parse import urljoin, urlparse
 
-import requests
-
-from base_parser import HEADERS, compute_semester_meta, compute_semester_string, validate_kfu_url
+from base_parser import (
+    HEADERS,
+    compute_semester_meta,
+    compute_semester_string,
+    safe_http_get,
+    validate_kfu_url,
+    validate_url,
+)
 from native_pdf_bridge import merge_session_databases, parse_pdf_session_bytes
 from session_parser_ivmiit import save_session_database
 
 ITIS_PAGE_URL = "https://kpfu.ru/itis/obuchenie-v-itis"
 YANDEX_PUBLIC_API = "https://cloud-api.yandex.net/v1/disk/public/resources"
 ALLOWED_YANDEX_HOSTS = frozenset({"disk.yandex.ru", "disk.360.yandex.ru", "yadi.sk"})
+ALLOWED_YANDEX_API_HOSTS = frozenset({"cloud-api.yandex.net"})
+ALLOWED_YANDEX_DOWNLOAD_SUFFIXES = ("yandex.net", "yandex.ru")
 OUTPUT_EXAMS_FILE = "sessions_itis.json"
 MAX_PDF_BYTES = 35 * 1024 * 1024
 
 
 def _fetch_kfu_html(url: str, attempts: int = 5) -> str:
     safe_url = validate_kfu_url(url)
-    sess = requests.Session()
-    sess.headers.update(HEADERS)
-    last_err = None
-    for attempt in range(attempts):
-        try:
-            resp = sess.get(safe_url, timeout=(20, 30))
-            resp.raise_for_status()
-            if not resp.encoding or resp.encoding.lower() == "iso-8859-1":
-                resp.encoding = "windows-1251"
-            return resp.text
-        except Exception as exc:
-            last_err = exc
-            if attempt < attempts - 1:
-                time.sleep(1.5 * (attempt + 1))
-    raise RuntimeError(f"Failed to fetch {safe_url} after {attempts} attempts: {last_err}")
+    raw, _ = safe_http_get(safe_url, headers=HEADERS, timeout=(20, 30), retries=attempts)
+    html = raw.decode("windows-1251", errors="replace")
+    if "charset=utf-8" in html[:2048].lower():
+        html = raw.decode("utf-8", errors="replace")
+    return html
+
+
+def _matches_academic_year(low: str, y1: str, y2: str, sem_num: int) -> bool:
+    pair_matches = re.findall(r"(20\d{2})\s*[-_/]\s*(20\d{2}|\d{2})(?!\d)", low)
+    if pair_matches:
+        return any(py1 == y1 and (py2 == y2 or py2 == y2[-2:]) for py1, py2 in pair_matches)
+    single_years = re.findall(r"(?<!\d)(20\d{2})(?!\d)", low)
+    if single_years:
+        return any(y in (y1, y2) for y in single_years) if sem_num == 1 else (y2 in single_years)
+    return True
 
 
 def discover_itis_exam_links(page_url: str = ITIS_PAGE_URL) -> list[tuple[str, str]]:
@@ -56,17 +63,20 @@ def discover_itis_exam_links(page_url: str = ITIS_PAGE_URL) -> list[tuple[str, s
     seen: set[str] = set()
     for href, raw_label in links:
         label = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", raw_label)).replace("&nbsp;", " ").strip()
-        full_url = urljoin(page_url, href.strip())
-        host = (urlparse(full_url).hostname or "").lower()
-        if host not in ALLOWED_YANDEX_HOSTS:
+        try:
+            full_url = validate_url(
+                urljoin(page_url, href.strip()),
+                allowed_hosts=ALLOWED_YANDEX_HOSTS,
+                upgrade_http=True,
+            )
+        except ValueError:
             continue
         low = label.lower()
         if not any(k in low for k in ("расписание экзамен", "экзаменов")):
             continue
         if any(bad in low for bad in ("пересдач", "комисс", "перечень")):
             continue
-        # Match current academic year if present in label
-        if re.search(r"20\d{2}", low) and (y1 not in low and y2 not in low):
+        if not _matches_academic_year(low, y1, y2, sem_num):
             continue
         if sem_num == 1 and ("2 семестр" in low or "летн" in low):
             continue
@@ -80,25 +90,16 @@ def discover_itis_exam_links(page_url: str = ITIS_PAGE_URL) -> list[tuple[str, s
 
 def _resolve_yandex_pdfs(public_url: str, attempts: int = 3) -> list[tuple[str, str]]:
     """Resolve a public Yandex Disk file or folder link into [(filename, download_url)]."""
-    last_err = None
-    data = None
-    for attempt in range(attempts):
-        try:
-            resp = requests.get(
-                YANDEX_PUBLIC_API,
-                params={"public_key": public_url, "limit": 50},
-                headers=HEADERS,
-                timeout=(15, 25),
-            )
-            resp.raise_for_status()
-            data = resp.json()
-            break
-        except Exception as exc:
-            last_err = exc
-            if attempt < attempts - 1:
-                time.sleep(1.5 * (attempt + 1))
-    if data is None:
-        raise RuntimeError(f"Failed to query Yandex Disk API for {public_url}: {last_err}")
+    raw, _ = safe_http_get(
+        YANDEX_PUBLIC_API,
+        params={"public_key": public_url, "limit": 50},
+        headers=HEADERS,
+        timeout=(15, 25),
+        retries=attempts,
+        allowed_hosts=ALLOWED_YANDEX_API_HOSTS,
+        upgrade_http=False,
+    )
+    data = json.loads(raw.decode("utf-8", errors="replace"))
 
     files: list[tuple[str, str]] = []
     if data.get("type") == "file":
@@ -117,30 +118,17 @@ def _resolve_yandex_pdfs(public_url: str, attempts: int = 3) -> list[tuple[str, 
 
 
 def _download_bytes(url: str, attempts: int = 3) -> bytes:
-    parsed = urlparse(url)
-    host = (parsed.hostname or "").lower()
-    if not (host.endswith(".yandex.net") or host.endswith(".yandex.ru") or host in ALLOWED_YANDEX_HOSTS):
-        raise ValueError(f"Unexpected Yandex download host: {host}")
-    last_err = None
-    for attempt in range(attempts):
-        try:
-            with requests.get(url, headers=HEADERS, timeout=(15, 35), stream=True) as resp:
-                resp.raise_for_status()
-                chunks = []
-                total = 0
-                for chunk in resp.iter_content(chunk_size=65536):
-                    if not chunk:
-                        continue
-                    total += len(chunk)
-                    if total > MAX_PDF_BYTES:
-                        raise ValueError(f"PDF exceeded {MAX_PDF_BYTES} byte limit")
-                    chunks.append(chunk)
-                return b"".join(chunks)
-        except Exception as exc:
-            last_err = exc
-            if attempt < attempts - 1:
-                time.sleep(1.5 * (attempt + 1))
-    raise RuntimeError(f"Failed to download {url}: {last_err}")
+    raw, _ = safe_http_get(
+        url,
+        headers=HEADERS,
+        timeout=(15, 35),
+        retries=attempts,
+        max_bytes=MAX_PDF_BYTES,
+        allowed_hosts=ALLOWED_YANDEX_HOSTS,
+        allowed_host_suffixes=ALLOWED_YANDEX_DOWNLOAD_SUFFIXES,
+        upgrade_http=False,
+    )
+    return raw
 
 
 def main() -> int:

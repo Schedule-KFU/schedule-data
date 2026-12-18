@@ -1,3 +1,5 @@
+import os
+import stat
 import unittest
 import json
 import tempfile
@@ -179,6 +181,71 @@ class IFMiBCellTests(unittest.TestCase):
         self.assertEqual(p4['weekEnd'], 12)
         self.assertEqual(p4['room'], '301')
         self.assertEqual(p4['building'], 'К.Маркса 74')
+
+    def test_lecture_and_practice_counts_are_not_parsed_as_week_numbers(self):
+        odd_lec = parse_ifmib_lesson_item(
+            'ДВ: Методы анализа сырья (6 лекций нечет. нед.) Василькин Д.А. Ауд. 113 КМ, 76 (кор.2)'
+        )
+        self.assertEqual(odd_lec['weekStart'], 1)
+        self.assertEqual(odd_lec['weekEnd'], 18)
+        self.assertEqual(odd_lec['weekType'], 'odd')
+        self.assertNotIn('weeks', odd_lec)
+
+        even_lec = parse_ifmib_lesson_item(
+            'Основы российской государственности (9 лекций чет. нед.) Алексеева Ю.П. ауд. 204А К.Маркса, 74'
+        )
+        self.assertEqual(even_lec['weekStart'], 1)
+        self.assertEqual(even_lec['weekEnd'], 18)
+        self.assertEqual(even_lec['weekType'], 'even')
+
+        prac_cnt = parse_ifmib_lesson_item(
+            'Клиническая практика (4 практ. нечет. нед.) Иванов И.И. ауд. 201 КМ, 74'
+        )
+        self.assertEqual(prac_cnt['weekStart'], 1)
+        self.assertEqual(prac_cnt['weekEnd'], 18)
+        self.assertEqual(prac_cnt['weekType'], 'odd')
+
+        # Count prefix before explicit week list must not pollute `weeks`
+        with_list = parse_ifmib_lesson_item(
+            'Математика (5 лекций чет. нед. 2, 4, 6, 8, 10 нед.) Денисова М.Ю. ауд. 118А КМ, 74'
+        )
+        self.assertEqual(with_list['weeks'], [2, 4, 6, 8, 10])
+        self.assertEqual(with_list['weekStart'], 2)
+        self.assertEqual(with_list['weekEnd'], 10)
+        self.assertEqual(with_list['weekType'], 'even')
+
+        # Tight range without space before "нед." must parse full range, not just start week
+        tight = parse_ifmib_lesson_item(
+            'Нормальная физиология (2-16нед.) Лифанова А.С. ауд.217 КМ, 76 (кор.2)'
+        )
+        self.assertEqual(tight['weekStart'], 2)
+        self.assertEqual(tight['weekEnd'], 16)
+
+    def test_n_chet_and_n_ch_are_classified_as_odd_not_even(self):
+        lesson1 = parse_ifmib_lesson_item(
+            'Патологическая физиология н/чет. нед. 3 (лекция) (5, 7, 11, 13, 17 нед.) Хакимова Д.М. ауд. 205А К.Маркса, 74'
+        )
+        self.assertEqual(lesson1['weekType'], 'odd')
+        self.assertEqual(lesson1['weeks'], [5, 7, 11, 13, 17])
+
+        lesson2 = parse_ifmib_lesson_item(
+            'Патологическая физиология (н/ч) Урсан Р.В. ауд. 205А К.Маркса, 74'
+        )
+        self.assertEqual(lesson2['weekType'], 'odd')
+
+    def test_ifmib_redacts_telemost_links_and_writes_0644(self):
+        lesson = parse_ifmib_lesson_item(
+            'Иностранный язык Гатауллина А.Г. Ауд.213 КМ,74а (сим.центр)\nСсылка на встречу\nhttps://telemost.360.yandex.ru/j/5565769678'
+        )
+        self.assertNotIn('telemost', lesson['rawText'].lower())
+        self.assertNotIn('5565769678', lesson['rawText'])
+        self.assertIn('Онлайн', lesson['rawText'])
+
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            path = Path(tmp_dir) / 'ifmib.json'
+            db = {'groups': [{'group': '01.2-601', 'days': [{'lessons': [{'id': '1'}]}]}]}
+            save_ifmib_database(db, path)
+            self.assertEqual(stat.S_IMODE(os.stat(path).st_mode), 0o644)
 
 
 if __name__ == "__main__":

@@ -2,7 +2,6 @@ import sys
 import os
 import re
 import json
-import tempfile
 from collections import defaultdict, deque
 from datetime import datetime, timezone
 import openpyxl
@@ -10,8 +9,10 @@ import openpyxl
 from base_parser import (
     HEADERS,
     DAYS_ORDER,
+    atomic_write_json,
     compute_semester_string,
-    compute_semester_meta
+    compute_semester_meta,
+    sanitize_meeting_links_in_text,
 )
 
 try:
@@ -257,44 +258,65 @@ def parse_ifmib_lesson_item(raw_text):
     if week_m:
         week_info_str = week_m.group(0)
 
-    # 2.2 If not found in parens, search for "X, Y, Z нед." in text
-    if not week_info_str:
-        ext_m = re.search(rf'({WEEK_LIST}\s*нед\.?)', text, re.IGNORECASE)
-        if ext_m:
-            week_info_str = ext_m.group(0)
+    # Strip session-count phrases like "(6 лекций нечет. нед.)" or "(4 практ. ...)" so
+    # lesson counts are never mistaken for week numbers.
+    count_phrase_re = re.compile(
+        r'(?<!\d)\d+\s*(?:лекци[йия]|лек\.?|практ(?:ик[иа]?|\.?)|лаб(?:\.?|ораторн\w*)|заняти[йяе]|сем(?:инар\w*)?\.?)',
+        re.IGNORECASE,
+    )
+
+    def _extract_week_nums_from(fragment):
+        scrubbed = count_phrase_re.sub(' ', fragment)
+        ranges = re.findall(r'(?<![\d.])([1-9]|1[0-9]|2[0-5])\s*[-–]\s*([1-9]|1[0-9]|2[0-5])(?!\d|\.\d|:\d)', scrubbed)
+        nums = [int(n) for n in re.findall(r'(?<![\d.])([1-9]|1[0-9]|2[0-5])(?!\d|\.\d|:\d)', scrubbed)]
+        found = set(nums)
+        for r_s, r_e in ranges:
+            s_i, e_i = int(r_s), int(r_e)
+            if s_i <= e_i:
+                found.update(range(s_i, e_i + 1))
+        return found
+
+    all_nums = _extract_week_nums_from(week_info_str) if week_info_str else set()
+
+    # 2.2 If not found in parens (or parens only had count + parity like "(7 лекций чет. нед.)"),
+    # search for "X, Y, Z нед." outside parens in text.
+    if not all_nums:
+        remaining_text = text.replace(week_info_str, ' ') if week_info_str else text
+        ext_matches = list(re.finditer(rf'({WEEK_LIST}\s*нед\.?)', remaining_text, re.IGNORECASE))
+        if ext_matches:
+            if not week_info_str:
+                week_info_str = ext_matches[0].group(0)
+            for em in ext_matches:
+                all_nums.update(_extract_week_nums_from(em.group(0)))
 
     # 2.3 If still not found, check if there's any parenthesis with numbers/range (e.g. "(1-9)")
     if not week_info_str:
-        num_m = re.search(r'\((?:[^)]*?\b\d+\s*-\s*\d+\b[^)]*?)\)', text)
-        if num_m and 'лекци' not in num_m.group(0).lower():
+        num_m = re.search(r'\((?:[^)]*?(?<!\d)\d+\s*[-–]\s*\d+(?!\d)[^)]*?)\)', text)
+        if num_m and not re.search(r'лекци|лек\.|практ|лаб', num_m.group(0), re.IGNORECASE):
             week_info_str = num_m.group(0)
+            all_nums = _extract_week_nums_from(week_info_str)
 
-    if week_info_str:
-        nums = [int(n) for n in re.findall(r'\b([1-9]|1[0-9]|2[0-5])\b', week_info_str)]
-        ranges = re.findall(r'\b([1-9]|1[0-9])\s*-\s*([1-9]|1[0-9])\b', week_info_str)
-        all_nums = set(nums)
-        for r_s, r_e in ranges:
-            all_nums.update(range(int(r_s), int(r_e) + 1))
+    if all_nums:
+        week_start = min(all_nums)
+        week_end = max(all_nums)
+        sorted_weeks = sorted(list(all_nums))
+        if len(sorted_weeks) < (week_end - week_start + 1):
+            explicit_weeks = sorted_weeks
+            if all(w % 2 == 0 for w in sorted_weeks):
+                week_type = 'even'
+            elif all(w % 2 == 1 for w in sorted_weeks):
+                week_type = 'odd'
+        elif week_start == 1 and week_end == 9:
+            week_type = 'first_half'
+        elif week_start == 10 and week_end == 18:
+            week_type = 'second_half'
 
-        if all_nums:
-            week_start = min(all_nums)
-            week_end = max(all_nums)
-            sorted_weeks = sorted(list(all_nums))
-            if len(sorted_weeks) < (week_end - week_start + 1):
-                explicit_weeks = sorted_weeks
-                if all(w % 2 == 0 for w in sorted_weeks):
-                    week_type = 'even'
-                elif all(w % 2 == 1 for w in sorted_weeks):
-                    week_type = 'odd'
-            elif week_start == 1 and week_end == 9:
-                week_type = 'first_half'
-            elif week_start == 10 and week_end == 18:
-                week_type = 'second_half'
-
+    # Check odd patterns strictly BEFORE even patterns with word/slash boundaries so
+    # "н/чет. нед." / "н/ч" are never inverted into "even" by substring 'чет'.
     text_low = text.lower()
-    if 'н/н' in text_low or 'неч' in text_low:
+    if re.search(r'(?<![а-яёa-z])(?:н/н|н/ч(?:[её]т)?|неч(?:[её]т(?:н\w*)?)?)(?![а-яёa-z])', text_low):
         week_type = 'odd'
-    elif 'ч/н' in text_low or 'чет' in text_low:
+    elif re.search(r'(?<![а-яёa-z/])(?:ч/н|ч[её]т(?:н\w*)?)(?![а-яёa-z])', text_low):
         week_type = 'even'
 
     # 3. Lesson type
@@ -356,14 +378,17 @@ def parse_ifmib_lesson_item(raw_text):
         subject = re.sub(b_pat, ' ', subject, flags=re.I)
 
     subject = re.sub(r'\(кор\.?2\)|\(сим\.центр\)', ' ', subject, flags=re.I)
-    subject = re.sub(r'\(\s*\d+\s*лекци[йия][\)]?', ' ', subject, flags=re.I)
+    subject = re.sub(r'\(\s*\d+\s*(?:лекци[йия]|практ\w*\.?|лаб\w*\.?)[\)]?', ' ', subject, flags=re.I)
     subject = re.sub(r'\b(?:лекция|лекций|практика|лаб\.?)\b', ' ', subject, flags=re.I)
     subject = re.sub(r'\(?\s*[0-9\s,-]+нед\.?\s*\)?', ' ', subject, flags=re.I)
+    subject = sanitize_meeting_links_in_text(subject, replacement="")
     subject = re.sub(r'\s+', ' ', subject).strip(' ,.-;:()')
+
+    safe_raw_text = sanitize_meeting_links_in_text(raw_text.strip())
 
     res = {
         'subject': subject,
-        'rawText': raw_text.strip(),
+        'rawText': safe_raw_text,
         'teacher': teacher_str,
         'room': room,
         'building': building,
@@ -630,18 +655,7 @@ def save_ifmib_database(database, output_path):
                     counter += 1
                     lesson["id"] = f"{group['group']}-{counter}"
 
-    directory = os.path.dirname(os.path.abspath(output_path))
-    temporary_path = None
-    try:
-        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=directory, delete=False) as stream:
-            temporary_path = stream.name
-            json.dump(database, stream, ensure_ascii=False, indent=2)
-            stream.flush()
-            os.fsync(stream.fileno())
-        os.replace(temporary_path, output_path)
-    finally:
-        if temporary_path and os.path.exists(temporary_path):
-            os.unlink(temporary_path)
+    atomic_write_json(output_path, database)
 
     print(f"Success! Saved {len(groups)} groups and {lessons} lessons to {output_path}")
 

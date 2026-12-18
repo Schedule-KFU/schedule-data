@@ -7,8 +7,8 @@ This document provides instructions, architectural context, and coding standards
 ## 1. Project Overview & Architecture
 
 `schedule-data` is the automated backend data provider for Kazan Federal University (KFU) schedule and curriculum applications, including:
-- **Android App:** [`schedule-android`](file:///Users/ost/Documents/GitHub/schedule-android)
-- **Apple (iOS / macOS) App:** [`schedule-swift`](file:///Users/ost/Documents/GitHub/schedule-swift)
+- **Android App:** `schedule-android` (sibling repository)
+- **Apple (iOS / macOS) App:** `schedule-swift` (sibling repository)
 - Telegram/VK bots and web clients.
 
 The repository scrapes, cleans, normalizes, and publishes static JSON data through GitHub Pages and GitHub Raw endpoints.
@@ -23,7 +23,7 @@ The repository scrapes, cleans, normalizes, and publishes static JSON data throu
 | **Physics** | `kpfu.ru/physics/raspisanie-zanyatij` (.xlsx) | `parser_physics.py` | `schedule_physics.json` | `curriculum_parser_physics.py` | `curriculum_physics.json` | `6` | `06-xxx` |
 
 ### Automation:
-- **GitHub Actions Workflow:** [`.github/workflows/update_schedule.yml`](file:///Users/ost/Documents/GitHub/schedule-data/.github/workflows/update_schedule.yml) runs twice daily (`03:00` and `19:00` UTC). It executes all parsers, stages output `.json` files, and pushes changes with `[skip ci]`.
+- **GitHub Actions Workflow:** [`.github/workflows/update_schedule.yml`](workflows/update_schedule.yml) runs twice daily (`03:00` and `19:00` UTC). It executes all parsers, stages output `.json` files, and pushes changes with `[skip ci]`.
 
 ---
 

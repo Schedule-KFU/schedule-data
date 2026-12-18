@@ -9,10 +9,7 @@ from __future__ import annotations
 import os
 import re
 import sys
-import time
 from urllib.parse import urljoin
-
-import requests
 
 from base_parser import HEADERS, compute_semester_meta, compute_semester_string, safe_http_get, validate_kfu_url
 from native_pdf_bridge import merge_session_databases, parse_pdf_session_bytes
@@ -44,44 +41,84 @@ EXCLUDE_KEYWORDS = (
 
 def _fetch_html(url: str, attempts: int = 5) -> str:
     safe_url = validate_kfu_url(url)
-    sess = requests.Session()
-    sess.headers.update(HEADERS)
-    last_err = None
-    for attempt in range(attempts):
-        try:
-            resp = sess.get(safe_url, timeout=(20, 30))
-            resp.raise_for_status()
-            if not resp.encoding or resp.encoding.lower() == "iso-8859-1":
-                resp.encoding = "windows-1251"
-            return resp.text
-        except Exception as exc:
-            last_err = exc
-            if attempt < attempts - 1:
-                time.sleep(1.5 * (attempt + 1))
-    raise RuntimeError(f"Failed to fetch {safe_url} after {attempts} attempts: {last_err}")
+    raw, _ = safe_http_get(safe_url, headers=HEADERS, timeout=(20, 30), retries=attempts)
+    html = raw.decode("windows-1251", errors="replace")
+    if "charset=utf-8" in html[:2048].lower():
+        html = raw.decode("utf-8", errors="replace")
+    return html
 
 
-def _date_revision_score(filename: str) -> tuple[int, int]:
-    """Extract DD.MM revision suffix like '_15.12_' to prefer newer revisions of the same schedule."""
+def _date_revision_score(filename: str, sem_num: int = 1) -> tuple[int, int, int]:
+    """Extract DD.MM revision suffix like '_15.12_' or '_16.12.pdf' with semester-aware ordering."""
     m = re.search(r"[_.\-](\d{1,2})\.(\d{2})(?:[_.\-]|$)", filename)
     if m:
         day, month = int(m.group(1)), int(m.group(2))
         if 1 <= month <= 12 and 1 <= day <= 31:
-            return (month, day)
-    return (0, 0)
+            # In winter session (sem 1), Jan/Feb revisions are newer than Nov/Dec revisions.
+            if sem_num == 1:
+                year_ord = 2 if month <= 7 else 1
+            else:
+                year_ord = 1
+            return (year_ord, month, day)
+    return (0, 0, 0)
+
+
+def _revision_group_key(filename: str) -> str:
+    """Normalize a filename by stripping DD.MM revision suffixes so old/new revisions collapse."""
+    stem = re.sub(r"\.pdf$", "", filename.lower())
+    stem = re.sub(r"[_.\-]\d{1,2}\.\d{2}(?=[_.\-]|$)", "", stem)
+    return re.sub(r"[_.\-]+", "_", stem).strip("_")
+
+
+def _matches_academic_year(fname: str, y1: str, y2: str, sem_num: int) -> bool:
+    """Reject stale academic-year PDFs (e.g. '2025_2026' must never match target '2026/2027')."""
+    pair_matches = re.findall(r"(20\d{2})[_.\-/](20\d{2}|\d{2})(?!\d)", fname)
+    if pair_matches:
+        for py1, py2 in pair_matches:
+            if py1 == y1 and (py2 == y2 or py2 == y2[-2:]):
+                return True
+        return False
+    single_years = re.findall(r"(?<!\d)(20\d{2})(?!\d)", fname)
+    if single_years:
+        if sem_num == 1:
+            return any(y in (y1, y2) for y in single_years)
+        return y2 in single_years
+    return True
+
+
+def _pick_latest_revisions(
+    main_items: list[tuple[tuple[int, int, int], str]],
+    extra_items: list[tuple[str, tuple[int, int, int], str]],
+) -> list[str]:
+    selected: list[str] = []
+    if main_items:
+        main_items.sort(key=lambda item: item[0], reverse=True)
+        selected.append(main_items[0][1])
+    best_extra: dict[str, tuple[tuple[int, int, int], str]] = {}
+    extra_order: list[str] = []
+    for key, score, url in extra_items:
+        if key not in best_extra:
+            extra_order.append(key)
+            best_extra[key] = (score, url)
+        elif score > best_extra[key][0]:
+            best_extra[key] = (score, url)
+    for key in extra_order:
+        selected.append(best_extra[key][1])
+    return selected
 
 
 def discover_physics_session_pdfs(page_url: str = PHYSICS_PAGE_URL) -> tuple[list[str], list[str]]:
-    """Return (exam_pdf_urls, credit_pdf_urls) for the current semester, excluding 'sroki'."""
+    """Return (exam_pdf_urls, credit_pdf_urls) for the current semester, picking only latest revisions."""
     html = _fetch_html(page_url)
     meta = compute_semester_meta()
     y1, y2 = meta["academicYear"].split("/")
     sem_num = meta["semesterNumber"]
 
     links = re.findall(r'<a[^>]+href=["\']([^"\']+\.pdf)["\'][^>]*>(.*?)</a>', html, re.S | re.I)
-    main_exams: list[tuple[tuple[int, int], str]] = []
-    extra_exams: list[str] = []
-    credit_urls: list[str] = []
+    main_exams: list[tuple[tuple[int, int, int], str]] = []
+    extra_exams: list[tuple[str, tuple[int, int, int], str]] = []
+    main_credits: list[tuple[tuple[int, int, int], str]] = []
+    extra_credits: list[tuple[str, tuple[int, int, int], str]] = []
     seen: set[str] = set()
 
     for href, raw_label in links:
@@ -96,29 +133,30 @@ def discover_physics_session_pdfs(page_url: str = PHYSICS_PAGE_URL) -> tuple[lis
 
         if any(bad in combined for bad in EXCLUDE_KEYWORDS):
             continue
-        # Require current academic year or explicit group-specific exam file (like 629_529)
-        has_year = bool(re.search(r"20\d{2}", fname))
-        if has_year and (y1 not in fname and y2 not in fname):
+        if not _matches_academic_year(fname, y1, y2, sem_num):
             continue
         if sem_num == 1 and ("letn" in fname or "летн" in combined):
             continue
         if sem_num == 2 and ("zimn" in fname or "зимн" in combined):
             continue
 
+        rev_score = _date_revision_score(fname, sem_num=sem_num)
+        is_group_specific = bool(re.search(r"(?<!\d)\d{3}_\d{3}(?!\d)", fname))
+
         # Classify strictly by filename first (KFU occasionally mislabels <a> text on Physics page)
         if "zachyot" in fname or "zachet" in fname:
-            credit_urls.append(full_url)
-        elif "ekzamen" in fname or "exam" in fname:
-            if re.search(r"(?<!\d)\d{3}_\d{3}(?!\d)", fname):
-                extra_exams.append(full_url)
+            if is_group_specific:
+                extra_credits.append((_revision_group_key(fname), rev_score, full_url))
             else:
-                main_exams.append((_date_revision_score(fname), full_url))
+                main_credits.append((rev_score, full_url))
+        elif "ekzamen" in fname or "exam" in fname:
+            if is_group_specific:
+                extra_exams.append((_revision_group_key(fname), rev_score, full_url))
+            else:
+                main_exams.append((rev_score, full_url))
 
-    exam_urls: list[str] = []
-    if main_exams:
-        main_exams.sort(key=lambda item: item[0], reverse=True)
-        exam_urls.append(main_exams[0][1])
-    exam_urls.extend(extra_exams)
+    exam_urls = _pick_latest_revisions(main_exams, extra_exams)
+    credit_urls = _pick_latest_revisions(main_credits, extra_credits)
     return exam_urls, credit_urls
 
 

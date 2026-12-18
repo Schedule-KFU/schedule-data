@@ -16,6 +16,9 @@ from base_parser import (
     compute_semester_string,
     compute_semester_meta,
     is_calendar_year,
+    is_private_meeting_url,
+    sanitize_lesson_url,
+    sanitize_meeting_links_in_text,
     save_database_with_cache_check
 )
 
@@ -39,10 +42,16 @@ def extract_explicit_weeks(text):
     if not text or "н" not in text.lower():
         return None
     found = set()
+    # Strict left digit/date boundary + right letter boundary prevent years like "2026 на ..." from matching week 26.
     # Non-overlapping separator alternation + bounded repeat prevents ReDoS backtracking.
-    pattern = r'(\d{1,2}(?:[ \t]*[-–][ \t]*\d{1,2})?(?:(?:[ \t]*[,;.][ \t]*|[ \t]+)(?:с[ \t]+)?\d{1,2}(?:[ \t]*[-–][ \t]*\d{1,2})?){0,24})[ \t]*н(?:ед(?:ел[яьиь]*)?)?\.?'
+    pattern = (
+        r'(?<![\d./:])(\d{1,2}(?:[ \t]*[-–][ \t]*\d{1,2})?'
+        r'(?:(?:[ \t]*[,;][ \t]*|[ \t]+(?:и[ \t]+)?)(?:с[ \t]+)?\d{1,2}(?:[ \t]*[-–][ \t]*\d{1,2})?){0,24})'
+        r'[ \t]*н(?:ед(?:ел[яьиь]*)?)?(?:\.|(?![а-яёa-z]))'
+    )
     for match in re.finditer(pattern, text, re.I):
-        raw_parts = re.split(r'[,;]|\s+и\s+', match.group(1))
+        normalized = re.sub(r'[ \t]*([-–])[ \t]*', r'\1', match.group(1))
+        raw_parts = re.split(r'[,;\s]+|\bи\b|\bс\b', normalized, flags=re.I)
         for part in raw_parts:
             part = re.sub(r'[^\d\-–]', '', part).strip()
             if not part:
@@ -55,7 +64,7 @@ def extract_explicit_weeks(text):
                 end = int(bounds[1])
             else:
                 continue
-            if 1 <= start <= end <= 30:
+            if 1 <= start <= end <= 24:
                 found.update(range(start, end + 1))
     if not found:
         return None
@@ -103,7 +112,7 @@ def parse_lesson_text(txt):
         
         start_str = parity_match.group(2)
         end_str = parity_match.group(3)
-        if start_str and end_str:
+        if not explicit_weeks and start_str and end_str:
             week_start = int(start_str)
             week_end = int(end_str)
             if week_type == "all":
@@ -123,15 +132,16 @@ def parse_lesson_text(txt):
             elif "ч/н" in content_low:
                 week_type = "even"
             
-            nums = [int(n) for n in re.findall(r"(?<!\d)([1-9]|1[0-9]|2[0-5])(?!\d)", content)]
-            if nums:
-                week_start = min(nums)
-                week_end = max(nums)
-                if week_type == "all":
-                    if week_start == 1 and week_end == 9:
-                        week_type = "first_half"
-                    elif week_start == 10 and week_end == 18:
-                        week_type = "second_half"
+            if not explicit_weeks:
+                nums = [int(n) for n in re.findall(r"(?<!\d)([1-9]|1[0-9]|2[0-4])(?!\d)", content)]
+                if nums:
+                    week_start = min(nums)
+                    week_end = max(nums)
+                    if week_type == "all":
+                        if week_start == 1 and week_end == 9:
+                            week_type = "first_half"
+                        elif week_start == 10 and week_end == 18:
+                            week_type = "second_half"
         elif re.search(r"\bн/н\b|\(н/н\)", trimmed, flags=re.IGNORECASE):
             week_type = "odd"
         elif re.search(r"\bч/н\b|\(ч/н\)", trimmed, flags=re.IGNORECASE):
@@ -273,13 +283,21 @@ def parse_lesson_text(txt):
                     "end": f"{h2:02d}:{m2}"
                 }
 
-    # 7. URL extraction
-    lesson_url = ""
+    # 7. URL extraction (strip private live video-call join links while preserving public LMS URLs)
+    raw_lesson_url = ""
     url_match = re.search(r"https?://[^\s,\);]+", trimmed)
     if url_match:
-        lesson_url = url_match.group(0).strip(" .,;")
+        raw_lesson_url = url_match.group(0).strip(" .,;")
     elif "edu.kpfu.ru" in trimmed.lower():
-        lesson_url = "https://edu.kpfu.ru"
+        raw_lesson_url = "https://edu.kpfu.ru"
+
+    has_private_meeting_link = is_private_meeting_url(raw_lesson_url)
+    lesson_url = sanitize_lesson_url(raw_lesson_url)
+    if has_private_meeting_link and l_type == "other":
+        l_type = "distance"
+
+    safe_clean = sanitize_meeting_links_in_text(clean)
+    safe_subject = sanitize_meeting_links_in_text(subject, replacement="").strip(" ,.-;:\t\n") or subject
 
     results = []
     for sg in subgroups:
@@ -308,8 +326,8 @@ def parse_lesson_text(txt):
                 t_type = "practice"
 
         results.append({
-            "subject": subject,
-            "clean": clean,
+            "subject": safe_subject,
+            "clean": safe_clean,
             "teacher": sg["teacher"],
             "room": sg["room"],
             "building": sg["building"],
@@ -439,7 +457,7 @@ def parse_schedule_xlsx(file_path, source_url):
                 m_master_digit = re.search(r"^09-(\d)", final_name)
                 if m_master_digit:
                     now_kzn = datetime.now(KAZAN_TIMEZONE)
-                    acad_start = now_kzn.year if now_kzn.month >= 9 else now_kzn.year - 1
+                    acad_start = now_kzn.year if now_kzn.month >= 8 else now_kzn.year - 1
                     first_yr_digit = acad_start % 10
                     second_yr_digit = (acad_start - 1) % 10
                     d = int(m_master_digit.group(1))

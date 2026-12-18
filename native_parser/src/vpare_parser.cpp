@@ -7,11 +7,14 @@
 #include <algorithm>
 #include <array>
 #include <cctype>
+#include <cerrno>
+#include <climits>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <fstream>
+#include <limits>
 #include <map>
 #include <optional>
 #include <set>
@@ -22,7 +25,60 @@
 #include <utility>
 #include <vector>
 
+#ifdef _WIN32
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#include <windows.h>
+#endif
+
 namespace vpare {
+
+static inline bool parse_bounded_int(std::string_view sv, int min_val, int max_val, int& out) {
+    if (sv.empty() || sv.size() > 18) return false;
+    for (char c : sv) {
+        if (!std::isdigit(static_cast<unsigned char>(c))) return false;
+    }
+    char buf[24];
+    std::memcpy(buf, sv.data(), sv.size());
+    buf[sv.size()] = '\0';
+    errno = 0;
+    char* endp = nullptr;
+    long long v = std::strtoll(buf, &endp, 10);
+    if (errno == ERANGE || !endp || *endp != '\0') return false;
+    if (v < static_cast<long long>(min_val) || v > static_cast<long long>(max_val)) return false;
+    out = static_cast<int>(v);
+    return true;
+}
+
+static inline bool parse_bounded_size(std::string_view sv, size_t max_val, size_t& out) {
+    if (sv.empty() || sv.size() > 20) return false;
+    for (char c : sv) {
+        if (!std::isdigit(static_cast<unsigned char>(c))) return false;
+    }
+    char buf[24];
+    std::memcpy(buf, sv.data(), sv.size());
+    buf[sv.size()] = '\0';
+    errno = 0;
+    char* endp = nullptr;
+    unsigned long long v = std::strtoull(buf, &endp, 10);
+    if (errno == ERANGE || !endp || *endp != '\0') return false;
+    if (v > static_cast<unsigned long long>(max_val)) return false;
+    out = static_cast<size_t>(v);
+    return true;
+}
+
+static inline bool finite_less(float a, float b) {
+    const bool fa = std::isfinite(a);
+    const bool fb = std::isfinite(b);
+    if (!fa && !fb) return false;
+    if (!fa) return false;
+    if (!fb) return true;
+    return a < b;
+}
 
 // ============================================================================
 // UTF-8 & String Helpers (full Cyrillic support, zero external deps)
@@ -161,17 +217,31 @@ static std::string xml_unescape(std::string_view s) {
                     uint32_t cp = 0;
                     bool ok = false;
                     if (ent[1] == 'x' || ent[1] == 'X') {
-                        char* endp = nullptr;
-                        std::string hex(ent.substr(2));
-                        cp = static_cast<uint32_t>(std::strtoul(hex.c_str(), &endp, 16));
-                        ok = endp && *endp == '\0';
+                        std::string_view hex = ent.substr(2);
+                        bool valid_hex = !hex.empty() && hex.size() <= 8;
+                        for (char ch : hex) {
+                            if (!std::isxdigit(static_cast<unsigned char>(ch))) { valid_hex = false; break; }
+                        }
+                        if (valid_hex) {
+                            char hbuf[16];
+                            std::memcpy(hbuf, hex.data(), hex.size());
+                            hbuf[hex.size()] = '\0';
+                            errno = 0;
+                            char* endp = nullptr;
+                            unsigned long long v = std::strtoull(hbuf, &endp, 16);
+                            if (errno == 0 && endp && *endp == '\0' && v > 0 && v <= 0x10FFFFull) {
+                                cp = static_cast<uint32_t>(v);
+                                ok = true;
+                            }
+                        }
                     } else {
-                        char* endp = nullptr;
-                        std::string dec(ent.substr(1));
-                        cp = static_cast<uint32_t>(std::strtoul(dec.c_str(), &endp, 10));
-                        ok = endp && *endp == '\0';
+                        size_t dec_val = 0;
+                        if (parse_bounded_size(ent.substr(1), 0x10FFFFu, dec_val) && dec_val > 0) {
+                            cp = static_cast<uint32_t>(dec_val);
+                            ok = true;
+                        }
                     }
-                    if (ok && cp > 0 && cp <= 0x10FFFF) {
+                    if (ok) {
                         append_utf8(out, cp);
                         i = semi + 1;
                         continue;
@@ -232,29 +302,41 @@ struct SheetTable {
         return cit->second;
     }
 
+    static constexpr size_t MAX_EXPANDED_MERGE_CELLS_PER_SHEET = 50000u;
+
     void expand_merges() {
+        size_t total_expanded = 0;
         for (const auto& m : merges) {
-            // Protect against pathological full-sheet merges
+            if (total_expanded >= MAX_EXPANDED_MERGE_CELLS_PER_SHEET) break;
+            // Protect against malformed or pathological full-sheet merges
+            if (m.r1 < 1 || m.c1 < 1 || m.r2 < m.r1 || m.c2 < m.c1) continue;
             if (m.r2 - m.r1 > 40 || m.c2 - m.c1 > 40) continue;
             std::string val = get(m.r1, m.c1);
             if (val.empty()) continue;
-            for (int r = m.r1; r <= m.r2; ++r) {
+            bool hit_cap = false;
+            for (int r = m.r1; r <= m.r2 && !hit_cap; ++r) {
                 auto& row_map = cells[r];
                 for (int c = m.c1; c <= m.c2; ++c) {
-                    if (row_map.find(c) == row_map.end() || row_map[c].empty()) {
+                    if (total_expanded >= MAX_EXPANDED_MERGE_CELLS_PER_SHEET) {
+                        hit_cap = true;
+                        break;
+                    }
+                    auto it = row_map.find(c);
+                    if (it == row_map.end() || it->second.empty()) {
                         row_map[c] = val;
+                        ++total_expanded;
                     }
                 }
                 if (r > max_row) max_row = r;
             }
-            if (m.c2 > max_col) max_col = m.c2;
+            if (!hit_cap && m.c2 > max_col) max_col = m.c2;
         }
     }
 };
 
 static bool parse_cell_ref(std::string_view ref, int& out_row, int& out_col) {
     // Excel limits: max 16,384 columns (XFD) and 1,048,576 rows.
-    int col = 0;
+    int64_t col = 0;
     size_t i = 0;
     while (i < ref.size() && ref[i] >= 'A' && ref[i] <= 'Z') {
         if (col > 16384) return false;
@@ -262,15 +344,15 @@ static bool parse_cell_ref(std::string_view ref, int& out_row, int& out_col) {
         ++i;
     }
     if (col <= 0 || col > 16384 || i >= ref.size()) return false;
-    int row = 0;
+    int64_t row = 0;
     while (i < ref.size() && ref[i] >= '0' && ref[i] <= '9') {
         if (row > 1048576) return false;
         row = row * 10 + (ref[i] - '0');
         ++i;
     }
-    if (row <= 0 || row > 1048576) return false;
-    out_row = row;
-    out_col = col;
+    if (row <= 0 || row > 1048576 || i != ref.size()) return false;
+    out_row = static_cast<int>(row);
+    out_col = static_cast<int>(col);
     return true;
 }
 
@@ -399,8 +481,10 @@ static SheetTable parse_worksheet_xml(std::string_view xml, const std::vector<st
                     if (vc != std::string_view::npos) {
                         std::string_view raw_v = body.substr(vo, vc - vo);
                         if (type_attr == "s") {
-                            size_t idx = static_cast<size_t>(std::strtoull(std::string(raw_v).c_str(), nullptr, 10));
-                            if (idx < shared.size()) val = shared[idx];
+                            size_t idx = 0;
+                            if (!shared.empty() && parse_bounded_size(raw_v, shared.size() - 1, idx)) {
+                                val = shared[idx];
+                            }
                         } else {
                             val = xml_unescape(raw_v);
                         }
@@ -569,22 +653,26 @@ static AcademicContext detect_academic_context(const std::string& filename, cons
     // Find 202X[-_/]202Y or 202X[-_/]2Y
     for (size_t i = 0; i + 6 < probe.size(); ++i) {
         if (probe[i] == '2' && probe[i + 1] == '0' && std::isdigit(static_cast<unsigned char>(probe[i + 2])) && std::isdigit(static_cast<unsigned char>(probe[i + 3]))) {
-            int y1 = std::atoi(probe.substr(i, 4).c_str());
-            if (y1 >= 2020 && y1 <= 2035 && i + 5 < probe.size() && (probe[i + 4] == '/' || probe[i + 4] == '-' || probe[i + 4] == '_')) {
+            int y1 = 0;
+            if (!parse_bounded_int(std::string_view(probe).substr(i, 4), 2020, 2035, y1)) continue;
+            if (i + 5 < probe.size() && (probe[i + 4] == '/' || probe[i + 4] == '-' || probe[i + 4] == '_')) {
                 if (i + 8 < probe.size() && probe[i + 5] == '2' && probe[i + 6] == '0' &&
                     std::isdigit(static_cast<unsigned char>(probe[i + 7])) && std::isdigit(static_cast<unsigned char>(probe[i + 8]))) {
-                    int y2 = std::atoi(probe.substr(i + 5, 4).c_str());
-                    if (y2 == y1 + 1) {
+                    int y2 = 0;
+                    if (parse_bounded_int(std::string_view(probe).substr(i + 5, 4), 2021, 2036, y2) && y2 == y1 + 1) {
                         ctx.start_year = y1;
                         ctx.end_year = y2;
                         break;
                     }
                 } else if (i + 6 < probe.size() && std::isdigit(static_cast<unsigned char>(probe[i + 5])) && std::isdigit(static_cast<unsigned char>(probe[i + 6]))) {
-                    int y2 = 2000 + std::atoi(probe.substr(i + 5, 2).c_str());
-                    if (y2 == y1 + 1) {
-                        ctx.start_year = y1;
-                        ctx.end_year = y2;
-                        break;
+                    int y2_short = 0;
+                    if (parse_bounded_int(std::string_view(probe).substr(i + 5, 2), 21, 36, y2_short)) {
+                        int y2 = 2000 + y2_short;
+                        if (y2 == y1 + 1) {
+                            ctx.start_year = y1;
+                            ctx.end_year = y2;
+                            break;
+                        }
                     }
                 }
             }
@@ -714,20 +802,40 @@ struct ParsedDate {
     std::string iso;   // YYYY-MM-DD
     std::string label; // Original readable label
     bool valid = false;
+    bool has_explicit_marker = false; // Explicit year, Russian month name, or weekday
 };
 
-static ParsedDate parse_date_string(const std::string& raw, const AcademicContext& ctx) {
+static bool is_followed_by_time_range_rhs(const std::string& s, size_t pos) {
+    size_t k = pos;
+    while (k < s.size() && s[k] == ' ') ++k;
+    if (k >= s.size() || s[k] != '-') return false;
+    ++k;
+    while (k < s.size() && s[k] == ' ') ++k;
+    size_t hs = k;
+    int h2 = 0;
+    while (k < s.size() && std::isdigit(static_cast<unsigned char>(s[k])) && k - hs < 2) {
+        h2 = h2 * 10 + (s[k++] - '0');
+    }
+    if (k == hs || k >= s.size() || (s[k] != ':' && s[k] != '.')) return false;
+    ++k;
+    if (k + 1 >= s.size() || !std::isdigit(static_cast<unsigned char>(s[k])) || !std::isdigit(static_cast<unsigned char>(s[k + 1]))) return false;
+    int m2 = (s[k] - '0') * 10 + (s[k + 1] - '0');
+    return h2 >= 7 && h2 <= 23 && m2 >= 0 && m2 <= 59;
+}
+
+static ParsedDate parse_date_string(const std::string& raw, const AcademicContext& ctx, bool require_explicit = false) {
     std::string s = clean_spaces(raw);
     if (s.empty()) return {};
     std::string low = utf8_lower(s);
+    const bool has_weekday = parse_weekday_index(low) > 0;
 
     // 1. DD.MM.YYYY or DD.MM.YY or DD.MM
-    for (size_t i = 0; i + 4 < s.size(); ++i) {
+    for (size_t i = 0; i + 4 <= s.size(); ++i) {
         if (!std::isdigit(static_cast<unsigned char>(s[i]))) continue;
         // Left boundary: never start mid-number or mid-dotted-code (e.g. FGOS "03.05.01" -> "05.01")
         if (i > 0) {
             unsigned char prev = static_cast<unsigned char>(s[i - 1]);
-            if (std::isdigit(prev) || prev == '.' || prev == '/') continue;
+            if (std::isdigit(prev) || prev == '.' || prev == '/' || prev == ':') continue;
         }
 
         int d = 0, m = 0, y = 0;
@@ -736,12 +844,14 @@ static ParsedDate parse_date_string(const std::string& raw, const AcademicContex
             d = d * 10 + (s[j++] - '0');
         }
         if (j >= s.size() || (s[j] != '.' && s[j] != '/')) continue;
-        ++j;
+        char sep = s[j++];
         size_t ms = j;
         while (j < s.size() && std::isdigit(static_cast<unsigned char>(s[j])) && j - ms < 2) {
             m = m * 10 + (s[j++] - '0');
         }
         if (j == ms || (j < s.size() && std::isdigit(static_cast<unsigned char>(s[j])))) continue;
+        // Reject if followed by ':' (cannot be a date)
+        if (j < s.size() && s[j] == ':') continue;
 
         bool has_year = false;
         if (j + 1 < s.size() && (s[j] == '.' || s[j] == '/') && std::isdigit(static_cast<unsigned char>(s[j + 1]))) {
@@ -759,12 +869,22 @@ static ParsedDate parse_date_string(const std::string& raw, const AcademicContex
             else if (ylen != 4) continue;
         }
 
+        if (!has_year) {
+            // Never mistake a time range like "10.10-11.40" or "08.30 - 10.00" for a DD.MM date.
+            if (is_followed_by_time_range_rhs(s, j)) continue;
+            if (require_explicit && !has_weekday) continue;
+            // Distinguish KFU bell-slot times like "10.10", "12.10", "14.10" from October dates when
+            // no year or weekday context is present: October (m == 10) is never a regular session month,
+            // whereas :10 is the standard KFU bell minute (2nd/3rd/4th/5th/6th slots).
+            if (sep == '.' && !has_weekday && d >= 8 && d <= 21 && m == 10) continue;
+        }
+
         if (d >= 1 && d <= 31 && m >= 1 && m <= 12) {
             if (!has_year) y = (m >= 9) ? ctx.start_year : ctx.end_year;
             if (y >= 2020 && y <= 2035) {
                 char buf[16];
                 std::snprintf(buf, sizeof(buf), "%04d-%02d-%02d", y, m, d);
-                return {buf, s, true};
+                return {buf, s, true, has_year || has_weekday};
             }
         }
     }
@@ -775,18 +895,20 @@ static ParsedDate parse_date_string(const std::string& raw, const AcademicContex
         int day = 0;
         for (size_t i = 0; i < s.size(); ++i) {
             if (std::isdigit(static_cast<unsigned char>(s[i]))) {
+                size_t ds = i;
+                while (i < s.size() && std::isdigit(static_cast<unsigned char>(s[i]))) ++i;
                 int v = 0;
-                while (i < s.size() && std::isdigit(static_cast<unsigned char>(s[i]))) {
-                    v = v * 10 + (s[i++] - '0');
+                if (parse_bounded_int(std::string_view(s).substr(ds, i - ds), 1, 31, v)) {
+                    day = v;
+                    break;
                 }
-                if (v >= 1 && v <= 31) { day = v; break; }
             }
         }
         if (day > 0) {
             int year = (month >= 9) ? ctx.start_year : ctx.end_year;
             char buf[16];
             std::snprintf(buf, sizeof(buf), "%04d-%02d-%02d", year, month, day);
-            return {buf, s, true};
+            return {buf, s, true, true};
         }
     }
 
@@ -1049,8 +1171,8 @@ static LocationInfo extract_location(const std::string& text) {
             size_t dlen = j - dstart;
             if (dlen == 3 || dlen == 4) {
                 if (j < text.size() && (text[j] == ':' || text[j] == '.')) continue;
-                int num = std::atoi(text.substr(dstart, dlen).c_str());
-                if (num >= 100 && num <= 1999) {
+                int num = 0;
+                if (parse_bounded_int(std::string_view(text).substr(dstart, dlen), 100, 1999, num)) {
                     // Optional single Cyrillic/Latin room letter suffix like "108А"
                     size_t rend = j;
                     if (rend < text.size() && std::isalpha(static_cast<unsigned char>(text[rend]))) ++rend;
@@ -1408,11 +1530,12 @@ static std::vector<LessonItem> parse_schedule_cell(const std::string& raw, const
             bool has_dash = false;
             for (size_t k = 0; k < sub.size();) {
                 if (std::isdigit(static_cast<unsigned char>(sub[k]))) {
+                    size_t ds = k;
+                    while (k < sub.size() && std::isdigit(static_cast<unsigned char>(sub[k]))) ++k;
                     int v = 0;
-                    while (k < sub.size() && std::isdigit(static_cast<unsigned char>(sub[k]))) {
-                        v = v * 10 + (sub[k++] - '0');
+                    if (parse_bounded_int(std::string_view(sub).substr(ds, k - ds), 1, 24, v)) {
+                        nums.push_back(v);
                     }
-                    if (v >= 1 && v <= 24) nums.push_back(v);
                 } else {
                     if (sub[k] == '-') has_dash = true;
                     ++k;
@@ -1821,17 +1944,26 @@ static std::string serialize_schedule_json(
 static VpareParseResult make_error(const std::string& msg) {
     VpareParseResult res{};
     res.ok = 0;
-    res.error_utf8 = static_cast<char*>(std::malloc(msg.size() + 1));
-    if (res.error_utf8) std::memcpy(res.error_utf8, msg.c_str(), msg.size() + 1);
+    if (msg.size() < std::numeric_limits<size_t>::max()) {
+        res.error_utf8 = static_cast<char*>(std::malloc(msg.size() + 1));
+        if (res.error_utf8) std::memcpy(res.error_utf8, msg.c_str(), msg.size() + 1);
+    }
     return res;
 }
 
 static VpareParseResult make_success(const std::string& json, int groups, int items, int warnings) {
+    if (json.size() == std::numeric_limits<size_t>::max()) {
+        return make_error("Output JSON size overflow");
+    }
+    char* buf = static_cast<char*>(std::malloc(json.size() + 1));
+    if (!buf) {
+        return make_error("Out of memory allocating JSON result");
+    }
+    std::memcpy(buf, json.c_str(), json.size() + 1);
     VpareParseResult res{};
     res.ok = 1;
     res.json_len = json.size();
-    res.json_utf8 = static_cast<char*>(std::malloc(json.size() + 1));
-    if (res.json_utf8) std::memcpy(res.json_utf8, json.c_str(), json.size() + 1);
+    res.json_utf8 = buf;
     res.groups_count = groups;
     res.items_count = items;
     res.warnings_count = warnings;
@@ -2143,31 +2275,52 @@ static bool try_parse_row_per_event_table(
     size_t data_start = (header_hits >= 2) ? (header_row + 1) : 0;
 
     // 2. Infer any missing columns from actual row content (handles missing/empty header cells!)
-    std::vector<int> date_hits(max_cols, 0), time_hits(max_cols, 0), teacher_hits(max_cols, 0), loc_hits(max_cols, 0), text_len(max_cols, 0);
+    std::vector<int> strict_date_hits(max_cols, 0), date_hits(max_cols, 0);
+    std::vector<int> pure_time_hits(max_cols, 0), time_hits(max_cols, 0);
+    std::vector<int> teacher_hits(max_cols, 0), loc_hits(max_cols, 0);
+    std::vector<size_t> text_len(max_cols, 0);
     for (size_t r = data_start; r < rows.size(); ++r) {
         for (size_t c = 0; c < rows[r].size(); ++c) {
             const auto& v = rows[r][c];
             if (v.empty()) continue;
-            text_len[c] += static_cast<int>(v.size());
-            if (parse_date_string(v, ctx).valid) ++date_hits[c];
-            if (parse_time_range(v).valid) ++time_hits[c];
+            text_len[c] += v.size();
+            auto pd_probe = parse_date_string(v, ctx);
+            if (pd_probe.valid) {
+                ++date_hits[c];
+                if (pd_probe.has_explicit_marker) ++strict_date_hits[c];
+            }
+            auto pt_probe = parse_time_range(v);
+            if (pt_probe.valid) {
+                ++time_hits[c];
+                // Unambiguous time: uses ':', is a time range, or is rejected as a date (e.g. "08.30", "10.10")
+                if (!pd_probe.valid || !pt_probe.end.empty() || v.find(':') != std::string::npos) {
+                    ++pure_time_hits[c];
+                }
+            }
             if (!extract_teacher(v).name.empty()) ++teacher_hits[c];
             auto loc = extract_location(v);
             if (!loc.building.empty() || !loc.room.empty() || loc.is_distance) ++loc_hits[c];
         }
     }
 
-    auto pick_best = [&](const std::vector<int>& scores, int min_score, std::initializer_list<int> used) -> int {
-        int best_c = -1, best_s = min_score - 1;
+    auto pick_best = [&](const auto& scores, size_t min_score, std::initializer_list<int> used) -> int {
+        int best_c = -1;
+        size_t best_s = 0;
         for (size_t c = 0; c < scores.size(); ++c) {
             bool taken = false;
             for (int u : used) if (u == static_cast<int>(c)) taken = true;
             if (taken) continue;
-            if (scores[c] > best_s) { best_s = scores[c]; best_c = static_cast<int>(c); }
+            size_t sc = static_cast<size_t>(scores[c]);
+            if (sc >= min_score && (best_c < 0 || sc > best_s)) {
+                best_s = sc;
+                best_c = static_cast<int>(c);
+            }
         }
         return best_c;
     };
 
+    if (col_date < 0) col_date = pick_best(strict_date_hits, 1, {col_subject, col_teacher, col_time, col_room});
+    if (col_time < 0) col_time = pick_best(pure_time_hits, 1, {col_subject, col_teacher, col_date, col_room});
     if (col_date < 0) col_date = pick_best(date_hits, 1, {col_subject, col_teacher, col_time, col_room});
     if (col_time < 0) col_time = pick_best(time_hits, 1, {col_subject, col_teacher, col_date, col_room});
     if (col_teacher < 0) col_teacher = pick_best(teacher_hits, 1, {col_subject, col_date, col_time, col_room});
@@ -2188,6 +2341,7 @@ static bool try_parse_row_per_event_table(
         grp.major = active_major;
     }
 
+    ParsedDate last_valid_date;
     for (size_t r = data_start; r < rows.size(); ++r) {
         auto cell_at = [&](int c) -> std::string {
             return (c >= 0 && static_cast<size_t>(c) < rows[r].size()) ? rows[r][static_cast<size_t>(c)] : "";
@@ -2207,7 +2361,22 @@ static bool try_parse_row_per_event_table(
         if (contains_ci(subj_low, "дисциплина") && subj.size() < 24) continue;
 
         auto pd = parse_date_string(date_raw, ctx);
-        if (!pd.valid && !time_raw.empty()) pd = parse_date_string(time_raw, ctx);
+        // Never misparse a bare HH.MM bell time (e.g. "10.10") in time_raw as a DD.MM date (Oct 10):
+        // require an explicit year, Russian month name, or weekday when falling back to time_raw.
+        if (!pd.valid && !time_raw.empty()) {
+            pd = parse_date_string(time_raw, ctx, /*require_explicit=*/true);
+        }
+        // If date_raw held a shifted time (e.g. "10.10" / "12.10") and time_raw is empty, treat it as time.
+        if (!pd.valid && !date_raw.empty() && time_raw.empty() && parse_time_range(date_raw).valid) {
+            time_raw = date_raw;
+            date_raw.clear();
+        }
+        if (pd.valid) {
+            last_valid_date = pd;
+        } else if (date_raw.empty() && !time_raw.empty() && parse_time_range(time_raw).valid && last_valid_date.valid) {
+            // Inherit vertically merged date cell from the preceding row in the same group table.
+            pd = last_valid_date;
+        }
         if (!pd.valid && date_raw.empty() && time_raw.empty()) {
             // Continuation line of previous row's wrapped subject (when a cell split across rows)
             if (!grp.events.empty() && !subj.empty() && teacher_raw.empty()) {
@@ -3059,7 +3228,7 @@ struct OcrItem {
 
 static std::string join_ocr_items_as_lines(std::vector<OcrItem> items) {
     if (items.empty()) return {};
-    std::sort(items.begin(), items.end(), [](const OcrItem& a, const OcrItem& b) { return a.cy < b.cy; });
+    std::sort(items.begin(), items.end(), [](const OcrItem& a, const OcrItem& b) { return finite_less(a.cy, b.cy); });
     std::vector<std::vector<OcrItem>> rows;
     for (const auto& it : items) {
         if (!rows.empty()) {
@@ -3075,7 +3244,7 @@ static std::string join_ocr_items_as_lines(std::vector<OcrItem> items) {
     std::string out;
     for (size_t ri = 0; ri < rows.size(); ++ri) {
         auto& row = rows[ri];
-        std::sort(row.begin(), row.end(), [](const OcrItem& a, const OcrItem& b) { return a.x < b.x; });
+        std::sort(row.begin(), row.end(), [](const OcrItem& a, const OcrItem& b) { return finite_less(a.x, b.x); });
         if (ri > 0) out.push_back('\n');
         for (size_t wi = 0; wi < row.size(); ++wi) {
             if (wi > 0) out.push_back(' ');
@@ -3087,6 +3256,7 @@ static std::string join_ocr_items_as_lines(std::vector<OcrItem> items) {
 
 static std::string reconstruct_grid_page_internal(
     const uint8_t* gray,
+    size_t gray_len,
     int width,
     int height,
     const VpareOcrBox* boxes,
@@ -3096,13 +3266,17 @@ static std::string reconstruct_grid_page_internal(
     items.reserve(box_count);
     for (size_t i = 0; i < box_count; ++i) {
         if (!boxes[i].text_utf8 || !*boxes[i].text_utf8) continue;
+        if (!std::isfinite(boxes[i].x) || !std::isfinite(boxes[i].y) ||
+            !std::isfinite(boxes[i].width) || !std::isfinite(boxes[i].height)) {
+            continue;
+        }
         std::string t = clean_spaces(boxes[i].text_utf8);
         if (t.empty()) continue;
         OcrItem it;
-        it.x = boxes[i].x;
-        it.y = boxes[i].y;
-        it.w = std::max(boxes[i].width, 0.002f);
-        it.h = std::max(boxes[i].height, 0.006f);
+        it.x = std::clamp(boxes[i].x, -1.0f, 2.0f);
+        it.y = std::clamp(boxes[i].y, -1.0f, 2.0f);
+        it.w = std::clamp(boxes[i].width, 0.002f, 2.0f);
+        it.h = std::clamp(boxes[i].height, 0.006f, 2.0f);
         it.cx = it.x + it.w * 0.5f;
         it.cy = it.y + it.h * 0.5f;
         it.text = std::move(t);
@@ -3111,6 +3285,10 @@ static std::string reconstruct_grid_page_internal(
     if (items.empty()) return {};
     constexpr int MAX_GRID_DIM = 16384;
     if (!gray || width < 100 || height < 100 || width > MAX_GRID_DIM || height > MAX_GRID_DIM) {
+        return join_ocr_items_as_lines(std::move(items));
+    }
+    const size_t required_gray_bytes = static_cast<size_t>(width) * static_cast<size_t>(height);
+    if (gray_len < required_gray_bytes) {
         return join_ocr_items_as_lines(std::move(items));
     }
 
@@ -3420,7 +3598,7 @@ static std::string reconstruct_grid_page_internal(
     for (size_t i = 0; i < items.size(); ++i) {
         if (!used[i]) outside.push_back(items[i]);
     }
-    std::sort(outside.begin(), outside.end(), [](const OcrItem& a, const OcrItem& b) { return a.cy < b.cy; });
+    std::sort(outside.begin(), outside.end(), [](const OcrItem& a, const OcrItem& b) { return finite_less(a.cy, b.cy); });
     std::vector<std::vector<OcrItem>> out_rows;
     for (const auto& it : outside) {
         if (!out_rows.empty()) {
@@ -3433,7 +3611,7 @@ static std::string reconstruct_grid_page_internal(
         out_rows.push_back({it});
     }
     for (auto& row : out_rows) {
-        std::sort(row.begin(), row.end(), [](const OcrItem& a, const OcrItem& b) { return a.x < b.x; });
+        std::sort(row.begin(), row.end(), [](const OcrItem& a, const OcrItem& b) { return finite_less(a.x, b.x); });
         std::string line;
         float min_y = row.front().y;
         for (size_t i = 0; i < row.size(); ++i) {
@@ -3447,7 +3625,7 @@ static std::string reconstruct_grid_page_internal(
     }
 
     std::sort(blocks.begin(), blocks.end(), [](const PageBlock& a, const PageBlock& b) {
-        return a.y_top < b.y_top;
+        return finite_less(a.y_top, b.y_top);
     });
 
     std::string final_out;
@@ -3495,15 +3673,46 @@ VPARE_API VpareParseResult vpare_parse_xlsx_file(
 ) {
     try {
         if (!path_utf8 || !*path_utf8) return vpare::make_error("Empty file path");
+        std::vector<uint8_t> buf;
+#ifdef _WIN32
+        int wlen = MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, path_utf8, -1, nullptr, 0);
+        if (wlen <= 0) return vpare::make_error("Invalid UTF-8 file path");
+        std::wstring wpath(static_cast<size_t>(wlen), L'\0');
+        if (MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, path_utf8, -1, wpath.data(), wlen) <= 0) {
+            return vpare::make_error("Failed to convert UTF-8 file path");
+        }
+        FILE* fp = nullptr;
+#ifdef _MSC_VER
+        if (_wfopen_s(&fp, wpath.c_str(), L"rb") != 0 || !fp) {
+            return vpare::make_error("Failed to open file");
+        }
+#else
+        fp = _wfopen(wpath.c_str(), L"rb");
+        if (!fp) return vpare::make_error("Failed to open file");
+#endif
+        struct FileGuard {
+            FILE* f;
+            ~FileGuard() { if (f) std::fclose(f); }
+        } guard{fp};
+        if (_fseeki64(fp, 0, SEEK_END) != 0) return vpare::make_error("Failed to seek file");
+        __int64 sz = _ftelli64(fp);
+        if (sz <= 0 || sz > 64 * 1024 * 1024) return vpare::make_error("Invalid file size");
+        if (_fseeki64(fp, 0, SEEK_SET) != 0) return vpare::make_error("Failed to seek file");
+        buf.resize(static_cast<size_t>(sz));
+        if (std::fread(buf.data(), 1, buf.size(), fp) != buf.size()) {
+            return vpare::make_error("Failed to read file");
+        }
+#else
         std::ifstream ifs(path_utf8, std::ios::binary | std::ios::ate);
         if (!ifs) return vpare::make_error("Failed to open file");
         std::streamsize sz = ifs.tellg();
         if (sz <= 0 || sz > 64 * 1024 * 1024) return vpare::make_error("Invalid file size");
         ifs.seekg(0, std::ios::beg);
-        std::vector<uint8_t> buf(static_cast<size_t>(sz));
+        buf.resize(static_cast<size_t>(sz));
         if (!ifs.read(reinterpret_cast<char*>(buf.data()), sz)) {
             return vpare::make_error("Failed to read file");
         }
+#endif
         std::string path_str(path_utf8);
         size_t slash = path_str.find_last_of("/\\");
         std::string fname = (slash == std::string::npos) ? path_str : path_str.substr(slash + 1);
@@ -3536,6 +3745,7 @@ VPARE_API VpareParseResult vpare_parse_text_payload(
 
 VPARE_API char* vpare_reconstruct_grid_page(
     const uint8_t* gray_pixels,
+    size_t gray_len,
     int32_t width,
     int32_t height,
     const VpareOcrBox* boxes,
@@ -3543,7 +3753,8 @@ VPARE_API char* vpare_reconstruct_grid_page(
 ) {
     try {
         if (!boxes || box_count == 0 || box_count > 100000u) return nullptr;
-        std::string out = vpare::reconstruct_grid_page_internal(gray_pixels, width, height, boxes, box_count);
+        std::string out = vpare::reconstruct_grid_page_internal(gray_pixels, gray_len, width, height, boxes, box_count);
+        if (out.size() == std::numeric_limits<size_t>::max()) return nullptr;
         char* buf = static_cast<char*>(std::malloc(out.size() + 1));
         if (!buf) return nullptr;
         std::memcpy(buf, out.data(), out.size());

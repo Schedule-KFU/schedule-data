@@ -1,10 +1,8 @@
 import sys
 import json
-import os
-import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
-from base_parser import compute_semester_meta
+from base_parser import atomic_write_json, compute_semester_meta
 
 INSTITUTES = [
     ("schedule.json", "IVMIIT"),
@@ -68,17 +66,7 @@ def merge_schedules():
         if {k: v for k, v in existing_data.items() if k != "updatedAt"} == {k: v for k, v in combined_data.items() if k != "updatedAt"}:
             combined_data["updatedAt"] = existing_data.get("updatedAt", iso_now)
 
-    temporary_path = None
-    try:
-        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=base_dir, delete=False) as f:
-            temporary_path = f.name
-            json.dump(combined_data, f, ensure_ascii=False, indent=2)
-            f.flush()
-            os.fsync(f.fileno())
-        os.replace(temporary_path, combined_path)
-    finally:
-        if temporary_path and os.path.exists(temporary_path):
-            os.unlink(temporary_path)
+    atomic_write_json(combined_path, combined_data)
 
     print(f"✅ Saved schedule_combined.json: {len(all_groups)} groups ({' + '.join(stats)})")
     return True

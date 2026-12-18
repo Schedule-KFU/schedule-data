@@ -11,10 +11,15 @@ import requests
 from requests.adapters import HTTPAdapter
 
 from base_parser import (
+    ALLOWED_KFU_HOSTS,
     DAYS_ORDER,
     HEADERS,
     compute_semester_meta,
     compute_semester_string,
+    is_private_meeting_url,
+    safe_http_request,
+    sanitize_lesson_url,
+    sanitize_meeting_links_in_text,
     save_database_with_cache_check,
     validate_kfu_url,
 )
@@ -62,26 +67,19 @@ def _get_session() -> requests.Session | None:
 def _request_cp1251(url: str, data: dict | None = None, attempts: int = 3) -> str:
     safe_url = validate_kfu_url(url)
     sess = _get_session()
-    last_err = None
-    for attempt in range(attempts):
-        try:
-            if sess is not None:
-                if data is None:
-                    resp = sess.get(safe_url, timeout=(20, 30))
-                else:
-                    resp = sess.post(safe_url, data=data, timeout=(20, 30))
-            else:
-                if data is None:
-                    resp = requests.get(safe_url, headers=HEADERS, timeout=(20, 30))
-                else:
-                    resp = requests.post(safe_url, data=data, headers=HEADERS, timeout=(20, 30))
-            resp.raise_for_status()
-            return resp.content.decode("windows-1251", errors="replace")
-        except Exception as exc:
-            last_err = exc
-            if attempt < attempts - 1:
-                time.sleep(1.5 * (attempt + 1))
-    raise RuntimeError(f"Failed request to {safe_url} after {attempts} attempts: {last_err}")
+    raw, _ = safe_http_request(
+        safe_url,
+        method="POST" if data is not None else "GET",
+        data=data,
+        headers=HEADERS,
+        timeout=(20, 30),
+        retries=attempts,
+        backoff=1.5,
+        allowed_hosts=ALLOWED_KFU_HOSTS,
+        upgrade_http=True,
+        session=sess,
+    )
+    return raw.decode("windows-1251", errors="replace")
 
 
 def fetch_itis_group_options() -> list[dict]:
@@ -219,10 +217,10 @@ def parse_itis_cell_html(
             if any(part == t for t in teachers):
                 continue
 
-            if re.search(r"\bнеч[её]т\.?\s*нед", low):
+            if re.search(r"(?<![а-яёa-z])(?:неч(?:[её]т(?:н\w*)?)?\.?\s*нед|н/н\b|н/ч(?:[её]т)?\.?\s*нед)", low):
                 week_type = "odd"
                 continue
-            if re.search(r"\bч[её]т\.?\s*нед", low):
+            if re.search(r"(?<![а-яёa-z/])(?:ч[её]т(?:н\w*)?\.?\s*нед|ч/н\b)", low):
                 week_type = "even"
                 continue
 
@@ -286,15 +284,16 @@ def parse_itis_cell_html(
             except ValueError:
                 pass
 
-        # Extract any external meeting URL (excluding kpfu portal links)
-        meeting_url = ""
+        # Extract any external meeting URL (excluding kpfu portal links), then redact private join URLs
+        raw_meeting_url = ""
         for u in URL_RE.findall(after_span):
             if "portal.kpfu.ru" not in u.lower() and "shelly.kpfu.ru" not in u.lower():
-                meeting_url = u
+                raw_meeting_url = u
                 break
 
         details_joined = " ".join(extra_notes + [period_chunk]).strip()
-        lesson_type = _detect_lesson_type(subject, details_joined, meeting_url)
+        lesson_type = _detect_lesson_type(subject, details_joined, raw_meeting_url)
+        meeting_url = sanitize_lesson_url(raw_meeting_url)
 
         raw_parts = [subject]
         if extra_notes:
@@ -307,7 +306,10 @@ def parse_itis_cell_html(
             raw_parts.append(f"({building})")
         if period_chunk:
             raw_parts.append(period_chunk)
-        raw_text = " ".join(raw_parts).strip()
+        raw_text = sanitize_meeting_links_in_text(" ".join(raw_parts).strip())
+        if raw_meeting_url and is_private_meeting_url(raw_meeting_url) and "онлайн" not in raw_text.lower():
+            raw_text = f"{raw_text} (Онлайн)"
+        subject = sanitize_meeting_links_in_text(subject)
 
         lesson_obj = {
             "id": "",

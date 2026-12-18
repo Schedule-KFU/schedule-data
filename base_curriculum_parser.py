@@ -3,7 +3,6 @@ import os
 import re
 import json
 import time
-import tempfile
 import threading
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
@@ -14,6 +13,8 @@ try:
 except ImportError:
     requests = None
     HTTPAdapter = None
+
+from base_parser import ALLOWED_KFU_HOSTS, atomic_write_json, safe_http_request, validate_kfu_url
 
 BASE_URL = "https://shelly.kpfu.ru/e-ksu/study_plan_for_web"
 DEFAULT_MAX_WORKERS = int(os.environ.get("CURRICULUM_MAX_WORKERS", "6"))
@@ -55,49 +56,32 @@ def _get_session():
     return sess
 
 def fetch_url(url, post_data=None, retries=3, backoff=1.5):
+    safe_url = validate_kfu_url(url)
     sess = _get_session()
-    for attempt in range(retries):
-        try:
-            if sess is not None:
-                if post_data is not None:
-                    resp = sess.post(url, data=post_data, timeout=(20, 30))
-                else:
-                    resp = sess.get(url, timeout=(20, 30))
-                resp.raise_for_status()
-                resp.encoding = "windows-1251"
-                html = resp.text
-            elif requests:
-                if post_data is not None:
-                    resp = requests.post(url, data=post_data, headers=HEADERS, timeout=(20, 30))
-                else:
-                    resp = requests.get(url, headers=HEADERS, timeout=(20, 30))
-                resp.raise_for_status()
-                resp.encoding = "windows-1251"
-                html = resp.text
-            else:
-                import urllib.request
-                import urllib.parse
-                if post_data is not None:
-                    encoded_data = urllib.parse.urlencode(post_data).encode("windows-1251")
-                    req = urllib.request.Request(
-                        url,
-                        data=encoded_data,
-                        headers={**HEADERS, "Content-Type": "application/x-www-form-urlencoded"}
-                    )
-                else:
-                    req = urllib.request.Request(url, headers=HEADERS)
-                with urllib.request.urlopen(req, timeout=25) as resp:
-                    raw = resp.read()
-                    html = raw.decode("windows-1251", errors="replace")
-            if not html.strip():
-                raise ValueError("Empty response")
-            return html
-        except Exception as e:
-            if attempt == retries - 1:
-                print(f"    [Error] Request failed for {url} after {retries} attempts: {e}", file=sys.stderr)
-                raise ConnectionError(f"Request failed for {url} after {retries} attempts") from e
-            time.sleep(backoff * (attempt + 1))
-    return None
+    try:
+        raw, _ = safe_http_request(
+            safe_url,
+            method="POST" if post_data is not None else "GET",
+            data=post_data,
+            headers=HEADERS,
+            timeout=(20, 30),
+            retries=retries,
+            backoff=backoff,
+            allowed_hosts=ALLOWED_KFU_HOSTS,
+            upgrade_http=True,
+            session=sess,
+        )
+    except ValueError:
+        # SSRF / disallowed redirect / size-cap errors must propagate directly.
+        raise
+    except Exception as e:
+        print(f"    [Error] Request failed for {safe_url} after {retries} attempts: {e}", file=sys.stderr)
+        raise ConnectionError(f"Request failed for {safe_url} after {retries} attempts") from e
+
+    html = raw.decode("windows-1251", errors="replace")
+    if not html.strip():
+        raise ConnectionError(f"Empty response for {safe_url}")
+    return html
 
 def clean_html(text):
     return _TAG_RE.sub('', text).replace('&nbsp;', ' ').strip()
@@ -456,18 +440,7 @@ def run_curriculum_crawler(faculty_id, faculty_name, output_filename, max_worker
                 raise
             print(f"Warning: Failed to compare curriculum {output_filename}: {e}")
 
-    directory = os.path.dirname(os.path.abspath(output_path))
-    temporary_path = None
-    try:
-        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=directory, delete=False) as stream:
-            temporary_path = stream.name
-            json.dump(result_data, stream, ensure_ascii=False, indent=2)
-            stream.flush()
-            os.fsync(stream.fileno())
-        os.replace(temporary_path, output_path)
-    finally:
-        if temporary_path and os.path.exists(temporary_path):
-            os.unlink(temporary_path)
+    atomic_write_json(output_path, result_data)
 
     elapsed = time.time() - start_time
     file_size_kb = os.path.getsize(output_path) / 1024

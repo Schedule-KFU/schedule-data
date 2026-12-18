@@ -73,6 +73,7 @@ VPARE_API VpareParseResult vpare_parse_text_payload(
  */
 VPARE_API char* vpare_reconstruct_grid_page(
     const uint8_t* gray_pixels,
+    size_t gray_len,
     int32_t width,
     int32_t height,
     const VpareOcrBox* boxes,

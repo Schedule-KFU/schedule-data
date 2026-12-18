@@ -1,4 +1,6 @@
 import json
+import os
+import stat
 import tempfile
 import unittest
 from pathlib import Path
@@ -12,12 +14,25 @@ class CurriculumSafeguardTests(unittest.TestCase):
     def test_http_error_is_retried_and_reported(self):
         response = requests.Response()
         response.status_code = 503
-        response.url = "https://example.invalid/plan"
+        response.url = "https://shelly.kpfu.ru/e-ksu/study_plan_for_web?p_sp=1"
         response._content = b"unavailable"
         with patch.object(crawler.requests, "get", return_value=response) as get, patch.object(crawler.time, "sleep"):
             with self.assertRaises(ConnectionError):
                 crawler.fetch_url(response.url)
         self.assertEqual(get.call_count, 3)
+
+    def test_ssrf_host_and_redirect_are_rejected(self):
+        with self.assertRaises(ValueError):
+            crawler.fetch_url("https://example.invalid/plan")
+
+        redir = requests.Response()
+        redir.status_code = 302
+        redir.headers["Location"] = "http://169.254.169.254/latest/meta-data/"
+        redir._content = b""
+        with patch.object(crawler.requests, "get", return_value=redir) as get:
+            with self.assertRaises(ValueError):
+                crawler.fetch_url("https://shelly.kpfu.ru/e-ksu/study_plan_for_web")
+        self.assertEqual(get.call_count, 1)
 
     def test_one_unreadable_plan_preserves_previous_output(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -65,6 +80,7 @@ class CurriculumSafeguardTests(unittest.TestCase):
                  patch.object(crawler, "parse_study_plan_tables", side_effect=fake_tables):
                 crawler.run_curriculum_crawler(6895, "ITIS", "curriculum.json")
             self.assertEqual(output.read_bytes(), first_bytes)
+            self.assertEqual(stat.S_IMODE(os.stat(output).st_mode), 0o644)
 
 
 if __name__ == "__main__":

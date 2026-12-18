@@ -8,14 +8,18 @@ from datetime import datetime, timezone
 from urllib.parse import urljoin
 
 import openpyxl
-import requests
 
 from base_parser import (
     HEADERS,
+    atomic_write_json,
     compute_semester_meta,
     compute_semester_string,
     download_file,
     extract_teachers,
+    is_private_meeting_url,
+    safe_http_get,
+    sanitize_lesson_url,
+    sanitize_meeting_links_in_text,
     validate_kfu_url,
 )
 
@@ -66,21 +70,11 @@ ROOM_RE = re.compile(
 
 def _fetch_html(url: str) -> str:
     safe_url = validate_kfu_url(url)
-    last_error = None
-    for attempt in range(3):
-        try:
-            resp = requests.get(safe_url, headers=HEADERS, timeout=25)
-            resp.raise_for_status()
-            if resp.encoding is None or resp.encoding.lower() == "iso-8859-1":
-                resp.encoding = "windows-1251"
-            return resp.text
-        except Exception as exc:
-            last_error = exc
-            if attempt < 2:
-                import time
-
-                time.sleep(2 ** attempt)
-    raise RuntimeError(f"Failed to fetch {safe_url} after 3 attempts: {last_error}")
+    raw, _ = safe_http_get(safe_url, headers=HEADERS, timeout=25, retries=3)
+    html = raw.decode("windows-1251", errors="replace")
+    if "charset=utf-8" in html[:2048].lower():
+        html = raw.decode("utf-8", errors="replace")
+    return html
 
 
 def _extract_academic_year_from_text(text: str) -> str:
@@ -302,7 +296,11 @@ def parse_session_entry(
             remainder = (text[: m_ts.start()] + " " + text[m_ts.end() :]).strip()
 
     # 3. Distance / Room / Building
-    is_distance = any(k in low for k in ("дистанц", "онлайн", "online", "telemost", "teams", "zoom", "по ссылке"))
+    has_private_consult_link = is_private_meeting_url(consult_link)
+    is_distance = (
+        any(k in low for k in ("дистанц", "онлайн", "online", "telemost", "teams", "zoom", "vk.ru/call", "vk.com/call", "meet.google.com", "по ссылке"))
+        or has_private_consult_link
+    )
     room = ""
     building = ""
     if not is_distance:
@@ -352,9 +350,14 @@ def parse_session_entry(
             return None
         subj = text[:120]
 
-    raw_with_link = text
-    if kind == "consultation" and is_distance and consult_link and consult_link not in raw_with_link:
-        raw_with_link = f"{text} ({consult_link})"
+    subj = sanitize_meeting_links_in_text(subj, replacement="").strip(" .,:;-–—") or subj
+    raw_with_link = sanitize_meeting_links_in_text(text)
+    if kind == "consultation" and is_distance and consult_link:
+        safe_consult_link = sanitize_lesson_url(consult_link)
+        if safe_consult_link and safe_consult_link not in raw_with_link:
+            raw_with_link = f"{raw_with_link} ({safe_consult_link})"
+        elif not safe_consult_link and "онлайн" not in raw_with_link.lower():
+            raw_with_link = f"{raw_with_link} (Онлайн)"
 
     stable_key = f"{group_name}|{iso_date}|{time_start}|{kind}|{subj.lower()}|{subgroup or ''}|{teacher.lower()}|{room.lower()}"
     event_id = hashlib.sha1(stable_key.encode("utf-8")).hexdigest()[:16]
@@ -617,18 +620,7 @@ def save_session_database(db: dict, output_file: str) -> None:
                 db["updatedAt"] = existing.get("updatedAt", db["updatedAt"])
                 print(f"✅ Session content identical to existing {output_file}. Preserving updatedAt.")
 
-    directory = os.path.dirname(output_path)
-    tmp_path = None
-    try:
-        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=directory, delete=False) as f:
-            tmp_path = f.name
-            json.dump(db, f, ensure_ascii=False, indent=2)
-            f.flush()
-            os.fsync(f.fileno())
-        os.replace(tmp_path, output_path)
-    finally:
-        if tmp_path and os.path.exists(tmp_path):
-            os.unlink(tmp_path)
+    atomic_write_json(output_path, db)
 
     print(f"Success! Saved {len(groups)} groups and {events_count} session events to {output_file}")
 

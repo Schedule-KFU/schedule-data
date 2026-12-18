@@ -1,10 +1,15 @@
 import json
+import os
+import stat
 import tempfile
 import unittest
 from datetime import date
 from pathlib import Path
+from unittest.mock import patch
 
-from parser_itis import parse_itis_cell_html
+import requests
+
+from parser_itis import _request_cp1251, parse_itis_cell_html
 from session_parser_ivmiit import parse_session_entry, save_session_database
 
 
@@ -44,6 +49,40 @@ class ItisAndSessionParserTests(unittest.TestCase):
         self.assertEqual(lessons[1]["room"], "1509")
         self.assertEqual(lessons[1]["weekType"], "even")
 
+    def test_itis_cell_parses_short_nech_ned_as_odd(self):
+        cell_html = """
+        <div>
+        <span style="font-weight:bold;">Теория систем и системный анализ</span>
+        <br><font color="#737373">1311<br>
+        <a href="https://portal.kpfu.ru/main_page?p_sub=6087&p_id=200">Учебное здание №14</a><br>
+        неч. нед.<br>
+        <a href="https://portal.kpfu.ru/main?p_id=101">Еникеева З.А.</a></font><br><br>
+        <font color="#737373">Период с 07.09.2026 по 28.12.2026</font>
+        </div>
+        """
+        lessons = parse_itis_cell_html(
+            cell_html,
+            time_display="10:10-11:40",
+            time_start="10:10",
+            time_end="11:40",
+            sem_start=date(2026, 8, 31),
+            max_weeks=18,
+            academic_year="2026/2027",
+        )
+        self.assertEqual(len(lessons), 1)
+        self.assertEqual(lessons[0]["weekType"], "odd")
+        self.assertEqual(lessons[0]["teacher"], "Еникеева З.А.")
+        self.assertEqual(lessons[0]["room"], "1311")
+
+    def test_itis_request_blocks_ssrf_redirect(self):
+        redir = requests.Response()
+        redir.status_code = 302
+        redir.headers["Location"] = "http://127.0.0.1/internal"
+        redir._content = b""
+        with patch.object(requests, "get", return_value=redir):
+            with self.assertRaises(ValueError):
+                _request_cp1251("https://kpfu.ru/subject_schedule_web.schedule_type_study")
+
     def test_ivmiit_session_entry_parses_exam_and_consultation(self):
         exam = parse_session_entry(
             "10.00-13.00 Алгебра и геометрия. Курбангалеев А.А., ауд. 1010 (Кремл.35)",
@@ -71,7 +110,23 @@ class ItisAndSessionParserTests(unittest.TestCase):
         self.assertIsNotNone(cons)
         self.assertEqual(cons["kind"], "consultation")
         self.assertTrue(cons["isDistance"])
-        self.assertIn("https://telemost.360.yandex.ru/j/123", cons["rawText"])
+        self.assertNotIn("telemost", cons["rawText"].lower())
+        self.assertNotIn("123", cons["rawText"])
+        self.assertIn("Онлайн", cons["rawText"])
+
+        # Inline VK Call link must also be stripped while keeping online indicator
+        inline_call = parse_session_entry(
+            "12.00 Зачет. Информатика. Иванов И.И. https://vk.ru/call/join/secretTokenXYZ",
+            group_name="09-641",
+            iso_date="2026-12-25",
+            date_label="25 декабря",
+            default_kind="credit",
+        )
+        self.assertIsNotNone(inline_call)
+        self.assertTrue(inline_call["isDistance"])
+        self.assertNotIn("vk.ru/call", inline_call["rawText"].lower())
+        self.assertNotIn("secretTokenXYZ", inline_call["rawText"])
+        self.assertIn("Онлайн", inline_call["rawText"])
 
     def test_save_session_database_sanity_gate_and_idempotency(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -90,6 +145,7 @@ class ItisAndSessionParserTests(unittest.TestCase):
                 ],
             }
             save_session_database(db, str(out))
+            self.assertEqual(stat.S_IMODE(os.stat(out).st_mode), 0o644)
             first_bytes = out.read_bytes()
 
             # Identical content with newer updatedAt must be byte-identical

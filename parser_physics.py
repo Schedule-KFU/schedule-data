@@ -2,7 +2,6 @@ import sys
 import os
 import re
 import json
-import tempfile
 from collections import defaultdict, deque
 from datetime import datetime, timezone
 import openpyxl
@@ -10,11 +9,15 @@ import openpyxl
 from base_parser import (
     HEADERS,
     DAYS_ORDER,
+    atomic_write_json,
     get_latest_xlsx_url as base_get_latest_xlsx_url,
     download_file,
     compute_semester_string,
     compute_semester_meta,
-    is_calendar_year
+    is_calendar_year,
+    is_private_meeting_url,
+    sanitize_lesson_url,
+    sanitize_meeting_links_in_text,
 )
 
 PHYSICS_URL = "https://kpfu.ru/physics/raspisanie-zanyatij"
@@ -91,18 +94,7 @@ def save_physics_database(database, output_path):
             raise ValueError(f"Physics schedule shrank: groups {len(old_groups)} -> {len(groups)}, lessons {old_lessons} -> {lessons}")
         if {k: v for k, v in previous.items() if k != "updatedAt"} == {k: v for k, v in database.items() if k != "updatedAt"}:
             database["updatedAt"] = previous.get("updatedAt", database.get("updatedAt"))
-    directory = os.path.dirname(os.path.abspath(output_path))
-    temporary_path = None
-    try:
-        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=directory, delete=False) as stream:
-            temporary_path = stream.name
-            json.dump(database, stream, ensure_ascii=False, indent=2)
-            stream.flush()
-            os.fsync(stream.fileno())
-        os.replace(temporary_path, output_path)
-    finally:
-        if temporary_path and os.path.exists(temporary_path):
-            os.unlink(temporary_path)
+    atomic_write_json(output_path, database)
 
 def get_latest_xlsx_url(retries=3):
     return base_get_latest_xlsx_url(PHYSICS_URL, HEADERS, retries=retries)
@@ -203,16 +195,35 @@ def extract_room(text):
         return lyaf_room
     return ""
 
+_PHYSICS_ADDRESS_RE = re.compile(
+    r'(?:кремлевск\w*|кремл\.?|карла\s+маркса|к\.?\s*маркса|лево[- ]булачн\w*|межлаук\w*|'
+    r'нужина|спартаковск\w*|сайдашев\w*|бутлеров\w*|толстого|волков\w*|'
+    r'ул\.?\s*[а-яё.-]+)\s*,?\s*\d{1,3}[а-яёa-z]?(?:\s*/\s*\d{1,3})?',
+    re.IGNORECASE,
+)
+
+_PHYSICS_WEEK_LIST_RE = re.compile(
+    r'(?<![\d./:])(\d{1,2}(?:\s*[-–]\s*\d{1,2})?(?:\s*,\s*\d{1,2}(?:\s*[-–]\s*\d{1,2})?)*)'
+    r'\s*н(?:ед(?:ел[яьиь]*)?)?(?:\.|(?![а-яёa-z]))',
+    re.IGNORECASE,
+)
+
+
+def _strip_street_addresses(text):
+    """Remove street addresses like 'Кремлевская, 35' so building numbers are never parsed as weeks."""
+    return _PHYSICS_ADDRESS_RE.sub(' ', text)
+
+
 def extract_explicit_weeks(text):
     """Return an exact list only when the source specifies a discontinuous set."""
+    cleaned = _strip_street_addresses(text)
     found = set()
-    pattern = r'(?<![\d/])(\d{1,2}(?:\s*[-–]\s*\d{1,2})?(?:\s*,\s*\d{1,2}(?:\s*[-–]\s*\d{1,2})?)*)\s*н(?:ед(?:ел[яьиь]*)?)?\.?(?![а-яё])'
-    for match in re.finditer(pattern, text, re.I):
+    for match in _PHYSICS_WEEK_LIST_RE.finditer(cleaned):
         for part in match.group(1).split(','):
             bounds = re.split(r'\s*[-–]\s*', part.strip())
             start = int(bounds[0])
             end = int(bounds[-1])
-            if not (1 <= start <= end <= 53):
+            if not (1 <= start <= end <= 24):
                 return None
             found.update(range(start, end + 1))
     if not found:
@@ -224,34 +235,43 @@ def extract_weeks(text):
     week_start = 1
     week_end = 18
     week_type = "all"
-    low = text.lower()
-    
-    has_even = "ч.н" in low or "ч/н" in low or "ч\\н" in low or bool(re.search(r'(?<!не)четн', low))
-    has_odd = "н.н" in text or "н/н" in text or "н\\н" in text or "нечет" in low
+    cleaned = _strip_street_addresses(text)
+    low = cleaned.lower()
+
+    has_odd = (
+        bool(re.search(r'(?<![А-ЯЁа-яё])(?:н\.н|н/н|н\\н)(?![А-ЯЁа-яё])', cleaned))
+        or bool(re.search(r'(?<![а-яёa-z])(?:неч(?:[её]т\w*)?|н/ч(?:[её]т)?)(?![а-яёa-z])', low))
+    )
+    has_even = (
+        "ч.н" in low
+        or "ч/н" in low
+        or "ч\\н" in low
+        or bool(re.search(r'(?<![а-яёa-z/])ч[её]тн', low))
+    )
     if has_even and not has_odd:
         week_type = "even"
     elif has_odd and not has_even:
         week_type = "odd"
 
     all_nums = []
-    for m in re.finditer(r'(?:с\s+)?(\d{1,2})\s*-\s*(\d{1,2})', text, re.I):
-        after = text[m.end():m.end()+15].lower()
-        if 'н' in after or 'нед' in after or 'пн' in after or 'вт' in after:
-            all_nums.extend([int(m.group(1)), int(m.group(2))])
-            
-    for m in re.finditer(r'(\d{1,2})\s*(?:н\b|нед|н\.)', text, re.I):
-        val = int(m.group(1))
-        prev_str = text[max(0, m.start()-15):m.start()]
-        comma_nums = re.findall(r'\b(\d{1,2})\s*,', prev_str)
-        for cn in comma_nums:
-            all_nums.append(int(cn))
-        all_nums.append(val)
+    # Match only contiguous week lists directly attached to "н" / "нед" (never scanning across addresses/rooms)
+    for m in _PHYSICS_WEEK_LIST_RE.finditer(cleaned):
+        for part in m.group(1).split(','):
+            bounds = re.split(r'\s*[-–]\s*', part.strip())
+            if not bounds or not bounds[0]:
+                continue
+            start = int(bounds[0])
+            end = int(bounds[-1])
+            if 1 <= start <= end <= 24:
+                all_nums.extend([start, end])
 
-    s_match = re.search(r'\bс\s+(\d{1,2})\s*н\b', text, re.I)
+    s_match = re.search(r'\bс\s+(\d{1,2})\s*н(?:ед(?:ел[яьиь]*)?)?(?:\.|(?![а-яёa-z]))', cleaned, re.I)
     if s_match:
-        all_nums.extend([int(s_match.group(1)), 18])
+        s_val = int(s_match.group(1))
+        if 1 <= s_val <= 24:
+            all_nums.extend([s_val, max(s_val, 18)])
 
-    exact_weeks = extract_explicit_weeks(text)
+    exact_weeks = extract_explicit_weeks(cleaned)
     if exact_weeks:
         all_nums.extend(exact_weeks)
     if all_nums:
@@ -502,10 +522,13 @@ def parse_physics_cell(cell_text):
 
     results = []
     for sec in sections:
+        sec_start_idx = len(results)
         sec_text = '\n'.join(sec)
         first_line = sec[0]
         url_match = re.search(r'(https?://[^\s)"]+)', sec_text)
-        url = url_match.group(1).rstrip('.,;') if url_match else ""
+        raw_url = url_match.group(1).rstrip('.,;') if url_match else ""
+        has_private_meeting_link = is_private_meeting_url(raw_url)
+        url = sanitize_lesson_url(raw_url)
         is_additional = bool(re.search(r"\s*-\s*д\.?(?:\s|$)", sec_text.lower()))
 
         type_lines = [(i, l) for i, l in enumerate(sec) if re.match(r'^\((?:л|пр|лаб|л\+пр|лек|практ)\)', l.strip().lower())]
@@ -591,6 +614,11 @@ def parse_physics_cell(cell_text):
                     'weeks': extract_explicit_weeks(sec_text),
                     'subgroup': subgrp
                 })
+
+        for item in results[sec_start_idx:]:
+            if has_private_meeting_link and item['type'] == 'other':
+                item['type'] = 'distance'
+            item['rawText'] = sanitize_meeting_links_in_text(item.get('rawText', ''))
 
     # Inherit teacher and room for alternating even/odd paired lessons in cell (e.g. Demin)
     if len(results) >= 2:

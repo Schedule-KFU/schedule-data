@@ -1,3 +1,5 @@
+import os
+import stat
 import unittest
 import json
 import tempfile
@@ -89,6 +91,30 @@ class PhysicsCellTests(unittest.TestCase):
         self.assertEqual(extract_weeks("1-17н, ч.н, 1203"), (1, 17, "even"))
         self.assertEqual(extract_weeks("1-17н, н.н, 1203"), (1, 17, "odd"))
         self.assertEqual(extract_weeks("6-16 н., ч\\н Шиманская Н.Н., ауд. 1а"), (6, 16, "even"))
+
+    def test_street_addresses_are_not_parsed_as_week_end(self):
+        self.assertEqual(
+            extract_weeks("Основы программирования\nТагиров Р.Р. Кремлевская, 35, 910, 1-18н"),
+            (1, 18, "all"),
+        )
+        self.assertEqual(
+            extract_weeks("Основы программирования\nТагиров Р.Р. Кремлевская, 35, 1-18н"),
+            (1, 18, "all"),
+        )
+        self.assertEqual(
+            extract_weeks("Иностранный язык (пр)\nМаршева Т.В.\n1-12н, Кремлевская, 35, 407\nКремлевская, 35, 507\n13-18н, 907"),
+            (1, 18, "all"),
+        )
+        self.assertEqual(extract_weeks("Физика Межлаука, 1, 2-10н"), (2, 10, "all"))
+        # Legitimate extended weeks 20-21 still work
+        self.assertEqual(extract_weeks("12-18 н., 20 н. (11.01), 21 н. (18.01)"), (12, 21, "all"))
+
+    def test_save_physics_sets_0644_permissions(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "schedule_physics.json"
+            db = {"groups": [{"group": "06-321", "days": [{"lessons": [{"id": "1"}]}]}], "updatedAt": "first"}
+            save_physics_database(db, path)
+            self.assertEqual(stat.S_IMODE(os.stat(path).st_mode), 0o644)
 
 
 if __name__ == "__main__":

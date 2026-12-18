@@ -57,5 +57,40 @@ class IvmiitWeeksTests(unittest.TestCase):
         self.assertEqual(pe['room'], '')
         self.assertEqual(pe['building'], 'УНИКС')
 
+    def test_calendar_year_followed_by_na_does_not_yield_week_26(self):
+        text = (
+            '(1-17 нед.) Элективные курсы по физической культуре и спорту. КСК КФУ ауд. УНИКС '
+            '(Проф.Нужина 2/27). Занятие проводится 16.00-17.30. '
+            '(Перенос с 04.11.2026 на 02.12.2026 - время по расписанию)'
+        )
+        self.assertIsNone(extract_explicit_weeks(text))
+        lesson, = parse_lesson_text(text)
+        self.assertEqual(lesson['weekStart'], 1)
+        self.assertEqual(lesson['weekEnd'], 17)
+        self.assertIsNone(lesson['weeks'])
+
+    def test_disjoint_week_ranges_do_not_truncate_week_end(self):
+        text = '(1-8 нед., 16-18 нед.) Иностранный язык. Еремеева Г.Р. ауд. 312 (Кремл. 35)'
+        lesson, = parse_lesson_text(text)
+        self.assertEqual(lesson['weekStart'], 1)
+        self.assertEqual(lesson['weekEnd'], 18)
+        self.assertEqual(lesson['weeks'], [1, 2, 3, 4, 5, 6, 7, 8, 16, 17, 18])
+        self.assertEqual(lesson['weekType'], 'all')
+
+    def test_private_meeting_links_redacted_while_edu_lms_preserved(self):
+        online, = parse_lesson_text(
+            '(1-18 нед.) Веб-программирование. Иванов И.И. https://vk.ru/call/join/secretToken123'
+        )
+        self.assertEqual(online['url'], '')
+        self.assertEqual(online['type'], 'distance')
+        self.assertNotIn('vk.ru/call', online['clean'].lower())
+        self.assertNotIn('secretToken123', online['clean'])
+        self.assertIn('Онлайн', online['clean'])
+
+        lms, = parse_lesson_text(
+            '(1-18 нед.) Алгоритмы - в формате ЭОР https://edu.kpfu.ru/course/view.php?id=7627'
+        )
+        self.assertEqual(lms['url'], 'https://edu.kpfu.ru/course/view.php?id=7627')
+
 if __name__ == '__main__':
     unittest.main()

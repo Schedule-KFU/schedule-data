@@ -10,10 +10,7 @@ from __future__ import annotations
 import os
 import re
 import sys
-import time
 from urllib.parse import parse_qs, urljoin, urlparse
-
-import requests
 
 from base_parser import HEADERS, compute_semester_meta, compute_semester_string, safe_http_get, validate_kfu_url
 from native_pdf_bridge import merge_session_databases, parse_pdf_session_bytes
@@ -39,21 +36,11 @@ EXCLUDE_KEYWORDS = (
 
 def _fetch_html(url: str, attempts: int = 5) -> str:
     safe_url = validate_kfu_url(url)
-    sess = requests.Session()
-    sess.headers.update(HEADERS)
-    last_err = None
-    for attempt in range(attempts):
-        try:
-            resp = sess.get(safe_url, timeout=(20, 30))
-            resp.raise_for_status()
-            if not resp.encoding or resp.encoding.lower() == "iso-8859-1":
-                resp.encoding = "windows-1251"
-            return resp.text
-        except Exception as exc:
-            last_err = exc
-            if attempt < attempts - 1:
-                time.sleep(1.5 * (attempt + 1))
-    raise RuntimeError(f"Failed to fetch {safe_url} after {attempts} attempts: {last_err}")
+    raw, _ = safe_http_get(safe_url, headers=HEADERS, timeout=(20, 30), retries=attempts)
+    html = raw.decode("windows-1251", errors="replace")
+    if "charset=utf-8" in html[:2048].lower():
+        html = raw.decode("utf-8", errors="replace")
+    return html
 
 
 def _extract_filename(url: str) -> str:

@@ -46,11 +46,13 @@ jobs:
 
       - name: Build native C++20 parser library
         run: |
+          mkdir -p -m 700 "$RUNNER_TEMP/vpare_parser"
           g++ -O2 -std=c++20 -shared -fPIC \
             -Inative_parser/include \
             native_parser/src/vpare_parser.cpp \
-            -o /tmp/libvpare_parser.so
-          echo "VPARE_PARSER_LIB=/tmp/libvpare_parser.so" >> "$GITHUB_ENV"
+            -o "$RUNNER_TEMP/vpare_parser/libvpare_parser.so"
+          chmod 700 "$RUNNER_TEMP/vpare_parser/libvpare_parser.so"
+          echo "VPARE_PARSER_LIB=$RUNNER_TEMP/vpare_parser/libvpare_parser.so" >> "$GITHUB_ENV"
 
       - name: Run session parser (IVMIIT)
         if: github.event_name == 'schedule' || inputs.target == 'all' || inputs.target == 'sessions_ivmiit'

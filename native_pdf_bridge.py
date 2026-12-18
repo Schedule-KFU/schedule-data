@@ -19,16 +19,24 @@ import hashlib
 import json
 import os
 import platform
+import stat
 import subprocess
 import sys
 import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
+from base_parser import is_private_meeting_url, sanitize_meeting_links_in_text
+
 ROOT = Path(__file__).resolve().parent
 NATIVE_DIR = ROOT / "native_parser"
 NATIVE_SRC = NATIVE_DIR / "src" / "vpare_parser.cpp"
 NATIVE_INC = NATIVE_DIR / "include"
+NATIVE_SOURCES = (
+    NATIVE_SRC,
+    NATIVE_INC / "vpare_parser.h",
+    NATIVE_DIR / "src" / "miniz_inflate.hpp",
+)
 
 VPARE_IMPORT_SCHEDULE = 0
 VPARE_IMPORT_CREDITS = 1
@@ -61,9 +69,40 @@ _cached_lib = None
 _cached_ocr = None
 
 
+def _private_cache_dir() -> Path:
+    """Return a private 0700 per-user cache directory (never world-writable /tmp)."""
+    xdg = os.environ.get("XDG_CACHE_HOME")
+    base = Path(xdg).expanduser() if xdg else (Path.home() / ".cache")
+    cache_dir = base / "vpare_parser"
+    cache_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
+    try:
+        os.chmod(cache_dir, 0o700)
+    except OSError:
+        pass
+    st = os.lstat(cache_dir)
+    if not stat.S_ISDIR(st.st_mode):
+        raise RuntimeError(f"Refusing non-directory cache path: {cache_dir}")
+    if hasattr(os, "getuid") and st.st_uid != os.getuid():
+        raise RuntimeError(f"Refusing cache directory not owned by current user: {cache_dir}")
+    if os.name != "nt" and (stat.S_IMODE(st.st_mode) & 0o077) != 0:
+        raise RuntimeError(f"Refusing cache directory with permissive mode {oct(stat.S_IMODE(st.st_mode))}: {cache_dir}")
+    return cache_dir
+
+
+def _native_source_digest() -> str:
+    h = hashlib.sha256()
+    for p in NATIVE_SOURCES:
+        if p.exists():
+            h.update(p.name.encode("utf-8"))
+            h.update(b"\0")
+            h.update(p.read_bytes())
+            h.update(b"\0")
+    return h.hexdigest()[:16]
+
+
 def _default_lib_path() -> Path:
     ext = ".dylib" if platform.system() == "Darwin" else ".so"
-    return Path(tempfile.gettempdir()) / f"libvpare_parser_{os.getuid() if hasattr(os, 'getuid') else 0}{ext}"
+    return _private_cache_dir() / f"libvpare_parser_{_native_source_digest()}{ext}"
 
 
 def get_native_parser_lib() -> ctypes.CDLL:
@@ -75,26 +114,40 @@ def get_native_parser_lib() -> ctypes.CDLL:
     env_path = os.environ.get("VPARE_PARSER_LIB")
     lib_path = Path(env_path) if env_path else _default_lib_path()
 
+    newest_src_mtime = max((p.stat().st_mtime for p in NATIVE_SOURCES if p.exists()), default=0.0)
     needs_build = not lib_path.exists()
-    if not needs_build and NATIVE_SRC.exists():
-        needs_build = NATIVE_SRC.stat().st_mtime > lib_path.stat().st_mtime
+    if not needs_build and newest_src_mtime > 0.0:
+        needs_build = newest_src_mtime > lib_path.stat().st_mtime
 
     if needs_build:
-        lib_path.parent.mkdir(parents=True, exist_ok=True)
+        lib_path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
         cxx = os.environ.get("CXX", "g++")
-        cmd = [
-            cxx,
-            "-O2",
-            "-std=c++20",
-            "-shared",
-            "-fPIC",
-            f"-I{NATIVE_INC}",
-            str(NATIVE_SRC),
-            "-o",
-            str(lib_path),
-        ]
-        print(f"[native_pdf_bridge] Compiling C++20 parser: {' '.join(cmd)}")
-        subprocess.run(cmd, check=True)
+        ext = lib_path.suffix or (".dylib" if platform.system() == "Darwin" else ".so")
+        fd, tmp_name = tempfile.mkstemp(prefix=".libvpare_tmp_", suffix=ext, dir=str(lib_path.parent))
+        os.close(fd)
+        tmp_path = Path(tmp_name)
+        try:
+            cmd = [
+                cxx,
+                "-O2",
+                "-std=c++20",
+                "-shared",
+                "-fPIC",
+                f"-I{NATIVE_INC}",
+                str(NATIVE_SRC),
+                "-o",
+                str(tmp_path),
+            ]
+            print(f"[native_pdf_bridge] Compiling C++20 parser: {' '.join(cmd)}")
+            subprocess.run(cmd, check=True)
+            try:
+                os.chmod(tmp_path, 0o700)
+            except OSError:
+                pass
+            os.replace(tmp_path, lib_path)
+        finally:
+            if tmp_path.exists():
+                tmp_path.unlink(missing_ok=True)
 
     lib = ctypes.CDLL(str(lib_path))
     lib.vpare_parse_text_payload.argtypes = [
@@ -107,6 +160,7 @@ def get_native_parser_lib() -> ctypes.CDLL:
 
     lib.vpare_reconstruct_grid_page.argtypes = [
         ctypes.POINTER(ctypes.c_uint8),
+        ctypes.c_size_t,
         ctypes.c_int32,
         ctypes.c_int32,
         ctypes.POINTER(_VpareOcrBox),
@@ -156,14 +210,16 @@ def _reconstruct_grid_page(gray_bytes: bytes, width: int, height: int, boxes: li
         c_boxes[idx].text_utf8 = enc
 
     if gray_bytes and width > 0 and height > 0:
-        gray_buf = (ctypes.c_uint8 * len(gray_bytes)).from_buffer_copy(gray_bytes)
+        gray_len = len(gray_bytes)
+        gray_buf = (ctypes.c_uint8 * gray_len).from_buffer_copy(gray_bytes)
         gray_ptr = ctypes.cast(gray_buf, ctypes.POINTER(ctypes.c_uint8))
     else:
         gray_ptr = ctypes.POINTER(ctypes.c_uint8)()
+        gray_len = 0
         width = 0
         height = 0
 
-    ptr = lib.vpare_reconstruct_grid_page(gray_ptr, width, height, c_boxes, len(boxes))
+    ptr = lib.vpare_reconstruct_grid_page(gray_ptr, gray_len, width, height, c_boxes, len(boxes))
     if not ptr:
         return ""
     try:
@@ -323,6 +379,12 @@ def merge_session_databases(
                 if event_id in seen_ids:
                     continue
                 seen_ids.add(event_id)
+                raw_text_orig = str(ev.get("rawText") or "")
+                safe_raw_text = sanitize_meeting_links_in_text(raw_text_orig)
+                safe_subject = sanitize_meeting_links_in_text(subject, replacement="").strip() or subject
+                had_private_link = (safe_raw_text != raw_text_orig) or is_private_meeting_url(raw_text_orig)
+                is_distance = bool(ev.get("isDistance", False)) or had_private_link
+
                 target["events"].append(
                     {
                         "id": event_id,
@@ -332,14 +394,14 @@ def merge_session_databases(
                         "time": str(ev.get("time") or ""),
                         "timeStart": time_start,
                         "timeEnd": str(ev.get("timeEnd") or ""),
-                        "subject": subject,
+                        "subject": safe_subject,
                         "teacher": teacher,
                         "room": room,
                         "building": str(ev.get("building") or ""),
-                        "isDistance": bool(ev.get("isDistance", False)),
+                        "isDistance": is_distance,
                         "subgroup": subgroup,
                         "isElective": bool(ev.get("isElective", False)),
-                        "rawText": str(ev.get("rawText") or ""),
+                        "rawText": safe_raw_text,
                     }
                 )
 
