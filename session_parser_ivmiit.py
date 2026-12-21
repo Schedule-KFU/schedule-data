@@ -171,7 +171,7 @@ def _parse_date_label(raw_label: str, academic_year: str) -> tuple[str, str]:
 
 def _normalize_building(text: str) -> str:
     low = text.lower()
-    m_krem = re.search(r"к[р]?ем[л\.]*\s*(\d+[а-яёa-z]?)", low)
+    m_krem = re.search(r"(?:кр?ем|крме)[л\.]*\s*(\d+[а-яёa-z]?)", low)
     if m_krem:
         return f"Кремл. {m_krem.group(1).upper()}"
     m_spart = re.search(r"спартак\w*\s*(\d+[а-яёa-z]?)", low)
@@ -296,18 +296,21 @@ def parse_session_entry(
             remainder = (text[: m_ts.start()] + " " + text[m_ts.end() :]).strip()
 
     # 3. Distance / Room / Building
-    has_private_consult_link = is_private_meeting_url(consult_link)
-    is_distance = (
-        any(k in low for k in ("дистанц", "онлайн", "online", "telemost", "teams", "zoom", "vk.ru/call", "vk.com/call", "meet.google.com", "по ссылке"))
-        or has_private_consult_link
+    # The column header contains the group's consultation link, not the
+    # location of every event in the column. Explicit cell details win.
+    m_room = ROOM_RE.search(text)
+    room = m_room.group(1).strip(" ,.;()") if m_room else ""
+    building = _normalize_building(text)
+    online_in_cell = any(k in low for k in (
+        "дистанц", "онлайн", "online", "telemost", "teams", "zoom",
+        "vk.ru/call", "vk.com/call", "meet.google.com", "по ссылке",
+    ))
+    is_distance = online_in_cell or (
+        kind == "consultation" and not room and not building
+        and is_private_meeting_url(consult_link)
     )
-    room = ""
-    building = ""
-    if not is_distance:
-        m_room = ROOM_RE.search(text)
-        if m_room:
-            room = m_room.group(1).strip(" ,.;()")
-        building = _normalize_building(text)
+    if is_distance:
+        room = building = ""
 
     # 4. Subgroup & Elective
     subgroup = None

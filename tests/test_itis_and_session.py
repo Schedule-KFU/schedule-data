@@ -83,12 +83,32 @@ class ItisAndSessionParserTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 _request_cp1251("https://kpfu.ru/subject_schedule_web.schedule_type_study")
 
+    def test_consultation_header_does_not_override_event_location(self):
+        for text, distance, room, building in [
+            ("Экзамен. Алгебра, ауд. 908 (Крмел. 16А)", False, "908", "Кремл. 16А"),
+            ("Экзамен. Алгебра, ауд. (Кремл. 35)", False, "", "Кремл. 35"),
+            ("Экзамен. Алгебра", False, "", ""),
+            ("Экзамен. Алгебра - дистанционно по ссылке", True, "", ""),
+            ("Консультация. Алгебра, ауд. 905 (Кремл. 35)", False, "905", "Кремл. 35"),
+            ("Консультация. Алгебра", True, "", ""),
+            ("Консультация. Алгебра, ауд. 905 (Кремл. 35) - дистанционно", True, "", ""),
+        ]:
+            with self.subTest(text=text):
+                event = parse_session_entry(
+                    "10.00 " + text, group_name="09-562", iso_date="2027-01-09",
+                    date_label="9 января", consult_link="https://telemost.360.yandex.ru/j/123",
+                )
+                self.assertEqual((event["isDistance"], event["room"], event["building"]),
+                                 (distance, room, building))
+                self.assertNotIn("telemost", event["rawText"])
+
     def test_ivmiit_session_entry_parses_exam_and_consultation(self):
         exam = parse_session_entry(
             "10.00-13.00 Алгебра и геометрия. Курбангалеев А.А., ауд. 1010 (Кремл.35)",
             group_name="09-641",
             iso_date="2027-01-09",
             date_label="9 января (суббота)",
+            consult_link="https://telemost.360.yandex.ru/j/123",
         )
         self.assertIsNotNone(exam)
         self.assertEqual(exam["kind"], "exam")
