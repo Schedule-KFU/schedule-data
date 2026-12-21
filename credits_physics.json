@@ -666,23 +666,6 @@
           "rawText": "Электродинамика сверхвысоких частот(зачёт) | Дyглav A.B. | 23.12.2026 Среда | 13.50 | "
         },
         {
-          "id": "d3cf0dab4cb2faa4",
-          "kind": "credit",
-          "date": "2026-12-23",
-          "dateLabel": "23.12.2026 Среда",
-          "time": "13:50",
-          "timeStart": "13:50",
-          "timeEnd": "",
-          "subject": "Электродинамика сверхвысоких частот(зачёт)",
-          "teacher": "Дyглav A.B.",
-          "room": "",
-          "building": "",
-          "isDistance": false,
-          "subgroup": null,
-          "isElective": false,
-          "rawText": "Электродинамика сверхвысоких частот(зачёт) | Дyглav A.B. | 23.12.2026 Среда | 13.50 | "
-        },
-        {
           "id": "12e032b905cae6ba",
           "kind": "credit",
           "date": "2026-12-25",
@@ -3423,23 +3406,6 @@
           "rawText": "Информационные технологии (зачёт) | ЕфремоваП.Д. | 26.12.2026 Суббота | 13.50 | 3a"
         },
         {
-          "id": "1c56e9cd97e71c14",
-          "kind": "credit",
-          "date": "2026-12-26",
-          "dateLabel": "26.12.2026 Суббота",
-          "time": "13:50",
-          "timeStart": "13:50",
-          "timeEnd": "",
-          "subject": "Информационные технологии (зачёт)",
-          "teacher": "ЕфремоваП.Д.",
-          "room": "3a",
-          "building": "",
-          "isDistance": false,
-          "subgroup": null,
-          "isElective": false,
-          "rawText": "Информационные технологии (зачёт) | ЕфремоваП.Д. | 26.12.2026 Суббота | 13.50 | 3a"
-        },
-        {
           "id": "285b0104ab6c3dcf",
           "kind": "credit",
           "date": "2026-12-28",
@@ -4201,23 +4167,6 @@
       "course": "",
       "major": "группа",
       "events": [
-        {
-          "id": "4a6455beade88548",
-          "kind": "credit",
-          "date": "2026-12-22",
-          "dateLabel": "22.12.2026 Вторник",
-          "time": "10:10",
-          "timeStart": "10:10",
-          "timeEnd": "",
-          "subject": "Иностранный язык(зачёт)",
-          "teacher": "Макаев Х.Ф.",
-          "room": "",
-          "building": "",
-          "isDistance": false,
-          "subgroup": null,
-          "isElective": false,
-          "rawText": "Иностранный язык(зачёт) | Макаев Х.Ф. | 22.12.2026 Вторник | 10.10 | "
-        },
         {
           "id": "4a6455beade88548",
           "kind": "credit",

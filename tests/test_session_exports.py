@@ -16,6 +16,9 @@ class SessionExportTests(unittest.TestCase):
                 with self.subTest(path=path.name):
                     groups = json.loads(path.read_text(encoding="utf-8"))["groups"]
                     self.assertTrue(groups)
+                    for group in groups:
+                        ids = [event["id"] for event in group["events"]]
+                        self.assertEqual(len(ids), len(set(ids)), group["group"])
                     events = [event for group in groups for event in group["events"]]
                     self.assertTrue(events)
                     for event in events:
