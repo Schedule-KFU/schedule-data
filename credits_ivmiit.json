@@ -1,9 +1,9 @@
 {
   "version": 1,
   "kind": "credits",
-  "sourceFile": "Raspisanie.zachetov.1.sem..26_27g_15.12.26.xlsx",
-  "sourceUrl": "https://kpfu.ru/portal/docs/F1570233302/Raspisanie.zachetov.1.sem..26_27g_15.12.26.xlsx",
-  "updatedAt": "2026-12-17T18:06:55Z",
+  "sourceFile": "Raspisanie.zachetov.1.sem..26_27g_18.12.26.xlsx",
+  "sourceUrl": "https://kpfu.ru/portal/docs/F_930894557/Raspisanie.zachetov.1.sem..26_27g_18.12.26.xlsx",
+  "updatedAt": "2026-12-19T09:56:57Z",
   "academicYear": "2026/2027",
   "semester": "1 семестр 2026/2027",
   "groups": [
@@ -4038,21 +4038,21 @@
           "rawText": "17.30. Архитектура компьютера. Мосин С.Г. -зачет проводится в дистанционном формате по ссылке (Онлайн)"
         },
         {
-          "id": "254ae122bd29697c",
+          "id": "7f19e0b697706e64",
           "kind": "credit",
-          "date": "2026-12-24",
-          "dateLabel": "24.12.2026 (четверг)",
-          "time": "10:10",
-          "timeStart": "10:10",
+          "date": "2026-12-25",
+          "dateLabel": "25.12.2026 (пятница)",
+          "time": "13:50",
+          "timeStart": "13:50",
           "timeEnd": "",
           "subject": "Математический анализ",
           "teacher": "Моряков С.Н.",
-          "room": "1211",
+          "room": "1114",
           "building": "Кремл. 35",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "10.10. Математический анализ. Моряков С.Н., ауд. 1211 (Кремл.35)"
+          "rawText": "13.50. Математический анализ. Моряков С.Н., ауд. 1114 (Кремл.35)"
         },
         {
           "id": "1421ca37a2a643ca",
@@ -4148,23 +4148,6 @@
           "rawText": "17.30. Архитектура компьютера. Мосин С.Г. -зачет проводится в дистанционном формате по ссылке (Онлайн)"
         },
         {
-          "id": "b546d1e63d025bcc",
-          "kind": "credit",
-          "date": "2026-12-24",
-          "dateLabel": "24.12.2026 (четверг)",
-          "time": "10:10",
-          "timeStart": "10:10",
-          "timeEnd": "",
-          "subject": "Математический анализ",
-          "teacher": "Моряков С.Н.",
-          "room": "1211",
-          "building": "Кремл. 35",
-          "isDistance": false,
-          "subgroup": null,
-          "isElective": false,
-          "rawText": "10.10. Математический анализ. Моряков С.Н., ауд. 1211 (Кремл.35)"
-        },
-        {
           "id": "738ec59aa9e058cf",
           "kind": "credit",
           "date": "2026-12-25",
@@ -4180,6 +4163,23 @@
           "subgroup": null,
           "isElective": false,
           "rawText": "12.10. Лабораторный практикум по информационно-компьютерным технологиям.Курсовой проект по информатике. Баширова Д.К., ауд. 804 (Кремл.35)"
+        },
+        {
+          "id": "0d4f996ab70a78c3",
+          "kind": "credit",
+          "date": "2026-12-25",
+          "dateLabel": "25.12.2026 (пятница)",
+          "time": "13:50",
+          "timeStart": "13:50",
+          "timeEnd": "",
+          "subject": "Математический анализ",
+          "teacher": "Моряков С.Н.",
+          "room": "1114",
+          "building": "Кремл. 35",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "13.50. Математический анализ. Моряков С.Н., ауд. 1114 (Кремл.35)"
         }
       ]
     },
@@ -5400,21 +5400,21 @@
       "major": "ПРИКЛАДНАЯ МАТЕМАТИКА (01.03.04)",
       "events": [
         {
-          "id": "536e715bfe9600a3",
+          "id": "4e638705492be75c",
           "kind": "credit",
           "date": "2026-12-22",
           "dateLabel": "22.12.2026 (вторник)",
           "time": "10:10",
           "timeStart": "10:10",
           "timeEnd": "",
-          "subject": "Диффренциальные уровнения",
+          "subject": "Диффренциальные уравнения",
           "teacher": "Стехина К.Н.",
           "room": "1006",
           "building": "Кремл. 35",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "10.10. Диффренциальные уровнения. Стехина К.Н., ауд. 1006 (Кремл. 35)"
+          "rawText": "10.10. Диффренциальные уравнения. Стехина К.Н., ауд. 1006 (Кремл. 35)"
         },
         {
           "id": "b46fe01199f39762",
@@ -5544,21 +5544,21 @@
       "major": "ПРИКЛАДНАЯ МАТЕМАТИКА (01.03.04)",
       "events": [
         {
-          "id": "9ffaf6c348c5e74b",
+          "id": "af3d5d1414b00e85",
           "kind": "credit",
           "date": "2026-12-22",
           "dateLabel": "22.12.2026 (вторник)",
           "time": "10:10",
           "timeStart": "10:10",
           "timeEnd": "",
-          "subject": "Диффренциальные уровнения",
+          "subject": "Диффренциальные уравнения",
           "teacher": "Стехина К.Н.",
           "room": "1006",
           "building": "Кремл. 35",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "10.10. Диффренциальные уровнения. Стехина К.Н., ауд. 1006 (Кремл. 35)"
+          "rawText": "10.10. Диффренциальные уравнения. Стехина К.Н., ауд. 1006 (Кремл. 35)"
         },
         {
           "id": "28aa4b7f834c72e1",
@@ -6771,6 +6771,23 @@
           "rawText": "Айметдинов А.Р.ауд. 507 (Кремл. 35)"
         },
         {
+          "id": "c9bb8087d6bac679",
+          "kind": "credit",
+          "date": "2026-12-22",
+          "dateLabel": "22.12.2026 (вторник)",
+          "time": "08:30",
+          "timeStart": "08:30",
+          "timeEnd": "",
+          "subject": "Иностранный язык",
+          "teacher": "Сигал Н.Г.",
+          "room": "308",
+          "building": "Кремл. 35",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Сигал Н.Г., ауд. 308 (Кремл. 35)"
+        },
+        {
           "id": "f6a3981fecd5928d",
           "kind": "credit",
           "date": "2026-12-23",
@@ -6915,6 +6932,23 @@
           "rawText": "Айметдинов А.Р.ауд. 507 (Кремл. 35)"
         },
         {
+          "id": "c01681bc3b04dde9",
+          "kind": "credit",
+          "date": "2026-12-22",
+          "dateLabel": "22.12.2026 (вторник)",
+          "time": "08:30",
+          "timeStart": "08:30",
+          "timeEnd": "",
+          "subject": "Иностранный язык",
+          "teacher": "Сигал Н.Г.",
+          "room": "308",
+          "building": "Кремл. 35",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Сигал Н.Г., ауд. 308 (Кремл. 35)"
+        },
+        {
           "id": "e0b954b369085352",
           "kind": "credit",
           "date": "2026-12-23",
@@ -7040,6 +7074,23 @@
           "subgroup": null,
           "isElective": false,
           "rawText": "Айметдинов А.Р.ауд. 507 (Кремл. 35)"
+        },
+        {
+          "id": "87dedfa609a2f135",
+          "kind": "credit",
+          "date": "2026-12-22",
+          "dateLabel": "22.12.2026 (вторник)",
+          "time": "08:30",
+          "timeStart": "08:30",
+          "timeEnd": "",
+          "subject": "Иностранный язык",
+          "teacher": "Сигал Н.Г.",
+          "room": "308",
+          "building": "Кремл. 35",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Сигал Н.Г., ауд. 308 (Кремл. 35)"
         },
         {
           "id": "f5da56318620c334",
@@ -11448,6 +11499,23 @@
           "rawText": "Ситдикова Ф.Б.ауд. 905 (Кремл. 35)"
         },
         {
+          "id": "080de8b516642877",
+          "kind": "credit",
+          "date": "2026-12-21",
+          "dateLabel": "21.12.2026 (понедельник)",
+          "time": "15:50",
+          "timeStart": "15:50",
+          "timeEnd": "",
+          "subject": "Иностранный язык",
+          "teacher": "Еремеева Г.Р.",
+          "room": "1114",
+          "building": "Кремл. 35",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Еремеева Г.Р. ауд. 1114 (Кремл. 35)"
+        },
+        {
           "id": "68e32441cf06cd20",
           "kind": "credit",
           "date": "2026-12-24",
@@ -11556,6 +11624,23 @@
           "subgroup": null,
           "isElective": false,
           "rawText": "Ситдикова Ф.Б.ауд. 905 (Кремл. 35)"
+        },
+        {
+          "id": "0da7b36aef13cfbc",
+          "kind": "credit",
+          "date": "2026-12-21",
+          "dateLabel": "21.12.2026 (понедельник)",
+          "time": "15:50",
+          "timeStart": "15:50",
+          "timeEnd": "",
+          "subject": "Иностранный язык",
+          "teacher": "Еремеева Г.Р.",
+          "room": "1114",
+          "building": "Кремл. 35",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Еремеева Г.Р. ауд. 1114 (Кремл. 35)"
         },
         {
           "id": "8258188c5a64be5e",
@@ -11990,23 +12075,6 @@
           "rawText": "Маршева Т.В. ауд. 1105 (Кремл. 35)"
         },
         {
-          "id": "37f543dded0a595b",
-          "kind": "credit",
-          "date": "2026-12-21",
-          "dateLabel": "21.12.2026 (понедельник)",
-          "time": "13:50",
-          "timeStart": "13:50",
-          "timeEnd": "",
-          "subject": "Основы российской государственности",
-          "teacher": "Погасий А.К.",
-          "room": "1113",
-          "building": "Кремл. 35",
-          "isDistance": false,
-          "subgroup": null,
-          "isElective": false,
-          "rawText": "13..50. Основы российской государственности. Погасий А.К., ауд. 1113 (Кремл. 35)"
-        },
-        {
           "id": "d8880301d9af59f2",
           "kind": "credit",
           "date": "2026-12-22",
@@ -12056,6 +12124,23 @@
           "subgroup": null,
           "isElective": false,
           "rawText": "17.30. Алгебра и геометрия.Шульгина О.Н., ауд. 1101 (Крем. 35)"
+        },
+        {
+          "id": "72a29e53ae658d2d",
+          "kind": "credit",
+          "date": "2026-12-24",
+          "dateLabel": "24.12.2026 (четверг)",
+          "time": "13:50",
+          "timeStart": "13:50",
+          "timeEnd": "",
+          "subject": "Основы российской государственности",
+          "teacher": "Рогатин В.Н.",
+          "room": "1006",
+          "building": "Кремл. 35",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "13.50. Основы российской государственности, Рогатин В.Н., ауд. 1006 (Кремл. 35)"
         },
         {
           "id": "f13832b9dcbb6754",
