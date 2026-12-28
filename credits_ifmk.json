@@ -3,7 +3,7 @@
   "kind": "credits",
   "sourceFile": "ifmk0, ifmk2, ifmk3, ifmk5, ifmk7",
   "sourceUrl": "https://drive.google.com/drive/folders/1NkE2dqI0MJNIr8pX2gKBrTcdqy2B8iBI?usp=sharing",
-  "updatedAt": "2026-12-28T13:07:18Z",
+  "updatedAt": "2026-12-28T18:12:27Z",
   "academicYear": "2026/2027",
   "semester": "1 семестр 2026/2027",
   "groups": [
@@ -14,8 +14,8 @@
       "major": "",
       "events": [
         {
-          "id": "404f9df31c94beee",
-          "kind": "credit",
+          "id": "d35a043de64ec2dc",
+          "kind": "diff_credit",
           "date": "2026-12-07",
           "dateLabel": "07.12.2026",
           "time": "19:10",
@@ -67,14 +67,39 @@
       ]
     },
     {
+      "id": "10.1-206",
+      "group": "10.1-206",
+      "course": "5 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "131dbcfc3625148f",
+          "kind": "credit",
+          "date": "2026-12-28",
+          "dateLabel": "28.12.2026",
+          "time": "",
+          "timeStart": "",
+          "timeEnd": "",
+          "subject": "Лингводидактическ ая тестология (английский язык)",
+          "teacher": "Мартынова Е.В.",
+          "room": "401",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tЛингводидактическ ая тестология (английский язык)\t28.12.2026\t13050\t401\tМартынова Е.В."
+        }
+      ]
+    },
+    {
       "id": "10.1-207",
       "group": "10.1-207",
       "course": "5 курс",
       "major": "",
       "events": [
         {
-          "id": "511100088ce0c5cf",
-          "kind": "credit",
+          "id": "4057f204ae4bff66",
+          "kind": "diff_credit",
           "date": "2026-12-07",
           "dateLabel": "07.12.2026",
           "time": "17:30",
@@ -149,8 +174,8 @@
       "major": "",
       "events": [
         {
-          "id": "3caa6bfbeca3a5a7",
-          "kind": "credit",
+          "id": "2d03f2d93d653aed",
+          "kind": "diff_credit",
           "date": "2026-12-17",
           "dateLabel": "17.12.2026",
           "time": "15:50",
@@ -354,6 +379,116 @@
       ]
     },
     {
+      "id": "10.1-306",
+      "group": "10.1-306",
+      "course": "4 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "77906ba78b48396d",
+          "kind": "credit",
+          "date": "2026-12-25",
+          "dateLabel": "25.12.2026",
+          "time": "10:10",
+          "timeStart": "10:10",
+          "timeEnd": "",
+          "subject": "Финансово- экономический практикум",
+          "teacher": "РамазановА.В.",
+          "room": "421",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tФинансово- экономический практикум\t25.12.2026\t10:10\t421\tРамазановА.В."
+        },
+        {
+          "id": "b34a22a469816a62",
+          "kind": "credit",
+          "date": "2026-12-25",
+          "dateLabel": "25.12.2026",
+          "time": "17:30",
+          "timeStart": "17:30",
+          "timeEnd": "",
+          "subject": "Культура иноязычного общения (на английском языке)",
+          "teacher": "Марико МЛ.",
+          "room": "423",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "2\tКультура иноязычного общения (на английском языке)\t25.12.2026\t17.30\t423\tМарико МЛ."
+        },
+        {
+          "id": "dcc1c865f6d80621",
+          "kind": "diff_credit",
+          "date": "2026-12-26",
+          "dateLabel": "26.12.2026",
+          "time": "12:10",
+          "timeStart": "12:10",
+          "timeEnd": "",
+          "subject": "Практика по профилю подготовки (в области иностранных языков)",
+          "teacher": "МингазоваР.Р„Надия Дуликун",
+          "room": "415 404",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "6\tПрактика по профилю подготовки (в области иностранных языков)\t26.12.2026\t12:10\t415 404\tМингазоваР.Р„Надия Дуликун"
+        },
+        {
+          "id": "d9e689a368cf6754",
+          "kind": "credit",
+          "date": "2026-12-28",
+          "dateLabel": "28.12.2026",
+          "time": "12:10",
+          "timeStart": "12:10",
+          "timeEnd": "",
+          "subject": "Чтение художественного текста на английском языке",
+          "teacher": "ПавловаЮ.И.",
+          "room": "442",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "4\tЧтение художественного текста на английском языке\t28.12.2026\t12:10\t442\tПавловаЮ.И."
+        },
+        {
+          "id": "e256a4715e965024",
+          "kind": "diff_credit",
+          "date": "2026-12-28",
+          "dateLabel": "28.12.2026",
+          "time": "13:50",
+          "timeStart": "13:50",
+          "timeEnd": "",
+          "subject": "Практический курс английского языка",
+          "teacher": "Буслаева ТХ.",
+          "room": "504",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "5\tПрактический курс английского языка\t28.12.2026\t13.50\t504\tБуслаева ТХ."
+        },
+        {
+          "id": "2b508a486d5daa5e",
+          "kind": "credit",
+          "date": "2026-12-29",
+          "dateLabel": "29.12.2026",
+          "time": "13:50",
+          "timeStart": "13:50",
+          "timeEnd": "",
+          "subject": "Синтаксис второго иностранногоязыка",
+          "teacher": "НизамиеваЛара,Цзянаэргули Мухамайтихалиму",
+          "room": "423 404",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "З\tСинтаксис второго иностранногоязыка\t29.12,2026\t13.50\t423 404\tНизамиеваЛара,Цзянаэргули Мухамайтихалиму"
+        }
+      ]
+    },
+    {
       "id": "10.1-307",
       "group": "10.1-307",
       "course": "4 курс",
@@ -413,6 +548,116 @@
       ]
     },
     {
+      "id": "10.1-308",
+      "group": "10.1-308",
+      "course": "4 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "5d5400566105eba7",
+          "kind": "credit",
+          "date": "2026-12-25",
+          "dateLabel": "25.12.2026",
+          "time": "13:10",
+          "timeStart": "13:10",
+          "timeEnd": "",
+          "subject": "Финансово- экономический практикум",
+          "teacher": "РамазановА.В.",
+          "room": "422",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tФинансово- экономический практикум\t25.12.2026\t13:10\t422\tРамазановА.В."
+        },
+        {
+          "id": "24c75854bfa97e1d",
+          "kind": "credit",
+          "date": "2026-12-25",
+          "dateLabel": "25.12.2026",
+          "time": "19:10",
+          "timeStart": "19:10",
+          "timeEnd": "",
+          "subject": "К/В Практикум по межкультурному (на общению английском языке)",
+          "teacher": "БукачО.В,",
+          "room": "404",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "2\tК/В Практикум по межкультурному (на общению английском языке)\t25.12.2026\t19:10\t404\tБукачО.В,"
+        },
+        {
+          "id": "d478d69f226ba705",
+          "kind": "diff_credit",
+          "date": "2026-12-26",
+          "dateLabel": "26.12.2026",
+          "time": "",
+          "timeStart": "",
+          "timeEnd": "",
+          "subject": "Практика по профилю подготовки (в области иностранных языков)",
+          "teacher": "Дюдюкина ЕВА.",
+          "room": "345",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "6\tПрактика по профилю подготовки (в области иностранных языков)\t26.12.2026\t13,50\t345\tДюдюкина ЕВА."
+        },
+        {
+          "id": "296fdef8936dbecc",
+          "kind": "credit",
+          "date": "2026-12-28",
+          "dateLabel": "28.12.2026",
+          "time": "13:50",
+          "timeStart": "13:50",
+          "timeEnd": "",
+          "subject": "Чтение художественного текста на английском языке",
+          "teacher": "Харькова ЕВ.",
+          "room": "421",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "4\tЧтение художественного текста на английском языке\t28.12.2026\t13.50\t421\tХарькова ЕВ."
+        },
+        {
+          "id": "2a4b788c78887527",
+          "kind": "diff_credit",
+          "date": "2026-12-28",
+          "dateLabel": "28.12.2026",
+          "time": "15:50",
+          "timeStart": "15:50",
+          "timeEnd": "",
+          "subject": "Практический курс английского языка",
+          "teacher": "Харькова ЕВ.",
+          "room": "505",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "5\tПрактический курс английского языка\t28.12.2026\t15.50\t505\tХарькова ЕВ."
+        },
+        {
+          "id": "5b55b559528a7efc",
+          "kind": "credit",
+          "date": "2026-12-29",
+          "dateLabel": "29.12.2026",
+          "time": "10:10",
+          "timeStart": "10:10",
+          "timeEnd": "",
+          "subject": "Синтаксис второго иностранногоязыка",
+          "teacher": "Цзянаэргули Мухамайтихалиму",
+          "room": "409",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "З\tСинтаксис второго иностранногоязыка\t29.12.2026\t10:10\t409\tЦзянаэргули Мухамайтихалиму"
+        }
+      ]
+    },
+    {
       "id": "10.1-309",
       "group": "10.1-309",
       "course": "4 курс",
@@ -451,6 +696,141 @@
           "subgroup": null,
           "isElective": false,
           "rawText": "1\tФинансово-экономический практикум\t29.12.2026\t19:10\t421\tРамазановА.В."
+        }
+      ]
+    },
+    {
+      "id": "10.1-401",
+      "group": "10.1-401",
+      "course": "3 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "0e3b9d3b30dbd2fe",
+          "kind": "credit",
+          "date": "2026-12-25",
+          "dateLabel": "25.12.2026",
+          "time": "16:00",
+          "timeStart": "16:00",
+          "timeEnd": "",
+          "subject": "Элективныекурсы по физической культуре и спорту",
+          "teacher": "Шалавина АОС.",
+          "room": "",
+          "building": "с/к Москва",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "2\tЭлективныекурсы по физической культуре и спорту\t25.12.2026\t16.00\tс/к Москва\tШалавина АОС."
+        },
+        {
+          "id": "fb9ad4957e34e1f6",
+          "kind": "credit",
+          "date": "2026-12-26",
+          "dateLabel": "26.12.2026",
+          "time": "10:10",
+          "timeStart": "10:10",
+          "timeEnd": "",
+          "subject": "Редактирование переводныхте1стов",
+          "teacher": "Гурьянов И,О.",
+          "room": "419",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "З\tРедактирование переводныхте1стов\t26.12.2026\t10:10\t419\tГурьянов И,О."
+        },
+        {
+          "id": "1e026962643c0e7b",
+          "kind": "credit",
+          "date": "2026-12-28",
+          "dateLabel": "28.12.2026",
+          "time": "13:50",
+          "timeStart": "13:50",
+          "timeEnd": "",
+          "subject": "Основы межкультурной коммуникацр-и",
+          "teacher": "СадыковаГВ.",
+          "room": "426",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "4\tОсновы межкультурной коммуникацр-и\t28.12.2026\t13.50\t426\tСадыковаГВ."
+        },
+        {
+          "id": "c7fe726036d5bd16",
+          "kind": "credit",
+          "date": "2026-12-28",
+          "dateLabel": "28.12.2026",
+          "time": "15:50",
+          "timeStart": "15:50",
+          "timeEnd": "",
+          "subject": "Основы правоведенияи противодействия коррупции",
+          "teacher": "Сабирова лал.",
+          "room": "426",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tОсновы правоведенияи противодействия коррупции\t28.12.2026\t15.50\t426\tСабирова лал."
+        },
+        {
+          "id": "2ed6672d34698530",
+          "kind": "credit",
+          "date": "2026-12-29",
+          "dateLabel": "29.12.2026",
+          "time": "12:10",
+          "timeStart": "12:10",
+          "timeEnd": "",
+          "subject": "Чтение и перевод художественного прорвведения",
+          "teacher": "Мелихов А.Г.",
+          "room": "428",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "5\tЧтение и перевод художественного прорвведения\t29.12.2026\t12:10\t428\tМелихов А.Г."
+        },
+        {
+          "id": "8d06be793518a789",
+          "kind": "credit",
+          "date": "2026-12-29",
+          "dateLabel": "29.12.2026",
+          "time": "13:50",
+          "timeStart": "13:50",
+          "timeEnd": "",
+          "subject": "юв поэзия Великобритании",
+          "teacher": "Шевченко А.Р.",
+          "room": "428",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "6\tюв поэзия Великобритании\t29.12.2026\t13.50\t428\tШевченко А.Р."
+        }
+      ]
+    },
+    {
+      "id": "10.1-402",
+      "group": "10.1-402",
+      "course": "3 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "a18af5dcdc32a7a6",
+          "kind": "credit",
+          "date": "2026-12-28",
+          "dateLabel": "28.12.2026",
+          "time": "16:50",
+          "timeStart": "16:50",
+          "timeEnd": "",
+          "subject": "Основы правоведения и протоодействия коррупции",
+          "teacher": "Сабирова ЛЛ",
+          "room": "426",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tОсновы правоведения и протоодействия коррупции\t28.12.2026\t16.50\t426\tСабирова ЛЛ"
         }
       ]
     },
@@ -707,8 +1087,8 @@
           "rawText": "4\tИстория педагогики и образования\t30.12.2026\t10:10\t426\tВалиахметоваН.Р ."
         },
         {
-          "id": "c0dbed42d7f780c8",
-          "kind": "credit",
+          "id": "7c9f7d50c729b9a5",
+          "kind": "diff_credit",
           "date": "2026-12-30",
           "dateLabel": "30.12.2026",
           "time": "12:10",
@@ -783,8 +1163,8 @@
           "rawText": "З\tЭлективные курсы по физической культуре и спорту\t25.12.2026\t16.00\tс/к Москва\tШалавина А. С ."
         },
         {
-          "id": "997d4a9a15d2a071",
-          "kind": "credit",
+          "id": "621c61a9daec1a75",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "15:50",
@@ -868,8 +1248,8 @@
           "rawText": "2\tОсновы медицинскихзнаний\t29.12.2026\t8:30\t421\tБиктемирова Р.Г."
         },
         {
-          "id": "8e50901455ce1d45",
-          "kind": "credit",
+          "id": "fe31dc0b01c2fe72",
+          "kind": "diff_credit",
           "date": "2026-12-30",
           "dateLabel": "30.12.2026",
           "time": "10:10",
@@ -986,23 +1366,6 @@
           "rawText": "1\tОсновы правоведенияи противодействия коррупции\t28.12.2026\t17.50\t426\tСабирова Лоло"
         },
         {
-          "id": "967a4d9bb0935bec",
-          "kind": "credit",
-          "date": "2026-12-29",
-          "dateLabel": "29.12.2026",
-          "time": "",
-          "timeStart": "",
-          "timeEnd": "",
-          "subject": "История зарубежной литературы",
-          "teacher": "Мелихов А.Г.",
-          "room": "428",
-          "building": "",
-          "isDistance": false,
-          "subgroup": null,
-          "isElective": false,
-          "rawText": "5\tИстория зарубежной литературы\t29.12.2026\t11:1С\t428\tМелихов А.Г."
-        },
-        {
           "id": "ebc10aade5293e13",
           "kind": "credit",
           "date": "2026-12-29",
@@ -1018,6 +1381,23 @@
           "subgroup": null,
           "isElective": false,
           "rawText": "4\tМаркетинговые коммуникацки\t29.12.2026\t12:1С\t426\tВарламова ЕВ."
+        },
+        {
+          "id": "548426bf77bf3581",
+          "kind": "diff_credit",
+          "date": "2026-12-29",
+          "dateLabel": "29.12.2026",
+          "time": "",
+          "timeStart": "",
+          "timeEnd": "",
+          "subject": "История зарубежной литературы",
+          "teacher": "Мелихов А.Г.",
+          "room": "428",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "5\tИстория зарубежной литературы\t29.12.2026\t11:1С\t428\tМелихов А.Г."
         }
       ]
     },
@@ -1223,8 +1603,8 @@
           "rawText": "З\tРусский язык и культура речи\t26.12.2026\t15.50\t423\tФайзуллина ЭВФ."
         },
         {
-          "id": "79de745b9dffff29",
-          "kind": "credit",
+          "id": "e786aef83d493420",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "17:30",
@@ -1255,6 +1635,133 @@
           "subgroup": null,
           "isElective": false,
           "rawText": "6\tИстория Татарстана\t29.12.2026\t12:10\t406\tГатин М.С."
+        }
+      ]
+    },
+    {
+      "id": "10.1-502",
+      "group": "10.1-502",
+      "course": "2 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "5d7916aa1bde37a9",
+          "kind": "credit",
+          "date": "2026-12-24",
+          "dateLabel": "24.12.2026",
+          "time": "13:50",
+          "timeStart": "13:50",
+          "timeEnd": "",
+          "subject": "Философия",
+          "teacher": "Смирнов Н.А.",
+          "room": "504",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tФилософия\t24.12.2026\t13.50\t504\tСмирнов Н.А."
+        },
+        {
+          "id": "b309b1d00ff61ccf",
+          "kind": "credit",
+          "date": "2026-12-24",
+          "dateLabel": "24.12.2026",
+          "time": "15:50",
+          "timeStart": "15:50",
+          "timeEnd": "",
+          "subject": "Татарский язык в профессиснальной комм ика ии",
+          "teacher": "Кириллова З.Н., Набиуллина Г.А., СалаховаР.Р.",
+          "room": "258 334(4) 248(5",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "5\tТатарский язык в профессиснальной комм ика ии\t24.12.2026\t15:50\t258 334(4) 248(5)\tКириллова З.Н., Набиуллина Г.А., СалаховаР.Р."
+        },
+        {
+          "id": "3f250b73cd7da5fa",
+          "kind": "credit",
+          "date": "2026-12-25",
+          "dateLabel": "25.12.2026",
+          "time": "",
+          "timeStart": "",
+          "timeEnd": "",
+          "subject": "Безопасность жизнедеятельности",
+          "teacher": "Дикопольская Н.Б.",
+          "room": "422",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "2\tБезопасность жизнедеятельности\t25.12.2026\t17,30\t422\tДикопольская Н.Б."
+        },
+        {
+          "id": "66b6e2ae2c3ae720",
+          "kind": "credit",
+          "date": "2026-12-25",
+          "dateLabel": "25.12.2026",
+          "time": "14:00",
+          "timeStart": "14:00",
+          "timeEnd": "",
+          "subject": "Элективныекурсы по физической культуре и спо т",
+          "teacher": "Шалавина АС.",
+          "room": "",
+          "building": "с/к Москва",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "4\tЭлективныекурсы по физической культуре и спо т\t25.12.2026\t14:00\tс/к Москва\tШалавина АС."
+        },
+        {
+          "id": "f757202898b9f485",
+          "kind": "diff_credit",
+          "date": "2026-12-26",
+          "dateLabel": "26.12.2026",
+          "time": "15:50",
+          "timeStart": "15:50",
+          "timeEnd": "",
+          "subject": "исследовательская Научно- рабста",
+          "teacher": "Варламова Е.В.",
+          "room": "419",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "6\tисследовательская Научно- рабста\t26.12.2026\t15:50\t419\tВарламова Е.В."
+        },
+        {
+          "id": "5fc7101fe8a34da7",
+          "kind": "credit",
+          "date": "2026-12-26",
+          "dateLabel": "26.12.2026",
+          "time": "17:30",
+          "timeStart": "17:30",
+          "timeEnd": "",
+          "subject": "Русский язык и культура речи",
+          "teacher": "Файзуллина Э.Ф.",
+          "room": "423",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "З\tРусский язык и культура речи\t26.12.2026\t17.30\t423\tФайзуллина Э.Ф."
+        },
+        {
+          "id": "8f6dc55f67aa72cc",
+          "kind": "diff_credit",
+          "date": "2026-12-28",
+          "dateLabel": "28.12.2026",
+          "time": "12:10",
+          "timeStart": "12:10",
+          "timeEnd": "",
+          "subject": "История зарубежной литературы",
+          "teacher": "Вафина АХ.",
+          "room": "345",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "7\tИстория зарубежной литературы\t28.12.2026\t12:10\t345\tВафина АХ."
         }
       ]
     },
@@ -1409,8 +1916,8 @@
           "rawText": "2\tЭлективныекурсы по физической культуре и спо\t25.12.2026\t14.00\tс/к Москва\tШалавинаАОС."
         },
         {
-          "id": "8c90e8f334863032",
-          "kind": "credit",
+          "id": "e5dedeec494c8c48",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "13:10",
@@ -1671,8 +2178,8 @@
           "rawText": "7\tАкадемическая ксммуникация\t25.12.2026\t17.30\t412\tГафиятова Э.В."
         },
         {
-          "id": "e8f24ba9ba3e6993",
-          "kind": "credit",
+          "id": "3e7107459638f88d",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "13:50",
@@ -1773,8 +2280,8 @@
           "rawText": "1\tТеория языка\t29.12.2026\t17.30\t415\tСолнышкина МОИ,"
         },
         {
-          "id": "cfcb6d17907f09bd",
-          "kind": "credit",
+          "id": "3d070008f7fe655d",
+          "kind": "diff_credit",
           "date": "2026-12-30",
           "dateLabel": "30.12.2026",
           "time": "15:50",
@@ -1925,8 +2432,8 @@
           "rawText": "2\tПеревод в международной профессиональной коммуникации(второй иностранный язык)\t25.12.2026\t13.50\t404\tЦзянаэргули Мухамайтихалиму"
         },
         {
-          "id": "4119e4284e1d6019",
-          "kind": "credit",
+          "id": "cfd1334c75b86f42",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "13:50",
@@ -2035,8 +2542,8 @@
           "rawText": "1\tМультимедиа технологии в обучении английскому языку\t24.12.2026\t15,50\t415\tДругов А,В,"
         },
         {
-          "id": "0c5c5ee929826c21",
-          "kind": "credit",
+          "id": "693b4cb8d3e60ae9",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "10:10",
@@ -2120,8 +2627,8 @@
           "rawText": "4\tК/В Обучение идиоматическому английскому языку\t29.12.2026\t15.50\t442\tВалиуллина Ф.М."
         },
         {
-          "id": "dd03e720b7a9441b",
-          "kind": "credit",
+          "id": "b699ed6578c17d9a",
+          "kind": "diff_credit",
           "date": "2026-12-30",
           "dateLabel": "30.12.2026",
           "time": "",
@@ -2145,8 +2652,8 @@
       "major": "",
       "events": [
         {
-          "id": "0e133ef4162268e4",
-          "kind": "credit",
+          "id": "5771fc557213b446",
+          "kind": "diff_credit",
           "date": "2026-12-25",
           "dateLabel": "25.12.2026",
           "time": "17:30",
@@ -2162,8 +2669,8 @@
           "rawText": "5\tОсновы российской государственности\t25.12.2026\t17.30\t428\tСайкина ГК."
         },
         {
-          "id": "422d9ae5c1390151",
-          "kind": "credit",
+          "id": "c47ae13b3e99460b",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "13:50",
@@ -2232,14 +2739,39 @@
       ]
     },
     {
+      "id": "10.1-602",
+      "group": "10.1-602",
+      "course": "1 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "a4ea7b67b25c5a26",
+          "kind": "credit",
+          "date": "2026-12-28",
+          "dateLabel": "28.12.2026",
+          "time": "12:10",
+          "timeStart": "12:10",
+          "timeEnd": "",
+          "subject": "История России",
+          "teacher": "Хохлов А.А.",
+          "room": "443",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tИстория России\t28.12.2026\t12:10\t443\tХохлов А.А."
+        }
+      ]
+    },
+    {
       "id": "10.1-603",
       "group": "10.1-603",
       "course": "1 курс",
       "major": "",
       "events": [
         {
-          "id": "b35d9eed7a6526ce",
-          "kind": "credit",
+          "id": "76832a986629dcfc",
+          "kind": "diff_credit",
           "date": "2026-12-24",
           "dateLabel": "24.12.2026",
           "time": "08:30",
@@ -2272,8 +2804,8 @@
           "rawText": "1\tИстория России\t24.12.2026\t15.50\t504\tХохлов АА."
         },
         {
-          "id": "d1025a9bccbd725f",
-          "kind": "credit",
+          "id": "0c979172248546e5",
+          "kind": "diff_credit",
           "date": "2026-12-25",
           "dateLabel": "25.12.2026",
           "time": "12:10",
@@ -2355,6 +2887,133 @@
           "subgroup": null,
           "isElective": false,
           "rawText": "5\tОбщиеосновы педагогики\t29.12.2026\t13:50\t406\tФахрутдинова РА."
+        }
+      ]
+    },
+    {
+      "id": "10.1-604",
+      "group": "10.1-604",
+      "course": "1 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "809a49d98da6ead6",
+          "kind": "credit",
+          "date": "2026-12-24",
+          "dateLabel": "24.12.2026",
+          "time": "",
+          "timeStart": "",
+          "timeEnd": "",
+          "subject": "История России",
+          "teacher": "Хохлов А.А.",
+          "room": "442",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tИстория России\t24.12.2026\t\t442\tХохлов А.А."
+        },
+        {
+          "id": "e59b3a3f65407cfd",
+          "kind": "diff_credit",
+          "date": "2026-12-24",
+          "dateLabel": "24.12.2026",
+          "time": "13:50",
+          "timeStart": "13:50",
+          "timeEnd": "",
+          "subject": "Основы российской государственности",
+          "teacher": "Сайкина ГвК.",
+          "room": "407",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "6\tОсновы российской государственности\t24.12.2026\t13.50\t407\tСайкина ГвК."
+        },
+        {
+          "id": "2f0c3836e8fb9f1e",
+          "kind": "diff_credit",
+          "date": "2026-12-26",
+          "dateLabel": "26.12.2026",
+          "time": "10:10",
+          "timeStart": "10:10",
+          "timeEnd": "",
+          "subject": "Практический курс второго иностранногоязыка",
+          "teacher": "КолабиноваТвИ., МамаеваАвдо",
+          "room": "А: 442 в: 407",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "7\tПрактический курс второго иностранногоязыка\t26, 12,2026\t10.10 13.50\tА: 442 в: 407\tКолабиноваТвИ., МамаеваАвдо"
+        },
+        {
+          "id": "067cd5ce635ff7fe",
+          "kind": "credit",
+          "date": "2026-12-28",
+          "dateLabel": "28.12.2026",
+          "time": "",
+          "timeStart": "",
+          "timeEnd": "",
+          "subject": "Возрастная анатомия и физиология",
+          "teacher": "БилаловаГ,А.",
+          "room": "505",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "\tВозрастная анатомия и физиология\t28.12.2026\t\t505\tБилаловаГ,А."
+        },
+        {
+          "id": "daac481f79ec9a3e",
+          "kind": "credit",
+          "date": "2026-12-28",
+          "dateLabel": "28.12.2026",
+          "time": "10:10",
+          "timeStart": "10:10",
+          "timeEnd": "",
+          "subject": "Иностранный язык",
+          "teacher": "Нсубуга Мозес, Павлова ю,и.",
+          "room": "403 402",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "2\tИностранный язык\t28.12.2026\t10:10\t403 402\tНсубуга Мозес, Павлова ю,и."
+        },
+        {
+          "id": "ed86edab39b78043",
+          "kind": "credit",
+          "date": "2026-12-29",
+          "dateLabel": "29.12.2026",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Физическая культура и спорт",
+          "teacher": "Шалавина АС,",
+          "room": "",
+          "building": "с/к Москва",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "4\tФизическая культура и спорт\t29.12.2026\t9:00\tс/к Москва\tШалавина АС,"
+        },
+        {
+          "id": "3ea1aa9a713fe777",
+          "kind": "credit",
+          "date": "2026-12-30",
+          "dateLabel": "30.12.2026",
+          "time": "13:50",
+          "timeStart": "13:50",
+          "timeEnd": "",
+          "subject": "Общиеоснсвы педагогики",
+          "teacher": "Фахрутдинова РВА.",
+          "room": "505",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "5\tОбщиеоснсвы педагогики\t30.12.2026\t13.50\t505\tФахрутдинова РВА."
         }
       ]
     },
@@ -2458,8 +3117,8 @@
       "major": "",
       "events": [
         {
-          "id": "09b8106fe9bc5edd",
-          "kind": "credit",
+          "id": "b55ecdeb79c6e561",
+          "kind": "diff_credit",
           "date": "2026-12-24",
           "dateLabel": "24.12.2026",
           "time": "17:30",
@@ -2475,8 +3134,8 @@
           "rawText": "6\tОсновы российской государственности\t24.12,2026\t17.30\t428\tСайкина ГК,"
         },
         {
-          "id": "93baf24afd3eb7fd",
-          "kind": "credit",
+          "id": "582caad49ae9beb1",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "12:10",
@@ -2627,8 +3286,8 @@
           "rawText": "1\tЦифровые технологии в образовании в областианглийского языка\t25.12.2026\t17.30\t423\tДругов А.В."
         },
         {
-          "id": "78e1a5bf9dc27212",
-          "kind": "credit",
+          "id": "7944ec961800115e",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "12:10",
@@ -2678,8 +3337,8 @@
           "rawText": "4\tСовременная дидактика\t28.12.2026\t17.30\t423\tФахрутдинова Р.А."
         },
         {
-          "id": "4d09e6079180cf16",
-          "kind": "credit",
+          "id": "63e47689ac416c6e",
+          "kind": "diff_credit",
           "date": "2026-12-29",
           "dateLabel": "29.12.2026",
           "time": "17:30",
@@ -2703,8 +3362,8 @@
       "major": "",
       "events": [
         {
-          "id": "84493ee0d4b37d24",
-          "kind": "credit",
+          "id": "fe2049a90a32f3ce",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "",
@@ -2773,6 +3432,167 @@
       ]
     },
     {
+      "id": "10.2-202",
+      "group": "10.2-202",
+      "course": "5 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "20daf08846c6d90a",
+          "kind": "diff_credit",
+          "date": "2026-12-07",
+          "dateLabel": "07.12.2026",
+          "time": "10:10",
+          "timeStart": "10:10",
+          "timeEnd": "",
+          "subject": "Педагогическая практика по п о илю 2",
+          "teacher": "Саттарова МОР.",
+          "room": "ЗЗа",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "2\tПедагогическая практика по п о илю 2\t07.12.2026\t10:10\tЗЗа\tСаттарова МОР."
+        },
+        {
+          "id": "fdf8e50eb46dd137",
+          "kind": "credit",
+          "date": "2026-12-24",
+          "dateLabel": "24.12.2026",
+          "time": "08:30",
+          "timeStart": "08:30",
+          "timeEnd": "",
+          "subject": "Диалогкультур:татарско- русские литературные взаимосвязи",
+          "teacher": "Мингазова ЛИ.",
+          "room": "104",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "6\tДиалогкультур:татарско- русские литературные взаимосвязи\t24, 12.2026\t08:30\t104\tМингазова ЛИ."
+        },
+        {
+          "id": "1eba72ce1e0a2ee1",
+          "kind": "credit",
+          "date": "2026-12-24",
+          "dateLabel": "24.12.2026",
+          "time": "10:10",
+          "timeStart": "10:10",
+          "timeEnd": "",
+          "subject": "История зарубежной литературы",
+          "teacher": "Щепачева ИВ",
+          "room": "334",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "5\tИстория зарубежной литературы\t24.12.2026\t10:10\t334\tЩепачева ИВ"
+        },
+        {
+          "id": "83b8a8891b99c4b9",
+          "kind": "credit",
+          "date": "2026-12-25",
+          "dateLabel": "25.12.2026",
+          "time": "12:10",
+          "timeStart": "12:10",
+          "timeEnd": "",
+          "subject": "Старославянский язык",
+          "teacher": "Исламова ЭА.",
+          "room": "334",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "4\tСтарославянский язык\t25.12.2026\t12:10\t334\tИсламова ЭА."
+        },
+        {
+          "id": "f091dbddb117a6ca",
+          "kind": "credit",
+          "date": "2026-12-25",
+          "dateLabel": "25.12.2026",
+          "time": "13:50",
+          "timeStart": "13:50",
+          "timeEnd": "",
+          "subject": "История татарского лите ат ного языка",
+          "teacher": "Кузьмина Х.Х",
+          "room": "З34",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tИстория татарского лите ат ного языка\t25.12.2026\t13:50\tЗ34\tКузьмина Х.Х"
+        },
+        {
+          "id": "e8b89a51fd6611dc",
+          "kind": "diff_credit",
+          "date": "2026-12-26",
+          "dateLabel": "26.12.2026",
+          "time": "12:10",
+          "timeStart": "12:10",
+          "timeEnd": "",
+          "subject": "Практика по профилю подготовки (в областитатарской лите ат ы",
+          "teacher": "КаюмоваГ.Ф.",
+          "room": "262",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tПрактика по профилю подготовки (в областитатарской лите ат ы\t26.12.2026\t12:10\t262\tКаюмоваГ.Ф."
+        },
+        {
+          "id": "22a8f241b216d145",
+          "kind": "credit",
+          "date": "2026-12-26",
+          "dateLabel": "26.12.2026",
+          "time": "13:50",
+          "timeStart": "13:50",
+          "timeEnd": "",
+          "subject": "ДВ.01002 Современные модели оков тата ской лите ат ы",
+          "teacher": "КаюмоваГО.",
+          "room": "262",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "7\tДВ.01002 Современные модели оков тата ской лите ат ы\t26.12.2026\t13:50\t262\tКаюмоваГО."
+        },
+        {
+          "id": "62356406df00ad2f",
+          "kind": "credit",
+          "date": "2026-12-28",
+          "dateLabel": "28.12.2026",
+          "time": "12:10",
+          "timeStart": "12:10",
+          "timeEnd": "",
+          "subject": "ДВО 13 002 Научно-методическое наследие: сопоставительное из чение языков",
+          "teacher": "Замалетдинова Г Ф.",
+          "room": "106",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "З\tДВО 13 002 Научно-методическое наследие: сопоставительное из чение языков\t28.12.2026\t12:10\t106\tЗамалетдинова Г Ф."
+        },
+        {
+          "id": "63d109cfef6fae8c",
+          "kind": "credit",
+          "date": "2026-12-29",
+          "dateLabel": "29.12.2026",
+          "time": "10:10",
+          "timeStart": "10:10",
+          "timeEnd": "",
+          "subject": "сов Актуальные еменной проблемы ат ы лите",
+          "teacher": "ЮсуповаНем.",
+          "room": "105",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "2\tсов Актуальные еменной проблемы ат ы лите\t29.12.2026\t10:10\t105\tЮсуповаНем."
+        }
+      ]
+    },
+    {
       "id": "10.2-220",
       "group": "10.2-220",
       "course": "5 курс",
@@ -2804,8 +3624,8 @@
       "major": "",
       "events": [
         {
-          "id": "0554cd1d811f1d81",
-          "kind": "credit",
+          "id": "fa878452c2ea0a37",
+          "kind": "diff_credit",
           "date": "2026-12-07",
           "dateLabel": "07.12.2026",
           "time": "12:10",
@@ -2819,23 +3639,6 @@
           "subgroup": null,
           "isElective": false,
           "rawText": "1\tПедагогическая о практикапо 2 п илю\t07.12.2026\t12:10\t334\tГабитоваЛОХ."
-        },
-        {
-          "id": "a00bdf068271b447",
-          "kind": "credit",
-          "date": "2026-12-25",
-          "dateLabel": "25.12.2026",
-          "time": "17:30",
-          "timeStart": "17:30",
-          "timeEnd": "",
-          "subject": "ДВ.19.02 Семейное воспитание: проблемы и особенностив полилингвальной с еде",
-          "teacher": "Шакирова Г.Р.",
-          "room": "334",
-          "building": "",
-          "isDistance": false,
-          "subgroup": null,
-          "isElective": false,
-          "rawText": "2\tДВ.19.02 Семейное воспитание: проблемы и особенностив полилингвальной с еде\t25.12.2026\t17:30\t334\tШакирова Г.Р."
         },
         {
           "id": "a2b726191ef25025",
@@ -2889,8 +3692,8 @@
           "rawText": "5\tМетодикадвуязычногообучения CLIL\t29.12.2026\t12:10\t331\tСалехова ЛЛ."
         },
         {
-          "id": "ad9d60c1506855cc",
-          "kind": "credit",
+          "id": "c09ca6c186dde037",
+          "kind": "diff_credit",
           "date": "2026-12-29",
           "dateLabel": "29.12.2026",
           "time": "13:50",
@@ -2925,14 +3728,39 @@
       ]
     },
     {
+      "id": "10.2-222",
+      "group": "10.2-222",
+      "course": "5 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "7c359f8201154633",
+          "kind": "credit",
+          "date": "2026-12-25",
+          "dateLabel": "25.12.2026",
+          "time": "17:30",
+          "timeStart": "17:30",
+          "timeEnd": "",
+          "subject": "ДВ.19.02 Семейное воспитание: проблемы и особенностив полилингвальной с еде",
+          "teacher": "Шакирова Г.Р.",
+          "room": "334",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "2\tДВ.19.02 Семейное воспитание: проблемы и особенностив полилингвальной с еде\t25.12.2026\t17:30\t334\tШакирова Г.Р."
+        }
+      ]
+    },
+    {
       "id": "10.2-223",
       "group": "10.2-223",
       "course": "5 курс",
       "major": "",
       "events": [
         {
-          "id": "07ac7e2610b079cf",
-          "kind": "credit",
+          "id": "1b5f20f3092d3967",
+          "kind": "diff_credit",
           "date": "2026-12-07",
           "dateLabel": "07.12.2026",
           "time": "17:30",
@@ -2948,8 +3776,8 @@
           "rawText": "1\tПедагогическая практикапо 2 п о илю\t07.12.2026\t17:30\t105\tГабитоваЛОХ."
         },
         {
-          "id": "32ec1285b8cb8712",
-          "kind": "credit",
+          "id": "5cb05cb5004a1331",
+          "kind": "diff_credit",
           "date": "2026-12-24",
           "dateLabel": "24.12.2026",
           "time": "17:30",
@@ -2965,8 +3793,8 @@
           "rawText": "6\tФТД.ТЧоО5 Практикум по культуре речевого общения на английском языке\t24.12.2026\t17:30\t171\tШайхутдинова АР,"
         },
         {
-          "id": "5952d7a97c5395dc",
-          "kind": "credit",
+          "id": "4149d0598d6e606b",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "08:30",
@@ -2999,8 +3827,8 @@
           "rawText": "1\tОсновыбилингвального об чения и дв язычия\t28.12.2026\t13:50\t330\tЗарипова Р.Р."
         },
         {
-          "id": "5338028c605af857",
-          "kind": "credit",
+          "id": "41ae3637e3647557",
+          "kind": "diff_credit",
           "date": "2026-12-28",
           "dateLabel": "28.12.2026",
           "time": "15:00",
@@ -3016,8 +3844,8 @@
           "rawText": "5\tОсновы организации образовательного на уроках пространства иск изобразительного сства\t28.12.2026\t15:00\t171\tКадыйрова ЛОХ."
         },
         {
-          "id": "5f8cd41785e49d20",
-          "kind": "credit",
+          "id": "3993ee46059011f8",
+          "kind": "diff_credit",
           "date": "2026-12-29",
           "dateLabel": "29.12.2026",
           "time": "10:10",
@@ -3033,8 +3861,8 @@
           "rawText": "2\tСкульптура и художественная ке амика\t29.12.2026\t10:10\t171\tСафина ЭСО"
         },
         {
-          "id": "3b9ddd35c548981b",
-          "kind": "credit",
+          "id": "1697846fb82d503a",
+          "kind": "diff_credit",
           "date": "2026-12-29",
           "dateLabel": "29.12.2026",
           "time": "12:10",
@@ -3092,8 +3920,8 @@
       "major": "",
       "events": [
         {
-          "id": "eceefdbe447a125d",
-          "kind": "credit",
+          "id": "7b30a507fecc2621",
+          "kind": "diff_credit",
           "date": "2026-12-07",
           "dateLabel": "07.12.2026",
           "time": "08:30",
@@ -3143,8 +3971,8 @@
           "rawText": "1\tДВ.17.02 История м зыки татарской\t25.12.2026\t10:10\t256\tНургаянова Н.Х."
         },
         {
-          "id": "2ba5446d624c96f1",
-          "kind": "credit",
+          "id": "e281e9399bd3dd6f",
+          "kind": "diff_credit",
           "date": "2026-12-28",
           "dateLabel": "28.12.2026",
           "time": "12:10",
@@ -3287,8 +4115,8 @@
           "rawText": "1\tОсновы переводарекламных текстов\t25.12.2026\t10:00\t467\tКаркина СВ."
         },
         {
-          "id": "3f755786170e4e83",
-          "kind": "credit",
+          "id": "2486e9ce2d61dcec",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "10:10",
@@ -3338,8 +4166,8 @@
           "rawText": "6\tФилологическое обеспечение б ендинга\t28.12.2026\t13:50\t106\tМуггасимова ГР."
         },
         {
-          "id": "d2884d5b678da421",
-          "kind": "credit",
+          "id": "e48c0ab70fbb2028",
+          "kind": "diff_credit",
           "date": "2026-12-30",
           "dateLabel": "30.12.2026",
           "time": "08:30",
@@ -3422,25 +4250,8 @@
           "rawText": "2\tТехнологииразработки для текстов\t24.12.2026\t19:10\t210\tЗамалееваА.Е"
         },
         {
-          "id": "6aab9ff4839a94dc",
-          "kind": "credit",
-          "date": "2026-12-25",
-          "dateLabel": "25.12.2026",
-          "time": "17:30",
-          "timeStart": "17:30",
-          "timeEnd": "",
-          "subject": "ДВ.02.02 Классическая, массовая и интеллектуальная литература:стратегии книгоиздания",
-          "teacher": "Гайнуллина ГР.",
-          "room": "463",
-          "building": "",
-          "isDistance": false,
-          "subgroup": null,
-          "isElective": false,
-          "rawText": "4\tДВ.02.02 Классическая, массовая и интеллектуальная литература:стратегии книгоиздания\t25.12.2026\t17:30\t463\tГайнуллина ГР."
-        },
-        {
-          "id": "1a2476781938c066",
-          "kind": "credit",
+          "id": "4c8bedcc3528ed72",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "13:50",
@@ -3454,40 +4265,6 @@
           "subgroup": null,
           "isElective": false,
           "rawText": "1\tПрактика по получению профессиональных умений и опыта профессиональной деятельности в сфере рекламыи связи с общественностью\t26.12.2026\t13:50\t346\tНикифоров НВ."
-        },
-        {
-          "id": "78137fc6ad9c2489",
-          "kind": "credit",
-          "date": "2026-12-28",
-          "dateLabel": "28.12.2026",
-          "time": "10:10",
-          "timeStart": "10:10",
-          "timeEnd": "",
-          "subject": "Эстетикамедиа коммуникаций",
-          "teacher": "АхметшинаЭ.Г.",
-          "room": "256",
-          "building": "",
-          "isDistance": false,
-          "subgroup": null,
-          "isElective": false,
-          "rawText": "1\tЭстетикамедиа коммуникаций\t28.12.2026\t10:10\t256\tАхметшинаЭ.Г."
-        },
-        {
-          "id": "bc6d8b9b66c4ced4",
-          "kind": "credit",
-          "date": "2026-12-28",
-          "dateLabel": "28.12.2026",
-          "time": "12:10",
-          "timeStart": "12:10",
-          "timeEnd": "",
-          "subject": "Проектная деятельность в издательском деле",
-          "teacher": "КамалиеваГ.З.",
-          "room": "474",
-          "building": "",
-          "isDistance": false,
-          "subgroup": null,
-          "isElective": false,
-          "rawText": "2\tПроектная деятельность в издательском деле\t28.12.2026\t12:10\t474\tКамалиеваГ.З."
         },
         {
           "id": "158b29d77c4cd62c",
@@ -3541,23 +4318,6 @@
           "rawText": "5\tИнтернет- технологии в б ендинге\t29.12.2026\t10:10\t334\tМухутдинов Р.Ф."
         },
         {
-          "id": "9b3e7117e021d5cf",
-          "kind": "credit",
-          "date": "2026-12-29",
-          "dateLabel": "29.12.2026",
-          "time": "12:10",
-          "timeStart": "12:10",
-          "timeEnd": "",
-          "subject": "ДВо01002 Жанры и стилевые тенденции в художественной лите ат е",
-          "teacher": "Юсупова НОМ.",
-          "room": "114",
-          "building": "",
-          "isDistance": false,
-          "subgroup": null,
-          "isElective": false,
-          "rawText": "З\tДВо01002 Жанры и стилевые тенденции в художественной лите ат е\t29.12.2026\t12:10\t114\tЮсупова НОМ."
-        },
-        {
           "id": "e36f7c5211278936",
           "kind": "credit",
           "date": "2026-12-29",
@@ -3575,8 +4335,8 @@
           "rawText": "4\tОрганизация и управление б енд комм никациями\t29.12.2026\t12:10\t475\tТалиповаГОМ."
         },
         {
-          "id": "16ab3d90d6aaabd5",
-          "kind": "credit",
+          "id": "41c43df803affb56",
+          "kind": "diff_credit",
           "date": "2026-12-30",
           "dateLabel": "30.12.2026",
           "time": "12:10",
@@ -3594,14 +4354,90 @@
       ]
     },
     {
+      "id": "10.2-312",
+      "group": "10.2-312",
+      "course": "4 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "4a4f8953534c21e3",
+          "kind": "credit",
+          "date": "2026-12-25",
+          "dateLabel": "25.12.2026",
+          "time": "17:30",
+          "timeStart": "17:30",
+          "timeEnd": "",
+          "subject": "ДВ.02.02 Классическая, массовая и интеллектуальная литература:стратегии книгоиздания",
+          "teacher": "Гайнуллина ГР.",
+          "room": "463",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "4\tДВ.02.02 Классическая, массовая и интеллектуальная литература:стратегии книгоиздания\t25.12.2026\t17:30\t463\tГайнуллина ГР."
+        },
+        {
+          "id": "51f265a97db85293",
+          "kind": "credit",
+          "date": "2026-12-28",
+          "dateLabel": "28.12.2026",
+          "time": "10:10",
+          "timeStart": "10:10",
+          "timeEnd": "",
+          "subject": "Эстетикамедиа коммуникаций",
+          "teacher": "АхметшинаЭ.Г.",
+          "room": "256",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tЭстетикамедиа коммуникаций\t28.12.2026\t10:10\t256\tАхметшинаЭ.Г."
+        },
+        {
+          "id": "63cdffd3d79af77b",
+          "kind": "credit",
+          "date": "2026-12-28",
+          "dateLabel": "28.12.2026",
+          "time": "12:10",
+          "timeStart": "12:10",
+          "timeEnd": "",
+          "subject": "Проектная деятельность в издательском деле",
+          "teacher": "КамалиеваГ.З.",
+          "room": "474",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "2\tПроектная деятельность в издательском деле\t28.12.2026\t12:10\t474\tКамалиеваГ.З."
+        },
+        {
+          "id": "75f8db2b017d0fb3",
+          "kind": "credit",
+          "date": "2026-12-29",
+          "dateLabel": "29.12.2026",
+          "time": "12:10",
+          "timeStart": "12:10",
+          "timeEnd": "",
+          "subject": "ДВо01002 Жанры и стилевые тенденции в художественной лите ат е",
+          "teacher": "Юсупова НОМ.",
+          "room": "114",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "З\tДВо01002 Жанры и стилевые тенденции в художественной лите ат е\t29.12.2026\t12:10\t114\tЮсупова НОМ."
+        }
+      ]
+    },
+    {
       "id": "10.2-313",
       "group": "10.2-313",
       "course": "4 курс",
       "major": "",
       "events": [
         {
-          "id": "7defed9ddd41ab3f",
-          "kind": "credit",
+          "id": "94d8f5d5e4d87bb2",
+          "kind": "diff_credit",
           "date": "2026-12-24",
           "dateLabel": "24.12.2026",
           "time": "13:50",
@@ -3634,8 +4470,8 @@
           "rawText": "4\tДВ,02о01 Творческая лаборатория: писательское масте ство\t25.12.2026\t15:50\t463\tГайнуллина ГОР."
         },
         {
-          "id": "23daa1a156e6768a",
-          "kind": "credit",
+          "id": "50bff40b5b90038b",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "08:30",
@@ -3786,8 +4622,8 @@
           "rawText": "З\tИстория английского языка\t25.12.2026\t10:10\t114\tШаяхметова ЛХ."
         },
         {
-          "id": "0e4c03a00f168299",
-          "kind": "credit",
+          "id": "56fdedee16bc8ab2",
+          "kind": "diff_credit",
           "date": "2026-12-25",
           "dateLabel": "25.12.2026",
           "time": "17:30",
@@ -3803,8 +4639,8 @@
           "rawText": "5\tИстория русской литературы\t25.12.2026\t17:30\t334\tБакиров Р.А."
         },
         {
-          "id": "69fdef1927cdda7c",
-          "kind": "credit",
+          "id": "54648177bc420166",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "10:10",
@@ -3820,8 +4656,8 @@
           "rawText": "1\tПрактика по профилю (в области сского языка\t26.12.2026\t10:10\t1С7\tБолгарова ЕМ."
         },
         {
-          "id": "08374ed7fb98a9a5",
-          "kind": "credit",
+          "id": "7e1f1d4305b2938b",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "12:10",
@@ -3854,8 +4690,8 @@
           "rawText": "1\tФинансово-экономический п актик м\t28.12.2026\t10:10\t476\tРамазанов А.В."
         },
         {
-          "id": "332988ea96d01a7d",
-          "kind": "credit",
+          "id": "eab5de8ccb569954",
+          "kind": "diff_credit",
           "date": "2026-12-28",
           "dateLabel": "28.12.2026",
           "time": "12:10",
@@ -3871,8 +4707,8 @@
           "rawText": "4\tСинтетическоечтение на английском языке\t28.12.2026\t12:10\t123\tМухарлямова ЛОР."
         },
         {
-          "id": "51703cdac2692032",
-          "kind": "credit",
+          "id": "0031e6648f52c9f4",
+          "kind": "diff_credit",
           "date": "2026-12-29",
           "dateLabel": "29.12.2026",
           "time": "10:10",
@@ -3930,8 +4766,8 @@
           "rawText": "З\tИстория английского языка\t25.12.2026\t13:50\t334\tШаяхметова ЛОХ."
         },
         {
-          "id": "27cf1b60e865939f",
-          "kind": "credit",
+          "id": "6c1a91d45e23c28b",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "12:10",
@@ -3947,8 +4783,8 @@
           "rawText": "2\tПрактика по профилю (в областианглийского языка\t26.12.2026\t12:10\t106\tГабитовА.И.а Мака ов ИОМ"
         },
         {
-          "id": "cae6d236a1f9783e",
-          "kind": "credit",
+          "id": "0e800239a95bd60a",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "13:50",
@@ -3981,8 +4817,8 @@
           "rawText": "1\tФинансово-экономический п актик м\t28.12.2026\t13:50\t476\tРамазанов А.В."
         },
         {
-          "id": "51bca94223eee280",
-          "kind": "credit",
+          "id": "ed122c153480f2f1",
+          "kind": "diff_credit",
           "date": "2026-12-29",
           "dateLabel": "29.12.2026",
           "time": "10:10",
@@ -3998,8 +4834,8 @@
           "rawText": "З\tИстория Нового и новейшего в емени ст ан Востока\t29.12.2026\t10:10\t109\tАхмадиевФОН."
         },
         {
-          "id": "536c2cceb30bc408",
-          "kind": "credit",
+          "id": "f10098d5c7b6929b",
+          "kind": "diff_credit",
           "date": "2026-12-29",
           "dateLabel": "29.12.2026",
           "time": "12:10",
@@ -4091,8 +4927,8 @@
           "rawText": "4\tИностранный язык в профессиональной комм\\/никации\t25.12.2026\t15:00\t107\tГабитовА.И."
         },
         {
-          "id": "080231eb91a02a2c",
-          "kind": "credit",
+          "id": "7d9754756a093492",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "10:10",
@@ -4108,8 +4944,8 @@
           "rawText": "1\tПрактика по профилю (в областиначального об азования)\t26.12.2026\t10:10\t104\tСагдиева РК."
         },
         {
-          "id": "3597c1920e756bdf",
-          "kind": "credit",
+          "id": "4120badba6de4e35",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "12:10",
@@ -4142,8 +4978,8 @@
           "rawText": "2\tКаллиграфия\t28.12.2026\t10:10\t123\tКузьмина Х.Х."
         },
         {
-          "id": "6b3395f4992ee104",
-          "kind": "credit",
+          "id": "172df2932b6887ee",
+          "kind": "diff_credit",
           "date": "2026-12-28",
           "dateLabel": "28.12.2026",
           "time": "12:10",
@@ -4404,8 +5240,8 @@
           "rawText": "1\tЭлективныекурсы по изическом к льт и спо т\t28.12.2026\t10:10\tс/к 416 а д-\tШалавинаАОС."
         },
         {
-          "id": "d72316874a82978c",
-          "kind": "credit",
+          "id": "e434de032870e615",
+          "kind": "diff_credit",
           "date": "2026-12-28",
           "dateLabel": "28.12.2026",
           "time": "12:10",
@@ -4539,8 +5375,8 @@
           "rawText": "1\tОсновы правоведенияи п отиводействия ко пции\t25.12.2026\t13:50\t248\tИбрагимов АВГ."
         },
         {
-          "id": "7e031cac6b25ee83",
-          "kind": "credit",
+          "id": "a1631f0d2daaa0b7",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "15:50",
@@ -4607,8 +5443,8 @@
           "rawText": "5\tИстория педагогики и об азования\t29.12.2026\t10:00\t123\tВалиахметова НОР."
         },
         {
-          "id": "43a77e76b4efff2f",
-          "kind": "credit",
+          "id": "a00ffa93aaa6f8a5",
+          "kind": "diff_credit",
           "date": "2026-12-29",
           "dateLabel": "29.12.2026",
           "time": "11:00",
@@ -4649,8 +5485,8 @@
       "major": "",
       "events": [
         {
-          "id": "de622412190270c8",
-          "kind": "credit",
+          "id": "6df36cb6a2ef6a2b",
+          "kind": "diff_credit",
           "date": "2026-12-24",
           "dateLabel": "24.12.2026",
           "time": "08:30",
@@ -4683,23 +5519,6 @@
           "rawText": "1\tОсновы правоведенияи п отиводействия ко пции\t24.12.2026\t12:10\t\tСабирова Л.Л."
         },
         {
-          "id": "9ae7f731f3df8432",
-          "kind": "credit",
-          "date": "2026-12-25",
-          "dateLabel": "25.12.2026",
-          "time": "13:50",
-          "timeStart": "13:50",
-          "timeEnd": "",
-          "subject": "Основы правоведения и п отиводействия ко пции",
-          "teacher": "Сабирова Л.Л",
-          "room": "334",
-          "building": "",
-          "isDistance": false,
-          "subgroup": null,
-          "isElective": false,
-          "rawText": "1\tОсновы правоведения и п отиводействия ко пции\t25.12.2026\t13:50\t334\tСабирова Л.Л"
-        },
-        {
           "id": "009401e5ef2abe36",
           "kind": "credit",
           "date": "2026-12-25",
@@ -4717,8 +5536,8 @@
           "rawText": "4\tНейминг в рекламе и поликодовые медиа тексты\t25.12.2026\t15:50\tЗ34\tМустакова Т.П."
         },
         {
-          "id": "e7c09df3fa1fb7bc",
-          "kind": "credit",
+          "id": "166d7477a16ffdf0",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "10:10",
@@ -4734,8 +5553,8 @@
           "rawText": "1\tПрофессионально-творческая п актика\t26.12.2026\t10:10\t210\tЗайнуллина Д.И."
         },
         {
-          "id": "4c435e6d441cb387",
-          "kind": "credit",
+          "id": "34e404e20eed2c5c",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "12:10",
@@ -4821,6 +5640,31 @@
       ]
     },
     {
+      "id": "10.2-411",
+      "group": "10.2-411",
+      "course": "3 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "602bdd7bb4f0b5c9",
+          "kind": "credit",
+          "date": "2026-12-25",
+          "dateLabel": "25.12.2026",
+          "time": "13:50",
+          "timeStart": "13:50",
+          "timeEnd": "",
+          "subject": "Основы правоведения и п отиводействия ко пции",
+          "teacher": "Сабирова Л.Л",
+          "room": "334",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tОсновы правоведения и п отиводействия ко пции\t25.12.2026\t13:50\t334\tСабирова Л.Л"
+        }
+      ]
+    },
+    {
       "id": "10.2-412",
       "group": "10.2-412",
       "course": "3 курс",
@@ -4844,8 +5688,8 @@
           "rawText": "5\tОсновырежиссурыи актерского масте ства\t24.12.2026\t08:30\t346\tДыганова Е.А."
         },
         {
-          "id": "89fe197712a76eef",
-          "kind": "credit",
+          "id": "0a3d02a4b071cfd3",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "13:00",
@@ -4878,8 +5722,8 @@
           "rawText": "2\tЭлективные курсы по физической культуре и спорту\t28.12.2026\t10:10\tс/к 416 а д.\tШалавина АОС."
         },
         {
-          "id": "90d98ed64d119ce8",
-          "kind": "credit",
+          "id": "4e27aa000418a312",
+          "kind": "diff_credit",
           "date": "2026-12-28",
           "dateLabel": "28.12.2026",
           "time": "13:00",
@@ -5081,8 +5925,8 @@
           "rawText": "1\tОсновы правоведения и п отиводействия ко пции\t26.12.2026\t10:10\t334\tСабирова Л.Л."
         },
         {
-          "id": "caaf9c4d232da9c7",
-          "kind": "credit",
+          "id": "2d573fe13e5e79f5",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "10:10",
@@ -5132,8 +5976,8 @@
           "rawText": "2\tЭлективныекурсы по физической к льт е и спо т\t28.12.2026\t10:10\tс/к «Москва>>\tШалавинаАОС."
         },
         {
-          "id": "6ad643235ec19617",
-          "kind": "credit",
+          "id": "c9a0de423ec6aeab",
+          "kind": "diff_credit",
           "date": "2026-12-29",
           "dateLabel": "29.12.2026",
           "time": "10:10",
@@ -5157,8 +6001,8 @@
       "major": "",
       "events": [
         {
-          "id": "bf30d66bc1974960",
-          "kind": "credit",
+          "id": "8887838df304ac24",
+          "kind": "diff_credit",
           "date": "2026-12-25",
           "dateLabel": "25.12.2026",
           "time": "08:30",
@@ -5174,8 +6018,8 @@
           "rawText": "2\tКопирайтинг и спичрайтинг\t25.12.2026\t08:30\tЗ34\tБакиров Р.А."
         },
         {
-          "id": "91202d2974786525",
-          "kind": "credit",
+          "id": "db37dd418056be8e",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "10:10",
@@ -5191,8 +6035,8 @@
           "rawText": "З\tСкульптура и пластическое модели ование\t26.12.2026\t10:10\t171\tВалиуллин ФОР."
         },
         {
-          "id": "8546cf16d5e946f8",
-          "kind": "credit",
+          "id": "a655ddf358ed5db9",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "12:10",
@@ -5225,23 +6069,6 @@
           "rawText": "2\tЭлективныекурсы по физической к льт е и спо т\t28.12.2026\t10:10\tс/к\tШалавинаА.С"
         },
         {
-          "id": "a48877e705b9426a",
-          "kind": "credit",
-          "date": "2026-12-29",
-          "dateLabel": "29.12.2026",
-          "time": "10:10",
-          "timeStart": "10:10",
-          "timeEnd": "",
-          "subject": "Курсовая работа по направлению",
-          "teacher": "Каркина С.В.",
-          "room": "346",
-          "building": "",
-          "isDistance": false,
-          "subgroup": null,
-          "isElective": false,
-          "rawText": "4\tКурсовая работа по направлению\t29.12.2026\t10:10\t346\tКаркина С.В."
-        },
-        {
           "id": "41cee23c91e54a83",
           "kind": "credit",
           "date": "2026-12-29",
@@ -5257,6 +6084,23 @@
           "subgroup": null,
           "isElective": false,
           "rawText": "1\tОсновыправоведения и п отиводействия ко пции\t29.12.2026\t10:10\t334\tСабирова ЛОЛ."
+        },
+        {
+          "id": "95f04527c33211a4",
+          "kind": "diff_credit",
+          "date": "2026-12-29",
+          "dateLabel": "29.12.2026",
+          "time": "10:10",
+          "timeStart": "10:10",
+          "timeEnd": "",
+          "subject": "Курсовая работа по направлению",
+          "teacher": "Каркина С.В.",
+          "room": "346",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "4\tКурсовая работа по направлению\t29.12.2026\t10:10\t346\tКаркина С.В."
         }
       ]
     },
@@ -5284,8 +6128,8 @@
           "rawText": "1\tОсновы правоведения и п отиводействия ко пции\t26.12.2026\t12:10\tЗ34\tСабирова Л.Л."
         },
         {
-          "id": "de80c43d3ecbfed0",
-          "kind": "credit",
+          "id": "3f63986a3ca63d0e",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "15:50",
@@ -5318,8 +6162,8 @@
           "rawText": "2\tЭлективныекурсы по физической к льт е и спо т\t28.12.2026\t10:10\tс/к\tШалавина АОС."
         },
         {
-          "id": "96c7acd5027a33f0",
-          "kind": "credit",
+          "id": "bd1a88c9ebfef3e5",
+          "kind": "diff_credit",
           "date": "2026-12-28",
           "dateLabel": "28.12.2026",
           "time": "13:50",
@@ -5335,8 +6179,8 @@
           "rawText": "З\tСкульптура и пластическое модели ование\t28.12.2026\t13:50\t171\tВалиуллин ФОР."
         },
         {
-          "id": "3031b528a5b7d0cf",
-          "kind": "credit",
+          "id": "cd878e10dc30e9c4",
+          "kind": "diff_credit",
           "date": "2026-12-29",
           "dateLabel": "29.12.2026",
           "time": "08:30",
@@ -5352,8 +6196,8 @@
           "rawText": "2\tКопирайтинг и спичрайтинг\t29.12.2026\t08:30\t474\tБакиров Р.А."
         },
         {
-          "id": "8233f8cb6e5a78fe",
-          "kind": "credit",
+          "id": "d072064e1ffb32e0",
+          "kind": "diff_credit",
           "date": "2026-12-29",
           "dateLabel": "29.12.2026",
           "time": "10:10",
@@ -5411,8 +6255,8 @@
           "rawText": "6\tСоциокультурные ценности в об азовании\t25.12.2026\t12:00\t171\tБаклашова Т.А."
         },
         {
-          "id": "2f0e3a890db520fe",
-          "kind": "credit",
+          "id": "84822c14e8144471",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "10:00",
@@ -5572,8 +6416,8 @@
           "rawText": "5\tКоррекционная психология и педагогика\t24.12,2026\t13:50\tМежлаука, 1, 402 а д.\tЕгорова З.Р."
         },
         {
-          "id": "b2a29d50e73c4597",
-          "kind": "credit",
+          "id": "47a3644bb151fba9",
+          "kind": "diff_credit",
           "date": "2026-12-25",
           "dateLabel": "25.12.2026",
           "time": "15:50",
@@ -5589,8 +6433,8 @@
           "rawText": "\tПрактикум по культуреречевого общения на английском языке\t25.12.2026\t15:50\t334\tПименова Т.С."
         },
         {
-          "id": "8fa3a1c05b3ea4de",
-          "kind": "credit",
+          "id": "1b3f67d20b1d871f",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "08:30",
@@ -5716,8 +6560,8 @@
           "rawText": "5\tКоррекционная психология и педагогика\t25.12.2026\t13:50\tМежпаука, 1, 402 ауд.\tЕгорова З.Р."
         },
         {
-          "id": "4e9d42f693faba5f",
-          "kind": "credit",
+          "id": "831e049d28843d90",
+          "kind": "diff_credit",
           "date": "2026-12-25",
           "dateLabel": "25.12.2026",
           "time": "17:30",
@@ -5733,8 +6577,8 @@
           "rawText": "\tПрактикум по культуреречевого общения на английском языке\t25.12.2026\t17:30\tЗ34\tГабитовА.И."
         },
         {
-          "id": "e6a979f0baf8d81d",
-          "kind": "credit",
+          "id": "7de8583e501b3aa4",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "08:30",
@@ -5750,8 +6594,8 @@
           "rawText": "2\tПрактика по профилю (в области сского языка\t26.12.2026\t08:30\t261\tБолгарова РОМ."
         },
         {
-          "id": "e7bc6cb81e118427",
-          "kind": "credit",
+          "id": "b713a9ab67a9bc97",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "12:10",
@@ -5911,8 +6755,8 @@
           "rawText": "7\tТеоретические основы компьюте ного модели ования\t26.12.2026\t08:30\t334\tДанилов А.В."
         },
         {
-          "id": "02e83dcab423d293",
-          "kind": "credit",
+          "id": "a33dae3ab0a091ad",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "10:00",
@@ -5928,8 +6772,8 @@
           "rawText": "1\tНаучно-исследовательская (получение работа первичных навыков научно- исследовательской аботы)\t26.12.2026\t10:00\t331\tСалехова Л.Л."
         },
         {
-          "id": "75f8226576a1b081",
-          "kind": "credit",
+          "id": "7f6b2ae823c5f188",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "10:00",
@@ -6224,8 +7068,8 @@
           "rawText": "4\tТатарский язык в профессиональной коммуникации\t25.12.2026\t08:30\t106\tЗамалетдинова Г.Ф."
         },
         {
-          "id": "6551b99b7bfea576",
-          "kind": "credit",
+          "id": "e97fadebba3ee91d",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "09:00",
@@ -6317,8 +7161,8 @@
           "rawText": "4\tТатарский язык в профессиональной коммуникации\t24.12.2026\t08:30\t334 224 230\tНурмухаметова Р.С., СалаховаР.Р. , Мугтасимова Г.Р., Денмухаметова Э.Н., Наби ллина ГОА."
         },
         {
-          "id": "179d57c2bf4807e0",
-          "kind": "credit",
+          "id": "8db2916e2ca23ee2",
+          "kind": "diff_credit",
           "date": "2026-12-25",
           "dateLabel": "25.12.2026",
           "time": "09:00",
@@ -6351,8 +7195,8 @@
           "rawText": "З\tЭлективныекурсы по физической культуреи спорту\t26.12.2026\t10:10\t<<Москва» 416 а д.\tШалавина АОС."
         },
         {
-          "id": "a790d2cda2b4daae",
-          "kind": "credit",
+          "id": "edca67515bbda0e3",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "15:00",
@@ -6385,8 +7229,8 @@
           "rawText": "2\tВозрастная психология\t28.12.2026\t10:10\t334\tШакирова ГО."
         },
         {
-          "id": "69d373d0f5fa40f6",
-          "kind": "credit",
+          "id": "11163d0566a50a31",
+          "kind": "diff_credit",
           "date": "2026-12-29",
           "dateLabel": "29.12.2026",
           "time": "12:10",
@@ -6461,8 +7305,8 @@
           "rawText": "2\tВозрастная психология\t25.12.2026\t12:10\t334\tШакирова Г.Ф."
         },
         {
-          "id": "468853482ed80045",
-          "kind": "credit",
+          "id": "53ed71975eb61835",
+          "kind": "diff_credit",
           "date": "2026-12-25",
           "dateLabel": "25.12.2026",
           "time": "13:30",
@@ -6495,8 +7339,8 @@
           "rawText": "4\tЭлективныекурсы по физической культуреи спорту\t26.12.2026\t10:10\tс/к 416 а до\tШалавинаАОС."
         },
         {
-          "id": "d625b7a103eadc91",
-          "kind": "credit",
+          "id": "f8f1ba3166dad787",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "17:00",
@@ -6563,8 +7407,8 @@
           "rawText": "6\tФТДN. 06 Детское музыкальное тво чество\t29, 12.2026\t12:00\t467\tКаркдна СОВ."
         },
         {
-          "id": "df3de784efac844a",
-          "kind": "credit",
+          "id": "e754298548b23c1e",
+          "kind": "diff_credit",
           "date": "2026-12-29",
           "dateLabel": "29.12.2026",
           "time": "14:00",
@@ -6690,8 +7534,8 @@
           "rawText": "З\tНаучные и методологические аспекты подготовки магистерской диссе тации\t28.12.2026\t17:30\t107\tДенмухаметова Э.Н."
         },
         {
-          "id": "b413eb49a8cf22a1",
-          "kind": "credit",
+          "id": "648862484a03d9c9",
+          "kind": "diff_credit",
           "date": "2026-12-29",
           "dateLabel": "29.12.2026",
           "time": "12:10",
@@ -6859,8 +7703,8 @@
           "rawText": "6\tДВ,05.02 Разработка инновационных учебно- методических комплексов\t24.12.2026\t18:00\t464\tКаркина СВ."
         },
         {
-          "id": "24aa600a3b0565e0",
-          "kind": "credit",
+          "id": "1cdb7b793f34fc92",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "12:10",
@@ -7096,8 +7940,8 @@
           "rawText": "6.\tОрганизация и управлениебренд комм никациями\t24.12.2026\t15:50\t224\tТалиповаГ.М."
         },
         {
-          "id": "01760e67c7129d1c",
-          "kind": "credit",
+          "id": "a3863d0335369e03",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "08:30",
@@ -7130,8 +7974,8 @@
           "rawText": "5\tЭлективныекурсы по физической культуреи спорту\t26.12.2026\t10:10\tс/к «Москва» 416 а д.\tШалавина АОС."
         },
         {
-          "id": "9b2a3ddeab7c0589",
-          "kind": "credit",
+          "id": "bd567fbd50e31269",
+          "kind": "diff_credit",
           "date": "2026-12-28",
           "dateLabel": "28.12.2026",
           "time": "12:10",
@@ -7164,23 +8008,6 @@
           "rawText": "2\tБезопасность жизнедеятельности\t28, 12.2026\t13:50\t122\tДикопольская Н.Б."
         },
         {
-          "id": "1389a67a2a9ab048",
-          "kind": "credit",
-          "date": "2026-12-29",
-          "dateLabel": "29.12.2026",
-          "time": "12:10",
-          "timeStart": "12:10",
-          "timeEnd": "",
-          "subject": "Основыграфического искусства",
-          "teacher": "АтнюхинаГ.П.",
-          "room": "445",
-          "building": "",
-          "isDistance": false,
-          "subgroup": null,
-          "isElective": false,
-          "rawText": "2\tОсновыграфического искусства\t29.12.2026\t12:10\t445\tАтнюхинаГ.П."
-        },
-        {
           "id": "0fc3b38b635257d8",
           "kind": "credit",
           "date": "2026-12-29",
@@ -7196,6 +8023,23 @@
           "subgroup": null,
           "isElective": false,
           "rawText": "1\tФилософия\t29.12.2026\t12:10\t262\tСмирнов НА."
+        },
+        {
+          "id": "c132d295e59b6f74",
+          "kind": "diff_credit",
+          "date": "2026-12-29",
+          "dateLabel": "29.12.2026",
+          "time": "12:10",
+          "timeStart": "12:10",
+          "timeEnd": "",
+          "subject": "Основыграфического искусства",
+          "teacher": "АтнюхинаГ.П.",
+          "room": "445",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "2\tОсновыграфического искусства\t29.12.2026\t12:10\t445\tАтнюхинаГ.П."
         },
         {
           "id": "553b0262bac7d591",
@@ -7291,8 +8135,8 @@
           "rawText": "З\tРусский язык и культураречи\t25.12.2026\t10:10\t334\tФайзуллина ЭВФ."
         },
         {
-          "id": "7f258be2a03bf42b",
-          "kind": "credit",
+          "id": "813ff9ba00a99c43",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "08:30",
@@ -7325,8 +8169,8 @@
           "rawText": "5\tЭлективные курсыпо физической культуреи спорту\t26.12.2026\t10:10\tс/к 416 а д.\tШалавина АОС."
         },
         {
-          "id": "1086e31d0321c606",
-          "kind": "credit",
+          "id": "b99bcf4d9e8d14b5",
+          "kind": "diff_credit",
           "date": "2026-12-28",
           "dateLabel": "28.12.2026",
           "time": "08:30",
@@ -7359,23 +8203,6 @@
           "rawText": "2\tБезопасность жизнедеятельности\t28.12.2026\t10:10\t122\tДикопольская Н.Б."
         },
         {
-          "id": "d527bbf429bdf540",
-          "kind": "credit",
-          "date": "2026-12-29",
-          "dateLabel": "29.12.2026",
-          "time": "10:10",
-          "timeStart": "10:10",
-          "timeEnd": "",
-          "subject": "Основы графического искусства",
-          "teacher": "Атнюхина Г.П.",
-          "room": "445",
-          "building": "",
-          "isDistance": false,
-          "subgroup": null,
-          "isElective": false,
-          "rawText": "2\tОсновы графического искусства\t29.12.2026\t10:10\t445\tАтнюхина Г.П."
-        },
-        {
           "id": "12fb852fdcf2286d",
           "kind": "credit",
           "date": "2026-12-29",
@@ -7391,6 +8218,23 @@
           "subgroup": null,
           "isElective": false,
           "rawText": "1\tФилософия\t29.12.2026\t10:10\t262\tСмирнов Н.А."
+        },
+        {
+          "id": "b8734202b8d58569",
+          "kind": "diff_credit",
+          "date": "2026-12-29",
+          "dateLabel": "29.12.2026",
+          "time": "10:10",
+          "timeStart": "10:10",
+          "timeEnd": "",
+          "subject": "Основы графического искусства",
+          "teacher": "Атнюхина Г.П.",
+          "room": "445",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "2\tОсновы графического искусства\t29.12.2026\t10:10\t445\tАтнюхина Г.П."
         }
       ]
     },
@@ -7604,8 +8448,8 @@
           "rawText": "3\tЭлективныекурсы по физической культуреи спорту\t26.12.2026\t10:10\tс/к 416 а д.\tШалавинаАС."
         },
         {
-          "id": "a6294ce02331c3d3",
-          "kind": "credit",
+          "id": "2e83a3de48799c33",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "14:00",
@@ -7621,8 +8465,8 @@
           "rawText": "1\tПедагогическая (воспитательная) п актика\t26.12.2026\t14:00\t262\tВалиахметоваНОР."
         },
         {
-          "id": "45040a17e8eab694",
-          "kind": "credit",
+          "id": "340b5508770b6cc5",
+          "kind": "diff_credit",
           "date": "2026-12-28",
           "dateLabel": "28.12.2026",
           "time": "12:00",
@@ -7638,8 +8482,8 @@
           "rawText": "З\tПрактический курсанглийского языка\t28.12.2026\t12:00\t263\tАбдрафикова АФР., ГимадиеваЭОН."
         },
         {
-          "id": "ad567b8e62da3592",
-          "kind": "credit",
+          "id": "ded87fdbd4dbb632",
+          "kind": "diff_credit",
           "date": "2026-12-28",
           "dateLabel": "28.12.2026",
           "time": "16:30",
@@ -7655,8 +8499,8 @@
           "rawText": "2\tПрактический курсрусского языка\t28.12.2026\t16:30\t114\tСапарова МОР."
         },
         {
-          "id": "1233dcdaf235eb5b",
-          "kind": "credit",
+          "id": "7cac786c9c9fdd89",
+          "kind": "diff_credit",
           "date": "2026-12-29",
           "dateLabel": "29.12.2026",
           "time": "08:30",
@@ -7773,8 +8617,8 @@
           "rawText": "2\tВозрастная психология\t24.12.2026\t12:10\t109\tШакирова Г.Ф."
         },
         {
-          "id": "314b1ca1b3259640",
-          "kind": "credit",
+          "id": "0231fa3dd8f61d0a",
+          "kind": "diff_credit",
           "date": "2026-12-25",
           "dateLabel": "25.12.2026",
           "time": "08:30",
@@ -7824,8 +8668,8 @@
           "rawText": "3\tЭлективныекуэсы по физической культуреи спорту\t26.12.2026\t10:10\tс/к <<Москва>> 416 а д.\tШалавинаАОС."
         },
         {
-          "id": "3397d69731bb4d5d",
-          "kind": "credit",
+          "id": "22b5ad9fe656429f",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "16:00",
@@ -7968,8 +8812,8 @@
           "rawText": "З\tЭлективныекурсы по физической культуреи спорту\t26.12.2026\t10:10\tс/к 416 а д.\tШалавина АОС."
         },
         {
-          "id": "ec86508fea437389",
-          "kind": "credit",
+          "id": "0f841202f10fba1f",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "16:00",
@@ -8010,8 +8854,8 @@
           "rawText": "1\tИстория России\t24.12.2026\t08:30\t107\tСаматоваЧОХ."
         },
         {
-          "id": "b7003fa057a3eb9f",
-          "kind": "credit",
+          "id": "fa371d25f86992c2",
+          "kind": "diff_credit",
           "date": "2026-12-25",
           "dateLabel": "25.12.2026",
           "time": "08:30",
@@ -8120,8 +8964,8 @@
           "rawText": "5\tИстория России\t24.12.2026\t17:30\t106\tСаматоваЧОХ."
         },
         {
-          "id": "ce27c5dfdc5755c2",
-          "kind": "credit",
+          "id": "0f4ba415f05365a0",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "10:10",
@@ -8137,8 +8981,8 @@
           "rawText": "2\tПрактика по профилю подготовки (в областианглийского языка)\t26.12.2026\t10:10\t103\tШаяхметоваЛОХ „ Безуглова ОА."
         },
         {
-          "id": "f36f810cfdd296e7",
-          "kind": "credit",
+          "id": "0e562718d9da1ef5",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "12:10",
@@ -8241,6 +9085,133 @@
       ]
     },
     {
+      "id": "10.2-603",
+      "group": "10.2-603",
+      "course": "1 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "1669e3ba3325f7a7",
+          "kind": "credit",
+          "date": "2026-12-25",
+          "dateLabel": "25.12.2026",
+          "time": "13:50",
+          "timeStart": "13:50",
+          "timeEnd": "",
+          "subject": "Всзрастная анатомия и физиология",
+          "teacher": "Билалова Г.А.",
+          "room": "256",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "2\tВсзрастная анатомия и физиология\t25.12.2026\t13:50\t256\tБилалова Г.А."
+        },
+        {
+          "id": "7e127165c222492d",
+          "kind": "diff_credit",
+          "date": "2026-12-26",
+          "dateLabel": "26.12.2026",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Основы российской гос да ственности",
+          "teacher": "Маслов Е.С.",
+          "room": "476",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "З\tОсновы российской гос да ственности\t26.12.2026\t10:00\t476\tМаслов Е.С."
+        },
+        {
+          "id": "3ed80a7db733ca89",
+          "kind": "credit",
+          "date": "2026-12-26",
+          "dateLabel": "26.12.2026",
+          "time": "12:10",
+          "timeStart": "12:10",
+          "timeEnd": "",
+          "subject": "Общиеосновы педагогики",
+          "teacher": "Фахрутдинова РВА.",
+          "room": "429",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "4\tОбщиеосновы педагогики\t26.12.2026\t12:10\t429\tФахрутдинова РВА."
+        },
+        {
+          "id": "35bd33f044d76230",
+          "kind": "credit",
+          "date": "2026-12-28",
+          "dateLabel": "28.12.2026",
+          "time": "10:10",
+          "timeStart": "10:10",
+          "timeEnd": "",
+          "subject": "Физическая культура и спорт",
+          "teacher": "Шалавина АОС.",
+          "room": "",
+          "building": "с/к 416 а д",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "З\tФизическая культура и спорт\t28.12.2026\t10:10\tс/к 416 а д.\tШалавина АОС."
+        },
+        {
+          "id": "969a48e34f45f4df",
+          "kind": "credit",
+          "date": "2026-12-28",
+          "dateLabel": "28.12.2026",
+          "time": "13:50",
+          "timeStart": "13:50",
+          "timeEnd": "",
+          "subject": "История России",
+          "teacher": "Саматова ЧОХ.",
+          "room": "445",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tИстория России\t28.12.2026\t13:50\t445\tСаматова ЧОХ."
+        },
+        {
+          "id": "488ccaafa7ed26eb",
+          "kind": "diff_credit",
+          "date": "2026-12-29",
+          "dateLabel": "29.12.2026",
+          "time": "10:10",
+          "timeStart": "10:10",
+          "timeEnd": "",
+          "subject": "Перспектива",
+          "teacher": "Низамутдинова З.Ф.",
+          "room": "171",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tПерспектива\t29.12.2026\t10:10\t171\tНизамутдинова З.Ф."
+        },
+        {
+          "id": "6ead14b1da405ba0",
+          "kind": "diff_credit",
+          "date": "2026-12-29",
+          "dateLabel": "29.12.2026",
+          "time": "15:50",
+          "timeStart": "15:50",
+          "timeEnd": "",
+          "subject": "ФТД Практикум по культуре речевогообщения на английском языке",
+          "teacher": "Шайхутдинова А.Р.",
+          "room": "171",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "2\tФТД Практикум по культуре речевогообщения на английском языке\t29.12.2026\t15:50\t171\tШайхутдинова А.Р."
+        }
+      ]
+    },
+    {
       "id": "10.2-604",
       "group": "10.2-604",
       "course": "1 курс",
@@ -8332,8 +9303,8 @@
           "rawText": "4\tФизическая культура и спорт\t28.12.2026\t10:10\tс/к <<Москва>> 416 а д.\tШалавина АОС."
         },
         {
-          "id": "287224c5b3f9b838",
-          "kind": "credit",
+          "id": "47f3897f3f3ec859",
+          "kind": "diff_credit",
           "date": "2026-12-28",
           "dateLabel": "28.12.2026",
           "time": "12:10",
@@ -8366,8 +9337,8 @@
           "rawText": "2\tИностранный язык\t29.12.2026\t08:30\t239\tМухарлямова Л.Р., Едиханова А.Р„ ЗамалиеваА.И., Шаяхметова ЛОХ."
         },
         {
-          "id": "0a998519ee5defec",
-          "kind": "credit",
+          "id": "7037473a8f3c595a",
+          "kind": "diff_credit",
           "date": "2026-12-30",
           "dateLabel": "30.12.2026",
           "time": "10:10",
@@ -8450,8 +9421,8 @@
           "rawText": "5\tФТД.Т\\Ј.О 1.04 Академическая коммуникация\t24.12.2026\t17:30\t103\tАшрапова АХ,"
         },
         {
-          "id": "71f320fd9c32926e",
-          "kind": "credit",
+          "id": "60f2ebccf274770b",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "12:10",
@@ -8670,8 +9641,8 @@
           "rawText": "1\tЦифровые технологии в об азовании\t25.12.2026\t15:50\t326\tЛукоянова М.А."
         },
         {
-          "id": "b7678ba6702d22eb",
-          "kind": "credit",
+          "id": "44432aa5f499ad80",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "12:00",
@@ -8763,8 +9734,8 @@
           "rawText": "1\tИстория России\t24.12.2026\t12:10\t429\tСаматова ЧОХ."
         },
         {
-          "id": "b66aca1f595066e3",
-          "kind": "credit",
+          "id": "c70be081577f7f33",
+          "kind": "diff_credit",
           "date": "2026-12-25",
           "dateLabel": "25.12.2026",
           "time": "13:50",
@@ -8780,8 +9751,8 @@
           "rawText": "2\tОсновы российской гос да ственности\t25.12.2026\t13:50\t248(5)\tМаслов Е.С."
         },
         {
-          "id": "4d38c9579f6a5c67",
-          "kind": "credit",
+          "id": "01d78bdf81853778",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "10:10",
@@ -8949,8 +9920,8 @@
           "rawText": "7\tФТДN 06 Практикум по культуре речевого общения на английском языке\t25.12.2026\t13:50\tЗ34\tАбдрафикова А.Р., ГабитоваЛОХ."
         },
         {
-          "id": "6bcc5462ea5c6877",
-          "kind": "credit",
+          "id": "2cb5156a9a399c52",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "15:30",
@@ -9017,8 +9988,8 @@
           "rawText": "5\tОбщиеосновы педагогики\t28.12.2026\t13:30\t123\tФахрутдинова Р,А."
         },
         {
-          "id": "9ee4d9521bf582ab",
-          "kind": "credit",
+          "id": "0e3b2a9757da208e",
+          "kind": "diff_credit",
           "date": "2026-12-29",
           "dateLabel": "29.12.2026",
           "time": "08:30",
@@ -9110,8 +10081,8 @@
           "rawText": "4\tОбщиеосновы педагогики\t24.12.2026\t13:50\t334\tФахрутдинова Р.А."
         },
         {
-          "id": "3de443de50cfde54",
-          "kind": "credit",
+          "id": "05804ba620b12781",
+          "kind": "diff_credit",
           "date": "2026-12-24",
           "dateLabel": "24.12.2026",
           "time": "17:30",
@@ -9304,8 +10275,8 @@
       "major": "",
       "events": [
         {
-          "id": "7153c8edb07edfcb",
-          "kind": "credit",
+          "id": "87d829fd07835922",
+          "kind": "diff_credit",
           "date": "2026-12-07",
           "dateLabel": "07.12.2026",
           "time": "10:00",
@@ -9406,8 +10377,8 @@
           "rawText": "5\tЦифровые образовательные инструменты при об тении знглИйско язык\t350\tГарифуллин А.Ф.\t29.12.2026\t8:30"
         },
         {
-          "id": "7ad273812f2160a0",
-          "kind": "credit",
+          "id": "1a7ebe4065d764c2",
+          "kind": "diff_credit",
           "date": "2026-12-29",
           "dateLabel": "29.12.2026",
           "time": "15:50",
@@ -9448,8 +10419,8 @@
       "major": "",
       "events": [
         {
-          "id": "c2d412900089d057",
-          "kind": "credit",
+          "id": "88248442a329205a",
+          "kind": "diff_credit",
           "date": "2026-12-07",
           "dateLabel": "07.12.2026",
           "time": "10:00",
@@ -9575,8 +10546,8 @@
       "major": "",
       "events": [
         {
-          "id": "323052051c3857ac",
-          "kind": "credit",
+          "id": "061a735f8a4a0de9",
+          "kind": "diff_credit",
           "date": "2026-12-07",
           "dateLabel": "07.12.2026",
           "time": "10:00",
@@ -9626,8 +10597,8 @@
           "rawText": "4\tЗнаковые имена русской литературы\t216\tКотомцевД.О.\t28.12.2026\t"
         },
         {
-          "id": "dc7abbaa4564ad3f",
-          "kind": "credit",
+          "id": "4a45d3de78f16717",
+          "kind": "diff_credit",
           "date": "2026-12-28",
           "dateLabel": "28.12.2026",
           "time": "10:10",
@@ -9719,8 +10690,8 @@
       "major": "",
       "events": [
         {
-          "id": "9ada0efb4f8ed792",
-          "kind": "credit",
+          "id": "0f043c4b696a1d37",
+          "kind": "diff_credit",
           "date": "2026-12-07",
           "dateLabel": "07.12.2026",
           "time": "10:00",
@@ -9770,8 +10741,8 @@
           "rawText": "6\tОрганизация внеклассной работы по английскому язы\t349\tХакимуллинаД.Ф.\t28.12.2026\t8:30"
         },
         {
-          "id": "85fb76f55804b894",
-          "kind": "credit",
+          "id": "386a35e1d7770236",
+          "kind": "diff_credit",
           "date": "2026-12-28",
           "dateLabel": "28.12.2026",
           "time": "12:10",
@@ -9863,8 +10834,8 @@
       "major": "",
       "events": [
         {
-          "id": "410db0c1bc14ff2e",
-          "kind": "credit",
+          "id": "d6e1701bc7fc13a4",
+          "kind": "diff_credit",
           "date": "2026-12-07",
           "dateLabel": "07.12.2026",
           "time": "13:30",
@@ -9956,8 +10927,8 @@
       "major": "",
       "events": [
         {
-          "id": "4573f56e69b2b579",
-          "kind": "credit",
+          "id": "12628384b760ec99",
+          "kind": "diff_credit",
           "date": "2026-12-07",
           "dateLabel": "07.12.2026",
           "time": "10:00",
@@ -10039,6 +11010,116 @@
           "subgroup": null,
           "isElective": false,
           "rawText": "4\tОрганизация внеклассной работы по литературе\t216\tГалимуллина А. Ф.\t29.12.2026\t15:50"
+        }
+      ]
+    },
+    {
+      "id": "10.3-271",
+      "group": "10.3-271",
+      "course": "5 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "24f1103a6d653982",
+          "kind": "diff_credit",
+          "date": "2026-12-07",
+          "dateLabel": "07.12.2026",
+          "time": "13:00",
+          "timeStart": "13:00",
+          "timeEnd": "",
+          "subject": "Педагогическаяпрактика по профилю 2",
+          "teacher": "Махинина Н.Г.",
+          "room": "317",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tПедагогическаяпрактика по профилю 2\t317\tМахинина Н.Г.\t07.12.2026\t13:00"
+        },
+        {
+          "id": "484bca1ecc60f2a9",
+          "kind": "credit",
+          "date": "2026-12-24",
+          "dateLabel": "24.12.2026",
+          "time": "19:10",
+          "timeStart": "19:10",
+          "timeEnd": "",
+          "subject": "Грамматическая омонимия в русском языке",
+          "teacher": "Сафонова С.С",
+          "room": "304",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "5\tГрамматическая омонимия в русском языке\t304\tСафонова С.С\t24.12.2026\t19:10"
+        },
+        {
+          "id": "0fa6a844bafe9a11",
+          "kind": "credit",
+          "date": "2026-12-28",
+          "dateLabel": "28.12.2026",
+          "time": "15:50",
+          "timeStart": "15:50",
+          "timeEnd": "",
+          "subject": "Трудныевопросы грамматики в школе и вузе",
+          "teacher": "Фахрутдинова М.Т.",
+          "room": "323",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tТрудныевопросы грамматики в школе и вузе\t323\tФахрутдинова М.Т.\t28.12.2026\t15:50"
+        },
+        {
+          "id": "ef57dfde2cabd778",
+          "kind": "credit",
+          "date": "2026-12-29",
+          "dateLabel": "29.12.2026",
+          "time": "13:50",
+          "timeStart": "13:50",
+          "timeEnd": "",
+          "subject": "Подготовкак итоговой аттестации по русскому языку в школе",
+          "teacher": "Ячина Н.П.",
+          "room": "302",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "2\tПодготовкак итоговой аттестации по русскому языку в школе\t302\tЯчина Н.П.\t29.12.2026\t13.50"
+        },
+        {
+          "id": "cd04908e4b5681f3",
+          "kind": "credit",
+          "date": "2026-12-30",
+          "dateLabel": "30.12.2026",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "ДВ Комментированное чтение",
+          "teacher": "КотомцевД.О.",
+          "room": "323",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "З\tДВ Комментированное чтение\t323\tКотомцевД.О.\t30.12.2026\t10.00"
+        },
+        {
+          "id": "fb04385d864aa0da",
+          "kind": "credit",
+          "date": "2026-12-30",
+          "dateLabel": "30.12.2026",
+          "time": "12:00",
+          "timeStart": "12:00",
+          "timeEnd": "",
+          "subject": "Подготовкак итоговой аттестации по литературе в школе",
+          "teacher": "Насрутдинова Л. Х.",
+          "room": "323",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "4\tПодготовкак итоговой аттестации по литературе в школе\t323\tНасрутдинова Л. Х.\t30.12.2026\t12:00"
         }
       ]
     },
@@ -10125,40 +11206,6 @@
       "major": "",
       "events": [
         {
-          "id": "f3451ef209eaf18b",
-          "kind": "credit",
-          "date": "2026-12-23",
-          "dateLabel": "23.12.2026",
-          "time": "10:10",
-          "timeStart": "10:10",
-          "timeEnd": "",
-          "subject": "Филологический анализ текста",
-          "teacher": "Колосова Е.И.",
-          "room": "308",
-          "building": "",
-          "isDistance": false,
-          "subgroup": null,
-          "isElective": false,
-          "rawText": "1\tФилологический анализ текста\t308\tКолосова Е.И.\t23.12.2026\t10:10"
-        },
-        {
-          "id": "5c620cc0ac159470",
-          "kind": "credit",
-          "date": "2026-12-23",
-          "dateLabel": "23.12.2026",
-          "time": "13:50",
-          "timeStart": "13:50",
-          "timeEnd": "",
-          "subject": "Современные направления в лингвистике",
-          "teacher": "Хайрутдинова А.М.",
-          "room": "348",
-          "building": "",
-          "isDistance": false,
-          "subgroup": null,
-          "isElective": false,
-          "rawText": "4\tСовременные направления в лингвистике\t348\tХайрутдинова А.М.\t23.12.2026\t13.50"
-        },
-        {
           "id": "f371407b9938c13d",
           "kind": "credit",
           "date": "2026-12-25",
@@ -10193,8 +11240,8 @@
           "rawText": "6\tДВ Язык средств массовой информации английский язык\t314\tАлексеева Л.И.\t25.12.2026\t15:50"
         },
         {
-          "id": "25af310d30b99ef6",
-          "kind": "credit",
+          "id": "2188c15cad616d1d",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "12:10",
@@ -10208,6 +11255,40 @@
           "subgroup": null,
           "isElective": false,
           "rawText": "1\tПедагогическаяпрактика\t312\tЗакировР.Д.\t26.12.2026\t12:10"
+        },
+        {
+          "id": "faa07fd7a49bc9e7",
+          "kind": "credit",
+          "date": "2026-12-28",
+          "dateLabel": "28.12.2026",
+          "time": "10:10",
+          "timeStart": "10:10",
+          "timeEnd": "",
+          "subject": "Филологический анализ текста",
+          "teacher": "Колосова Е.И.",
+          "room": "308",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tФилологический анализ текста\t308\tКолосова Е.И.\t28.12.2026\t10:10"
+        },
+        {
+          "id": "443186261e7e645e",
+          "kind": "credit",
+          "date": "2026-12-28",
+          "dateLabel": "28.12.2026",
+          "time": "13:50",
+          "timeStart": "13:50",
+          "timeEnd": "",
+          "subject": "Современные направления в лингвистике",
+          "teacher": "Хайрутдинова А.М.",
+          "room": "348",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "4\tСовременные направления в лингвистике\t348\tХайрутдинова А.М.\t28.12.2026\t13.50"
         },
         {
           "id": "98fe80ef0b564a38",
@@ -10244,8 +11325,8 @@
           "rawText": "2\tПрактикум по культуре речевогообщения\t304\tЯзыкова А.Ю.\t29.12.2026\t12:10"
         },
         {
-          "id": "f3465054dc9206e4",
-          "kind": "credit",
+          "id": "70e1178cfeb87ecb",
+          "kind": "diff_credit",
           "date": "2026-12-30",
           "dateLabel": "30.12.2026",
           "time": "12:10",
@@ -10396,8 +11477,8 @@
           "rawText": "2\tПрактикум по культуре речевогообщения\t249(2)\tЯзыкова А.Ю.\t24.12.2026\t17.30"
         },
         {
-          "id": "4155bc5abae4a686",
-          "kind": "credit",
+          "id": "b8920c6c9e7dc2e7",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "10:00",
@@ -10557,8 +11638,8 @@
           "rawText": "4\tСовременные направления в лингвистике\t249(2)\tХайрутдинова А.М.\t26.12 2026\t13.50"
         },
         {
-          "id": "f4ee64bc858dfcde",
-          "kind": "credit",
+          "id": "d5759a088b5c53a5",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "19:10",
@@ -10608,8 +11689,8 @@
           "rawText": "З\tЦифровые технологии в лингвистике\t334\tХакимов Б.Э.\t28.12 2026\t13:50"
         },
         {
-          "id": "8490c07c1da8b3f5",
-          "kind": "credit",
+          "id": "1639ea21e32ed516",
+          "kind": "diff_credit",
           "date": "2026-12-29",
           "dateLabel": "29.12.2026",
           "time": "13:50",
@@ -10667,8 +11748,8 @@
       "major": "",
       "events": [
         {
-          "id": "32f33c264433af44",
-          "kind": "credit",
+          "id": "c45314df0d1f709a",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "13:30",
@@ -10946,8 +12027,8 @@
       "major": "",
       "events": [
         {
-          "id": "0722737e4fa64968",
-          "kind": "credit",
+          "id": "1748874732391f27",
+          "kind": "diff_credit",
           "date": "2026-12-07",
           "dateLabel": "07.12.2026",
           "time": "15:50",
@@ -10980,8 +12061,8 @@
           "rawText": "5\tОрганизация внеурочной деятельности по русскому языку\t249(2)\tКорнеева Т.А.\t26.12.2026\t12:10"
         },
         {
-          "id": "dff4bcde8cd26aaf",
-          "kind": "credit",
+          "id": "4d1cd3d36bd4b78b",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "15:50",
@@ -11090,8 +12171,8 @@
       "major": "",
       "events": [
         {
-          "id": "68981108cf8e79c6",
-          "kind": "credit",
+          "id": "d90e10278e4409ba",
+          "kind": "diff_credit",
           "date": "2026-12-07",
           "dateLabel": "07.12.2026",
           "time": "15:50",
@@ -11107,8 +12188,8 @@
           "rawText": "1\tПедагогическаяпрактика по профилю\t320\tЮсуповаЗ.Ф. Давлатова М.М. Карасева А.И. Фаронская С.А. Сабирова А.И. Каипова Р.Р. ГусмановаД.Ш. КазанцеваА.М. Полякова И.В. Шамс динова А. И.\t07.12.2026\t15.50"
         },
         {
-          "id": "d3b6921d69bad333",
-          "kind": "credit",
+          "id": "9c06a471eb61697d",
+          "kind": "diff_credit",
           "date": "2026-12-25",
           "dateLabel": "25.12.2026",
           "time": "17:30",
@@ -11310,8 +12391,8 @@
           "rawText": "\tИсторияанглийского языка\t301\tНурутдинова А.Р.\t26.12.2026\t10:10"
         },
         {
-          "id": "296418f04c80c5fc",
-          "kind": "credit",
+          "id": "d0ed81d942237e3c",
+          "kind": "diff_credit",
           "date": "2026-12-28",
           "dateLabel": "28.12.2026",
           "time": "10:00",
@@ -11361,8 +12442,8 @@
           "rawText": "1\tФинансово-экономический практикум\t217\tИгнатьева О.А.\t29.12.2026\t13.50"
         },
         {
-          "id": "5b9ae48505526d5f",
-          "kind": "credit",
+          "id": "d79732d74b8a4ecb",
+          "kind": "diff_credit",
           "date": "2026-12-29",
           "dateLabel": "29.12.2026",
           "time": "15:50",
@@ -11395,8 +12476,8 @@
           "rawText": "2\tИностранный язык в профессиональной коммуншсации\t301\tФархадБадур\t30.12.2026\t8:30"
         },
         {
-          "id": "ea172a1826508f30",
-          "kind": "credit",
+          "id": "b00b5de2636ec86c",
+          "kind": "diff_credit",
           "date": "2026-12-30",
           "dateLabel": "30.12.2026",
           "time": "10:10",
@@ -11414,14 +12495,158 @@
       ]
     },
     {
+      "id": "10.3-352",
+      "group": "10.3-352",
+      "course": "4 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "1ecfb893f4dfe674",
+          "kind": "credit",
+          "date": "2026-12-25",
+          "dateLabel": "25.12.2026",
+          "time": "12:10",
+          "timeStart": "12:10",
+          "timeEnd": "",
+          "subject": "История английского языка",
+          "teacher": "Нурутдинова А.Р.",
+          "room": "249(2",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "З\tИстория английского языка\t249(2)\tНурутдинова А.Р.\t25.12.2026\t12:10"
+        },
+        {
+          "id": "14c1902f4eebc13e",
+          "kind": "diff_credit",
+          "date": "2026-12-26",
+          "dateLabel": "26.12.2026",
+          "time": "17:30",
+          "timeStart": "17:30",
+          "timeEnd": "",
+          "subject": "Теория и методика обучения английскому языку",
+          "teacher": "Литвиненко Е.В.",
+          "room": "221",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "2\tТеория и методика обучения английскому языку\t221\tЛитвиненко Е.В.\t26.12.2026\t17:30"
+        },
+        {
+          "id": "ba9840b4bd9fd430",
+          "kind": "credit",
+          "date": "2026-12-28",
+          "dateLabel": "28.12.2026",
+          "time": "13:50",
+          "timeStart": "13:50",
+          "timeEnd": "",
+          "subject": "ФТД Формирование языковой личности школьника на оках сского языка",
+          "teacher": "Ижбаева Г.Р.",
+          "room": "349",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "5\tФТД Формирование языковой личности школьника на оках сского языка\t349\tИжбаева Г.Р.\t28.12.2026\t13.50"
+        },
+        {
+          "id": "02b60930b9efcbf4",
+          "kind": "credit",
+          "date": "2026-12-28",
+          "dateLabel": "28.12.2026",
+          "time": "17:30",
+          "timeStart": "17:30",
+          "timeEnd": "",
+          "subject": "Финансово-экономический практикум",
+          "teacher": "Игнатьева О.А.",
+          "room": "217",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "\tФинансово-экономический практикум\t217\tИгнатьева О.А.\t28.12.2026\t17.30"
+        },
+        {
+          "id": "65d786942d8c60ed",
+          "kind": "diff_credit",
+          "date": "2026-12-29",
+          "dateLabel": "29.12.2026",
+          "time": "15:50",
+          "timeStart": "15:50",
+          "timeEnd": "",
+          "subject": "ФТД Практикум по культуре речевогообщенияна английском языке",
+          "teacher": "ФархадБадур",
+          "room": "301",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "З\tФТД Практикум по культуре речевогообщенияна английском языке\t301\tФархадБадур\t29.12.2026\t15:50"
+        },
+        {
+          "id": "4bcddd3aed836db2",
+          "kind": "credit",
+          "date": "2026-12-29",
+          "dateLabel": "29.12.2026",
+          "time": "19:10",
+          "timeStart": "19:10",
+          "timeEnd": "",
+          "subject": "Иностранный язык в лрофессиональной коммуникации",
+          "teacher": "Антех ДжойсДедеи",
+          "room": "411",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "2\tИностранный язык в лрофессиональной коммуникации\t411\tАнтех ДжойсДедеи\t29.12.2026\t19:10"
+        },
+        {
+          "id": "1dff29fabab24c83",
+          "kind": "credit",
+          "date": "2026-12-30",
+          "dateLabel": "30.12.2026",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "ДВ Язык делового общения",
+          "teacher": "Хакимуллина Д.Ф.",
+          "room": "243/244",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "4\tДВ Язык делового общения\t243/244\tХакимуллина Д.Ф.\t30.12.2026\t9:00"
+        },
+        {
+          "id": "dfbc7339bb776af6",
+          "kind": "diff_credit",
+          "date": "2026-12-30",
+          "dateLabel": "30.12.2026",
+          "time": "10:30",
+          "timeStart": "10:30",
+          "timeEnd": "",
+          "subject": "Теорияи методика обучения русскому языку",
+          "teacher": "Нуруллина Г.М.",
+          "room": "342/343",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tТеорияи методика обучения русскому языку\t342/343\tНуруллина Г.М.\t30.12.2026\t10.30"
+        }
+      ]
+    },
+    {
       "id": "10.3-354",
       "group": "10.3-354",
       "course": "4 курс",
       "major": "",
       "events": [
         {
-          "id": "28623cf7bc9a500c",
-          "kind": "credit",
+          "id": "619b1501ebe62315",
+          "kind": "diff_credit",
           "date": "2026-12-24",
           "dateLabel": "24.12.2026",
           "time": "17:30",
@@ -11522,8 +12747,8 @@
           "rawText": "4\tДВ Язык делового общения\t301\tМубаракшина А.М\t29.12.2026\t10:10"
         },
         {
-          "id": "4b6b0e47c2b2f6d6",
-          "kind": "credit",
+          "id": "8b23fb50c4378e1b",
+          "kind": "diff_credit",
           "date": "2026-12-30",
           "dateLabel": "30.12.2026",
           "time": "08:30",
@@ -11539,8 +12764,8 @@
           "rawText": "1\tТеорияи методика обучения русскому языку\t342/343\tНуруллина Г.М.\t30.12.2026\t8:30"
         },
         {
-          "id": "ce3ef0aa466660d7",
-          "kind": "credit",
+          "id": "b5c14041f2700e54",
+          "kind": "diff_credit",
           "date": "2026-12-30",
           "dateLabel": "30.12.2026",
           "time": "12:10",
@@ -11598,8 +12823,8 @@
           "rawText": "2\tДВ Выразительное чтение // ДВ Комменти ованное чтение\t216\tКотомцевД.О.\t28.12.2026\t13.50 // 15.50"
         },
         {
-          "id": "d39b5c2c1393e3c9",
-          "kind": "credit",
+          "id": "f217be65866cf33c",
+          "kind": "diff_credit",
           "date": "2026-12-29",
           "dateLabel": "29.12.2026",
           "time": "12:10",
@@ -11708,8 +12933,8 @@
           "rawText": "5\tДВ Анализ поэтического текста в школе // ДВ Анализ драматического текста в школе\t302 350\tКотомцевД.О. // Сорокина т.в.\t29.12.2026\t13.50"
         },
         {
-          "id": "def2250cf1961d5e",
-          "kind": "credit",
+          "id": "8082fb5a615842fc",
+          "kind": "diff_credit",
           "date": "2026-12-29",
           "dateLabel": "29.12.2026",
           "time": "15:50",
@@ -11928,8 +13153,8 @@
           "rawText": "1\tОсновы правоведения и противодействия ко пции\t249(2)\tГубайдуллина Э.М.\t25.12.2026\t10:10"
         },
         {
-          "id": "b1ae60b611f50090",
-          "kind": "credit",
+          "id": "d2d8d1129618a635",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "08:30",
@@ -12089,8 +13314,8 @@
           "rawText": "9\tФТД Карьерная навигация\t249(2)\tХайрутдинова А.М.\t25.12.2026\t8:30"
         },
         {
-          "id": "cb29d4f3be5f1308",
-          "kind": "credit",
+          "id": "f7b3ad880c9d9020",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "10:10",
@@ -12606,8 +13831,8 @@
           "rawText": "1\tОсновы правоведения и противодействия ко пции\t249(2)\tГубайдуллина Э.М.\t25.12,2026\t17:30"
         },
         {
-          "id": "809961613d278ff7",
-          "kind": "credit",
+          "id": "efe9232ab85c0715",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "15:50",
@@ -12733,8 +13958,8 @@
           "rawText": "5\tКомпьютерная лингвистика\t249(2)\tВольская Ю.А.\t25.12.2026\t13:50"
         },
         {
-          "id": "cf14283608233b97",
-          "kind": "credit",
+          "id": "b2bbe3e1ebe5c826",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "13:50",
@@ -12894,8 +14119,8 @@
           "rawText": "7\tМетодиканаписания курсовойработы\t249(2)\tТимуршинаД.И.\t25.12.2026\t13.50"
         },
         {
-          "id": "5d8acd4106fbbcbb",
-          "kind": "credit",
+          "id": "0c83419b7c003833",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "12:00",
@@ -12979,8 +14204,8 @@
           "rawText": "2\tОсновы медицинских знаний\t350\tШайхелисламова М.В.\t29.12.2026\t10:00"
         },
         {
-          "id": "9b1db017eadaf255",
-          "kind": "credit",
+          "id": "3be80a4337500e63",
+          "kind": "diff_credit",
           "date": "2026-12-30",
           "dateLabel": "30.12.2026",
           "time": "09:00",
@@ -13080,8 +14305,8 @@
           "rawText": "1\tОсновы правоведения и противодействия ко пции\t249(2)\tВалеева Г.А.\t25.12.2026\t13:50"
         },
         {
-          "id": "12eb22cc777c3f6e",
-          "kind": "credit",
+          "id": "f1652c4eb9c7428a",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "10:00",
@@ -13224,8 +14449,8 @@
           "rawText": "4\tИсторияпедагогики и образования\t323\tВалиахметова Н.Р.\t25.12.2026\t15.50"
         },
         {
-          "id": "4941437393338415",
-          "kind": "credit",
+          "id": "5c7c8357de815a45",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "09:00",
@@ -13351,8 +14576,8 @@
           "rawText": "1\tОсновы правоведения и противодействия ко пции\t219\tВалеева Г.А.\t25.12.2026\t17:30"
         },
         {
-          "id": "bd87f9eddfcf2626",
-          "kind": "credit",
+          "id": "4a681e58fb9b7505",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "10:00",
@@ -13546,8 +14771,8 @@
           "rawText": "10\tФТД Комментированное чтение на английском языке\t249(2)\tМубаракшина А.М.\t25.12.2026\t17.30"
         },
         {
-          "id": "723c210cc5317c61",
-          "kind": "credit",
+          "id": "e0697d344a5cdc29",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "11:40",
@@ -13732,8 +14957,8 @@
           "rawText": "4\tИсторияпедагогики и образования\tзоз\tВалиахметова Н.Р.\t25.12.2026\t19.10"
         },
         {
-          "id": "1530a43d8f3cef6a",
-          "kind": "credit",
+          "id": "9c0831feaf815646",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "09:00",
@@ -13749,8 +14974,8 @@
           "rawText": "1\tУчебная практика. Научно-исследовательская работа (получение первичных навыков науч-ю- исследовательской работы)\t317 320\tСорокина Т.В. Фахрутдинова М.Т.\t26.12.2026\t9:00"
         },
         {
-          "id": "0a1f918454e47f58",
-          "kind": "credit",
+          "id": "09ffc1d259a2ddb0",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "10:10",
@@ -13927,8 +15152,8 @@
           "rawText": "6\tДВ Лингвокультурология // ДВ Лингвост ановедение\t249(2)\tКалинина Г.С.\t25.12.2026\t17:00"
         },
         {
-          "id": "d39c46009d3a8064",
-          "kind": "credit",
+          "id": "83920aa7061e1b11",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "12:30",
@@ -13944,8 +15169,8 @@
           "rawText": "2\tНаучно-исследовательская работа\t312\tГайнутдинова А.Ф.\t26.12.2026\t12:30"
         },
         {
-          "id": "e1a5428fd594af20",
-          "kind": "credit",
+          "id": "ac40ef9a017d4b19",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "14:00",
@@ -14054,8 +15279,8 @@
           "rawText": "З\tКлючевые тексты русскойкультуры\t249(2)\tКалинина Г.С.\t25.12.2026\t13:50"
         },
         {
-          "id": "59308ecd39334a04",
-          "kind": "credit",
+          "id": "6d00d499ac0e4c5c",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "10:10",
@@ -14071,8 +15296,8 @@
           "rawText": "2\tНаучно-исследовательская работа\t312\tГайнутдинова А.Ф.\t26.12.2026\t10:10"
         },
         {
-          "id": "76e97ecd151bf02b",
-          "kind": "credit",
+          "id": "56646cda4ca95751",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "12:10",
@@ -14215,8 +15440,8 @@
           "rawText": "1\tСинтаксисрусского языка\t249(2)\tгалеев Т.И.\t24.12.2026\t17:30"
         },
         {
-          "id": "94f834d0718d2b1a",
-          "kind": "credit",
+          "id": "ac846292f0515301",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "10:00",
@@ -14232,8 +15457,8 @@
           "rawText": "1\tПедагогическаяпрактика\t312\tГатаулинаР.Г.\t26.12.2026\t10.00"
         },
         {
-          "id": "e998cbf7aea23274",
-          "kind": "credit",
+          "id": "8cd5bf4acb25afb9",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "11:30",
@@ -14791,8 +16016,8 @@
       "major": "",
       "events": [
         {
-          "id": "77cddc548a7896f0",
-          "kind": "credit",
+          "id": "6d29dcdd5c89f95e",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "11:00",
@@ -14895,6 +16120,260 @@
       ]
     },
     {
+      "id": "10.3-551",
+      "group": "10.3-551",
+      "course": "2 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "7de25aedade4990e",
+          "kind": "diff_credit",
+          "date": "2026-12-26",
+          "dateLabel": "26.12.2026",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Педагогическая(воспитательная) практика",
+          "teacher": "Ахмадуллина Р.М.",
+          "room": "249(2",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tПедагогическая(воспитательная) практика\t249(2)\tАхмадуллина Р.М.\t26.12.2026\t10.00"
+        },
+        {
+          "id": "b345cb4e45c25b92",
+          "kind": "credit",
+          "date": "2026-12-28",
+          "dateLabel": "28.12.2026",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Элективные курсы по физической культуре и спо",
+          "teacher": "СадыковаА.М.",
+          "room": "Бутлерова, 4",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "2\tЭлективные курсы по физической культуре и спо\tБутлерова, 4\tСадыковаА.М.\t28.12.2026\t10:00"
+        },
+        {
+          "id": "8a2078b8841233e4",
+          "kind": "credit",
+          "date": "2026-12-28",
+          "dateLabel": "28.12.2026",
+          "time": "14:00",
+          "timeStart": "14:00",
+          "timeEnd": "",
+          "subject": "ФТД Комментированное чтение на английском языке",
+          "teacher": "Мубаракшина А.М.",
+          "room": "216",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "6\tФТД Комментированное чтение на английском языке\t216\tМубаракшина А.М.\t28.12.2026\t14.00"
+        },
+        {
+          "id": "09e9c08679e07829",
+          "kind": "credit",
+          "date": "2026-12-29",
+          "dateLabel": "29.12.2026",
+          "time": "08:30",
+          "timeStart": "08:30",
+          "timeEnd": "",
+          "subject": "Возрастная психология",
+          "teacher": "Федоренко М.В.",
+          "room": "318",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "З\tВозрастная психология\t318\tФедоренко М.В.\t29.12.2026\t8:30"
+        },
+        {
+          "id": "7eccd3bb5b649365",
+          "kind": "credit",
+          "date": "2026-12-29",
+          "dateLabel": "29.12.2026",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Татарский язык в профессиональной коммуникации",
+          "teacher": "Салахова Р.Р.",
+          "room": "216",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "4\tТатарский язык в профессиональной коммуникации\t216\tСалахова Р.Р.\t29.12.2026\t10:00"
+        },
+        {
+          "id": "6ffc6c311bfcd671",
+          "kind": "credit",
+          "date": "2026-12-30",
+          "dateLabel": "30.12.2026",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Русскийязык и культура речи",
+          "teacher": "ТимуршинаД.И.",
+          "room": "349",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tРусскийязык и культура речи\t349\tТимуршинаД.И.\t30.12.2026\t10.00"
+        },
+        {
+          "id": "05edae5898628e10",
+          "kind": "credit",
+          "date": "2026-12-30",
+          "dateLabel": "30.12.2026",
+          "time": "12:00",
+          "timeStart": "12:00",
+          "timeEnd": "",
+          "subject": "ДВ Мировая художественная культура",
+          "teacher": "Мелихов А.Г.",
+          "room": "217",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "5\tДВ Мировая художественная культура\t217\tМелихов А.Г.\t30.12.2026\t12:00"
+        }
+      ]
+    },
+    {
+      "id": "10.3-552",
+      "group": "10.3-552",
+      "course": "2 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "051367ad4cd41c9c",
+          "kind": "credit",
+          "date": "2026-12-25",
+          "dateLabel": "25.12.2026",
+          "time": "15:50",
+          "timeStart": "15:50",
+          "timeEnd": "",
+          "subject": "Татарский язык в профессиональной коммуникации",
+          "teacher": "Кириллова З.Н. Набиуллина Г.А.",
+          "room": "263 106",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "4\tТатарский язык в профессиональной коммуникации\t263 106\tКириллова З.Н. Набиуллина Г.А.\t25.12.2026\t15:50"
+        },
+        {
+          "id": "d06b035371884351",
+          "kind": "diff_credit",
+          "date": "2026-12-26",
+          "dateLabel": "26.12.2026",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Педагогическая(воспитательная) практика",
+          "teacher": "Ахмадуллина Р.М.",
+          "room": "249(2",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tПедагогическая(воспитательная) практика\t249(2)\tАхмадуллина Р.М.\t26.12.2026\t9.00"
+        },
+        {
+          "id": "9cdd752ccd7cd605",
+          "kind": "credit",
+          "date": "2026-12-28",
+          "dateLabel": "28.12.2026",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Элективные курсы по физической культуре и спо",
+          "teacher": "СадыковаА.М.",
+          "room": "Бутлерова, 4",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "2\tЭлективные курсы по физической культуре и спо\tБутлерова, 4\tСадыковаА.М.\t28.12.2026\t10:00"
+        },
+        {
+          "id": "9ad16101b863df45",
+          "kind": "credit",
+          "date": "2026-12-28",
+          "dateLabel": "28.12.2026",
+          "time": "17:00",
+          "timeStart": "17:00",
+          "timeEnd": "",
+          "subject": "Возрастная психология",
+          "teacher": "Федоренко М.В.",
+          "room": "218",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "З\tВозрастная психология\t218\tФедоренко М.В.\t28.12.2026\t17:00"
+        },
+        {
+          "id": "ca2ed1a95d47852a",
+          "kind": "credit",
+          "date": "2026-12-29",
+          "dateLabel": "29.12.2026",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "ДВ Русскаяхудожественная культура",
+          "teacher": "Насрутдинова Л.Х.",
+          "room": "217",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "5\tДВ Русскаяхудожественная культура\t217\tНасрутдинова Л.Х.\t29.12.2026\t10:00"
+        },
+        {
+          "id": "7956c710aa5c53d6",
+          "kind": "credit",
+          "date": "2026-12-29",
+          "dateLabel": "29.12.2026",
+          "time": "12:00",
+          "timeStart": "12:00",
+          "timeEnd": "",
+          "subject": "Русскийязык и культура речи",
+          "teacher": "ТимуршинаД.И.",
+          "room": "331",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tРусскийязык и культура речи\t331\tТимуршинаД.И.\t29.12.2026\t12:00"
+        },
+        {
+          "id": "de07fc066af88d37",
+          "kind": "credit",
+          "date": "2026-12-30",
+          "dateLabel": "30.12.2026",
+          "time": "10:10",
+          "timeStart": "10:10",
+          "timeEnd": "",
+          "subject": "ФТД Комментированное чтение на английском языке",
+          "teacher": "Мифтахова Л.Б.",
+          "room": "318",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "6\tФТД Комментированное чтение на английском языке\t318\tМифтахова Л.Б.\t30.12.2026\t10.10"
+        }
+      ]
+    },
+    {
       "id": "10.3-553",
       "group": "10.3-553",
       "course": "2 курс",
@@ -14918,8 +16397,8 @@
           "rawText": "4\tТатарский язык в профессиональной коммуникации\t249(2) 249(3)\tСибгаева Ф.Р. Денмухаметова Э.Н.\t24.12.2026\t10:10"
         },
         {
-          "id": "b45bde2109603fe6",
-          "kind": "credit",
+          "id": "39819c1a4e02d85e",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "15:30",
@@ -15053,8 +16532,8 @@
       "major": "",
       "events": [
         {
-          "id": "c8cdddc028574f2a",
-          "kind": "credit",
+          "id": "d5be6f5c1d88c57d",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "13:00",
@@ -15163,8 +16642,8 @@
           "rawText": "2\tДВ Выразитејљное чтение\t249(2)\tМифтахова З.Э.\t25.12.2026\t15:50"
         },
         {
-          "id": "d7af0815a8cb29e0",
-          "kind": "credit",
+          "id": "0daa8c7b724c1e55",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "10:00",
@@ -15180,8 +16659,8 @@
           "rawText": "2\tНаучно-исследовательская работа\t317\tШагаева А.Ю.\t26.12.2026\t10:00"
         },
         {
-          "id": "6d435cee2959c642",
-          "kind": "credit",
+          "id": "0d7a74f25871a29d",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "12:10",
@@ -15214,8 +16693,8 @@
           "rawText": "1\tЦифровая гуманитаристика\t334\tХакимов Б.Э.\t28.12.2026\t12:10"
         },
         {
-          "id": "3f112bc536b845e4",
-          "kind": "credit",
+          "id": "c499d19b1af6d54d",
+          "kind": "diff_credit",
           "date": "2026-12-28",
           "dateLabel": "28.12.2026",
           "time": "17:30",
@@ -15250,6 +16729,31 @@
       ]
     },
     {
+      "id": "10.3-617",
+      "group": "10.3-617",
+      "course": "1 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "c1455804597fbb66",
+          "kind": "credit",
+          "date": "2026-12-29",
+          "dateLabel": "29.12.2026",
+          "time": "11:00",
+          "timeStart": "11:00",
+          "timeEnd": "",
+          "subject": "Физическая культура и спорт",
+          "teacher": "Фазлеева Е.В.",
+          "room": "",
+          "building": "СК Москва",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tФизическая культура и спорт\tСК Москва\tФазлеева Е.В.\t29.12.2026\t11:00"
+        }
+      ]
+    },
+    {
       "id": "10.3-622",
       "group": "10.3-622",
       "course": "1 курс",
@@ -15273,8 +16777,8 @@
           "rawText": "2\tИнформтика\t334\tФазлиахметов Т.Р.\t24.12.2026\t13:50"
         },
         {
-          "id": "3f5ff137318d724f",
-          "kind": "credit",
+          "id": "4798af371c81cfa3",
+          "kind": "diff_credit",
           "date": "2026-12-25",
           "dateLabel": "25.12.2026",
           "time": "12:10",
@@ -15290,8 +16794,8 @@
           "rawText": "2\tОсновы российской государственности\t249(2)\tСайкина Г.К.\t25.12.2026\t12:10"
         },
         {
-          "id": "7bb617d5c0e828d6",
-          "kind": "credit",
+          "id": "5039dd4419e0c40d",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "09:00",
@@ -15417,8 +16921,8 @@
           "rawText": "2\tВозрастная анатогиия и физиология\t249(2)\tБилалова Г.А.\t24.12.2026\t15:30"
         },
         {
-          "id": "9ff31eb98ed70fad",
-          "kind": "credit",
+          "id": "a14a509db1879d4e",
+          "kind": "diff_credit",
           "date": "2026-12-25",
           "dateLabel": "25.12.2026",
           "time": "10:10",
@@ -15527,8 +17031,8 @@
           "rawText": "2\tВозрастная и физиология\t249(2)\tБилалова Г.А.\t24.12.2026\t17:00"
         },
         {
-          "id": "99863421f571aabc",
-          "kind": "credit",
+          "id": "1b96b987eca8f227",
+          "kind": "diff_credit",
           "date": "2026-12-25",
           "dateLabel": "25.12.2026",
           "time": "08:30",
@@ -15620,8 +17124,8 @@
           "rawText": "2\tИнформационные технологии\t326\tЛукоянова М.А.\t24.12.2026\t17.30"
         },
         {
-          "id": "a3b92e0ae06e327e",
-          "kind": "credit",
+          "id": "bd48f01f73597f14",
+          "kind": "diff_credit",
           "date": "2026-12-26",
           "dateLabel": "26.12.2026",
           "time": "09:00",

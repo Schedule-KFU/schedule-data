@@ -1,5 +1,6 @@
 """Import the published, dated winter session documents of the E-KSU institutes."""
 import argparse
+import hashlib
 import json
 import re
 from collections import defaultdict
@@ -9,6 +10,7 @@ from base_parser import HEADERS, safe_http_get
 from native_pdf_bridge import extract_pdf_payload, merge_session_databases
 from portal_session_tables import parse_document
 from portal_session_engineering import engineering_events
+from portal_session_review import reviewed_pages
 from portal_session_journalism import journalism_events
 from session_parser_itis import _download_bytes, _resolve_yandex_pdfs
 from session_parser_ivmiit import save_session_database
@@ -52,6 +54,14 @@ def read_document(doc, url):
                                 allowed_hosts={"kpfu.ru", "drive.usercontent.google.com"},
                                 allowed_host_suffixes=("googleusercontent.com",),
                                 max_bytes=110 * 1024**2)
+    digest = hashlib.sha256(data).hexdigest()
+    reviewed = reviewed_pages(doc, digest)
+    if reviewed is not None:
+        return reviewed
+    return reviewed_payload(doc, extract_document(doc, data), digest)
+
+
+def extract_document(doc, data):
     if not data.startswith(b"%PDF"):
         raise ValueError(f"Invalid PDF for {doc}")
     if doc.startswith("iuef"):
@@ -74,6 +84,22 @@ def read_document(doc, url):
     return extract_pdf_payload(data, force_ocr=doc.startswith("ipo") or doc == "isfn1")[0]
 
 
+def reviewed_payload(doc, payload, digest):
+    # IFMK, winter 2026/27, p. 13, group 10.3-321. The scan has an
+    # overprinted 8 in two rows. Never carry this correction into a revised PDF.
+    if doc == "ifmk7" and digest == "e65a898cc399df5207f6e1d6ae4ea1e4a391b7f80f2e5b3f8a5af06892b25c9c":
+        pages = payload.split("===PAGE_BREAK===")
+        rows = (
+            "Филологический анализ текста\t308\tКолосова Е.И.\t23.12.2026\t10:10",
+            "Современные направления в лингвистике\t348\tХайрутдинова А.М.\t23.12.2026\t13.50",
+        )
+        for row in rows:
+            if len(pages) >= 13 and pages[12].count(row) == 1:
+                pages[12] = pages[12].replace(row, row.replace("23.12.2026", "28.12.2026"))
+        return "===PAGE_BREAK===".join(pages)
+    return payload
+
+
 def databases(slug, groups, read=read_document):
     spec = SOURCES[slug]
     known = group_index(groups, slug)
@@ -81,7 +107,12 @@ def databases(slug, groups, read=read_document):
     sources = defaultdict(set)
     parse = {"ai": engineering_events, "journalism": journalism_events}.get(slug, parse_document)
     for doc, url in spec["documents"].items():
-        for group, item in parse(doc, read(doc, url)):
+        payload = read(doc, url)
+        if isinstance(payload, dict):
+            entries = (pair for page in payload.values() for pair in page)
+        else:
+            entries = parse(doc, payload)
+        for group, item in entries:
             record = known.get(group_key(group))
             if not record:
                 continue

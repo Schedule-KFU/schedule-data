@@ -3,7 +3,7 @@
   "kind": "exams",
   "sourceFile": "chemistry0, chemistry1, chemistry2, chemistry3, chemistry4",
   "sourceUrl": "https://kpfu.ru/chemistry/uchebnyj-process/raspisanie-ekzamenov-155835",
-  "updatedAt": "2026-12-28T13:07:18Z",
+  "updatedAt": "2026-12-28T18:12:27Z",
   "academicYear": "2026/2027",
   "semester": "1 семестр 2026/2027",
   "groups": [
@@ -14,7 +14,7 @@
       "major": "",
       "events": [
         {
-          "id": "0de398ca60d56bc5",
+          "id": "5505b581ce26e71a",
           "kind": "exam",
           "date": "2027-01-15",
           "dateLabel": "15.01.2027",
@@ -22,13 +22,13 @@
           "timeStart": "09:00",
           "timeEnd": "",
           "subject": "Строение вещества",
-          "teacher": "Курбангалиева A.P.",
+          "teacher": "Курбангалиева А.Р.",
           "room": "202",
-          "building": "",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-306\t15.01.2027\t900\tСтроение вещества\tКурбангалиева A.P.\t202"
+          "rawText": "Строение вещества Курбангалиева А.Р. Кремлевская 29/1 202"
         },
         {
           "id": "06d26edddc069481",
@@ -41,11 +41,11 @@
           "subject": "Методы синтеза и исследования координационных соединений",
           "teacher": "Зиятдинова А.Б.",
           "room": "304",
-          "building": "",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-306\t19.01.2027\t900\tМетоды синтеза и исследования координационных соединений\tЗиятдинова А.Б.\t304"
+          "rawText": "Методы синтеза и исследования координационных соединений Зиятдинова А.Б. Кремлевская 29/1 304"
         },
         {
           "id": "15fc2087eff8c2e9",
@@ -58,11 +58,11 @@
           "subject": "Химия комплексных соединений",
           "teacher": "Девятов Ф.В.",
           "room": "304",
-          "building": "",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-306\t23.01.2027\t900\tХимия комплексных соединений\tДевятов Ф.В.\t304"
+          "rawText": "Химия комплексных соединений Девятов Ф.В. Кремлевская 29/1 304"
         }
       ]
     },
@@ -73,38 +73,38 @@
       "major": "",
       "events": [
         {
-          "id": "fb5175cd8500eb45",
+          "id": "460a77a281b2a425",
           "kind": "exam",
           "date": "2027-01-14",
           "dateLabel": "14.01.2027",
-          "time": "",
-          "timeStart": "",
+          "time": "09:00",
+          "timeStart": "09:00",
           "timeEnd": "",
           "subject": "Электроаналитическая химия",
           "teacher": "Зиятдинова Г.К.",
           "room": "114",
-          "building": "",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-307\t14.01.2027\tg00\tЭлектроаналитическая химия\tЗиятдинова Г.К.\t114"
+          "rawText": "Электроаналитическая химия Зиятдинова Г.К. Кремлевская 29/1 114"
         },
         {
-          "id": "e0d070f34f000cb7",
+          "id": "17283ee628034f8b",
           "kind": "exam",
           "date": "2027-01-18",
           "dateLabel": "18.01.2027",
-          "time": "",
-          "timeStart": "",
+          "time": "09:00",
+          "timeStart": "09:00",
           "timeEnd": "",
           "subject": "Строение вещества",
-          "teacher": "Курбангалиева A.P.",
+          "teacher": "Курбангалиева А.Р.",
           "room": "202",
-          "building": "",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-307\t18.01.2027\t9000\tСтроение вещества\tКурбангалиева A.P.\t202"
+          "rawText": "Строение вещества Курбангалиева А.Р. Кремлевская 29/1 202"
         },
         {
           "id": "52c7383ecaf7c8aa",
@@ -117,11 +117,11 @@
           "subject": "Фотометрические методы анализа и органические реагенты",
           "teacher": "Гарифзянов А.Р.",
           "room": "114",
-          "building": "",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-307\t22.01.2027\t900\tФотометрические методы анализа и органические реагенты\tГарифзянов А.Р.\t114"
+          "rawText": "Фотометрические методы анализа и органические реагенты Гарифзянов А.Р. Кремлевская 29/1 114"
         }
       ]
     },
@@ -132,38 +132,38 @@
       "major": "",
       "events": [
         {
-          "id": "40da52c450e79359",
+          "id": "23302d95f65e1411",
           "kind": "exam",
           "date": "2027-01-13",
           "dateLabel": "13.01.2027",
-          "time": "",
-          "timeStart": "",
+          "time": "09:00",
+          "timeStart": "09:00",
           "timeEnd": "",
           "subject": "Методы органического синтеза",
-          "teacher": "Курбангалиева A.P.",
+          "teacher": "Курбангалиева А.Р.",
           "room": "202",
-          "building": "",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-308\t13.01.2027\t9000\tМетоды органического синтеза\tКурбангалиева A.P.\t202"
+          "rawText": "Методы органического синтеза Курбангалиева А.Р. Кремлевская 29/1 202"
         },
         {
-          "id": "f50a03c064fb14c7",
+          "id": "eea6bf787ba63e6c",
           "kind": "exam",
           "date": "2027-01-20",
           "dateLabel": "20.01.2027",
-          "time": "",
-          "timeStart": "",
+          "time": "09:00",
+          "timeStart": "09:00",
           "timeEnd": "",
           "subject": "Строение вещества",
-          "teacher": "Курбангалиева A.Р.",
+          "teacher": "Курбангалиева А.Р.",
           "room": "202",
-          "building": "",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-308\t20.01.2027\t9000\tСтроение вещества\tКурбангалиева A.Р.\t202"
+          "rawText": "Строение вещества Курбангалиева А.Р. Кремлевская 29/1 202"
         },
         {
           "id": "da247c0125a02f6f",
@@ -176,11 +176,11 @@
           "subject": "Основы медицинской химии",
           "teacher": "Миронов В.Ф.",
           "room": "218",
-          "building": "",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-308\t25.01.2027\t900\tОсновы медицинской химии\tМиронов В.Ф.\t218"
+          "rawText": "Основы медицинской химии Миронов В.Ф. Кремлевская 29/1 218"
         }
       ]
     },
@@ -191,7 +191,24 @@
       "major": "",
       "events": [
         {
-          "id": "0392eb18bf0d2157",
+          "id": "ae6c4cc56bd82e40",
+          "kind": "exam",
+          "date": "2027-01-12",
+          "dateLabel": "12.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Современные проблемы термодинамики растворов",
+          "teacher": "Нагриманов Р.Н.",
+          "room": "322",
+          "building": "Кремлевская 29/1",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Современные проблемы термодинамики растворов Нагриманов Р.Н. Кремлевская 29/1 322"
+        },
+        {
+          "id": "05692fd87f4ac2fe",
           "kind": "exam",
           "date": "2027-01-15",
           "dateLabel": "15.01.2027",
@@ -200,29 +217,29 @@
           "timeEnd": "",
           "subject": "Химическая термодинамика",
           "teacher": "Горбачук В.В.",
-          "room": "H-407",
-          "building": "",
+          "room": "н-407",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-309\t15.01.2027\t900\tХимическая термодинамика\tГорбачук В.В.\tH-407"
+          "rawText": "Химическая термодинамика Горбачук В.В. Кремлевская 29/1 н-407"
         },
         {
-          "id": "4e03de98c75a77c3",
+          "id": "96686419d652f265",
           "kind": "exam",
           "date": "2027-01-22",
           "dateLabel": "22.01.2027",
-          "time": "",
-          "timeStart": "",
+          "time": "09:00",
+          "timeStart": "09:00",
           "timeEnd": "",
           "subject": "Строение вещества",
-          "teacher": "Курбангалиева A.P.",
+          "teacher": "Курбангалиева А.Р.",
           "room": "202",
-          "building": "",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-309\t22.01.2027\t9000\tСтроение вещества\tКурбангалиева A.P.\t202"
+          "rawText": "Строение вещества Курбангалиева А.Р. Кремлевская 29/1 202"
         }
       ]
     },
@@ -243,14 +260,14 @@
           "subject": "Химия фосфорорганических соединений",
           "teacher": "Низамов И.С.",
           "room": "309",
-          "building": "",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-310\t13.01.2027\t900\tХимия фосфорорганических соединений\tНизамов И.С.\t309"
+          "rawText": "Химия фосфорорганических соединений Низамов И.С. Кремлевская 29/1 309"
         },
         {
-          "id": "e99b55fb1d004317",
+          "id": "e84af1ce03d618c7",
           "kind": "exam",
           "date": "2027-01-18",
           "dateLabel": "18.01.2027",
@@ -258,16 +275,16 @@
           "timeStart": "09:00",
           "timeEnd": "",
           "subject": "Теоретические основы органической и элементоорганической химии",
-          "teacher": "Салин A.B.",
+          "teacher": "Салин А.В.",
           "room": "309",
-          "building": "",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-310\t18.01.2027\t900\tТеоретические основы органической и элементоорганической химии\tСалин A.B.\t309"
+          "rawText": "Теоретические основы органической и элементоорганической химии Салин А.В. Кремлевская 29/1 309"
         },
         {
-          "id": "1b521c6061bf5f07",
+          "id": "0a27322b0e519d38",
           "kind": "exam",
           "date": "2027-01-25",
           "dateLabel": "25.01.2027",
@@ -275,13 +292,13 @@
           "timeStart": "09:00",
           "timeEnd": "",
           "subject": "Строение вещества",
-          "teacher": "Курбангалиева A.P.",
+          "teacher": "Курбангалиева А.Р.",
           "room": "202",
-          "building": "",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-310\t25.01.2027\t900\tСтроение вещества\tКурбангалиева A.P.\t202"
+          "rawText": "Строение вещества Курбангалиева А.Р. Кремлевская 29/1 202"
         }
       ]
     },
@@ -292,7 +309,7 @@
       "major": "",
       "events": [
         {
-          "id": "10479058fb31eaf5",
+          "id": "279fe326f5528ae6",
           "kind": "exam",
           "date": "2027-01-14",
           "dateLabel": "14.01.2027",
@@ -301,12 +318,12 @@
           "timeEnd": "",
           "subject": "Химия биологических систем",
           "teacher": "Сагитова Р.Н.",
-          "room": "H-311",
-          "building": "",
+          "room": "н-311",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-311\t14.01.2027\t900\tХимия биологических систем\tСагитова Р.Н.\tH-311"
+          "rawText": "Химия биологических систем Сагитова Р.Н. Кремлевская 29/1 н-311"
         }
       ]
     },
@@ -317,7 +334,7 @@
       "major": "",
       "events": [
         {
-          "id": "83d749f1394aeba2",
+          "id": "37c3ab7ac11561f2",
           "kind": "exam",
           "date": "2027-01-13",
           "dateLabel": "13.01.2027",
@@ -326,15 +343,15 @@
           "timeEnd": "",
           "subject": "Коллоидная химия",
           "teacher": "Горбачук В.В.",
-          "room": "H-407",
-          "building": "",
+          "room": "н-407",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-401\t13.01.2027\t900\tКоллоидная химия\tГорбачук В.В.\tH-407"
+          "rawText": "Коллоидная химия Горбачук В.В. Кремлевская 29/1 н-407"
         },
         {
-          "id": "dc51bd3756b9c5a0",
+          "id": "4dba7383a5a9ba62",
           "kind": "exam",
           "date": "2027-01-18",
           "dateLabel": "18.01.2027",
@@ -343,29 +360,29 @@
           "timeEnd": "",
           "subject": "Органическая химия",
           "teacher": "Антипин И.С.",
-          "room": "232",
-          "building": "205",
+          "room": "205, 232",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-401\t18.01.2027\t900\tОрганическая химия\tАнтипин И.С.\t205, 232"
+          "rawText": "Органическая химия Антипин И.С. Кремлевская 29/1 205, 232"
         },
         {
-          "id": "077935d0f201b0b0",
+          "id": "8009937ac8bcd91f",
           "kind": "exam",
           "date": "2027-01-22",
           "dateLabel": "22.01.2027",
-          "time": "",
-          "timeStart": "",
+          "time": "09:00",
+          "timeStart": "09:00",
           "timeEnd": "",
           "subject": "Физическая химия",
           "teacher": "Мухаметзянов Т.А.",
-          "room": "H-407",
-          "building": "",
+          "room": "н-407",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-401\t22.01.2027\t900$\tФизическая химия\tМухаметзянов Т.А.\tH-407"
+          "rawText": "Физическая химия Мухаметзянов Т.А. Кремлевская 29/1 н-407"
         }
       ]
     },
@@ -376,7 +393,7 @@
       "major": "",
       "events": [
         {
-          "id": "d0cc14c35c2244e4",
+          "id": "cfdcb4d17caca9ea",
           "kind": "exam",
           "date": "2027-01-12",
           "dateLabel": "12.01.2027",
@@ -385,15 +402,15 @@
           "timeEnd": "",
           "subject": "Органическая химия",
           "teacher": "Антипин И.С.",
-          "room": "232",
-          "building": "205",
+          "room": "205, 232",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-402\t12.01.2027\t900\tОрганическая химия\tАнтипин И.С.\t205,232"
+          "rawText": "Органическая химия Антипин И.С. Кремлевская 29/1 205, 232"
         },
         {
-          "id": "29f2a1bac54fd204",
+          "id": "b4ce5b96183a26fe",
           "kind": "exam",
           "date": "2027-01-18",
           "dateLabel": "18.01.2027",
@@ -401,16 +418,16 @@
           "timeStart": "09:00",
           "timeEnd": "",
           "subject": "Физическая химия",
-          "teacher": "Мухаметзянов Т.A.",
-          "room": "H-407",
-          "building": "",
+          "teacher": "Мухаметзянов Т.А.",
+          "room": "н-407",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-402\t18.01.2027\t900\tФизическая химия\tМухаметзянов Т.A.\tH-407"
+          "rawText": "Физическая химия Мухаметзянов Т.А. Кремлевская 29/1 н-407"
         },
         {
-          "id": "502752b8d4562f56",
+          "id": "7113bd7520379dd7",
           "kind": "exam",
           "date": "2027-01-22",
           "dateLabel": "22.01.2027",
@@ -418,13 +435,13 @@
           "timeStart": "09:00",
           "timeEnd": "",
           "subject": "Коллоидная химия",
-          "teacher": "Горбачук В.B.",
-          "room": "H-309",
-          "building": "",
+          "teacher": "Горбачук В.В.",
+          "room": "н-309",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-402\t22.01.2027\t900\tКоллоидная химия\tГорбачук В.B.\tH-309"
+          "rawText": "Коллоидная химия Горбачук В.В. Кремлевская 29/1 н-309"
         }
       ]
     },
@@ -435,7 +452,7 @@
       "major": "",
       "events": [
         {
-          "id": "4a5a4af9b157bcad",
+          "id": "6dfedb24f16bea47",
           "kind": "exam",
           "date": "2027-01-14",
           "dateLabel": "14.01.2027",
@@ -444,15 +461,15 @@
           "timeEnd": "",
           "subject": "Коллоидная химия",
           "teacher": "Горбачук В.В.",
-          "room": "H-407",
-          "building": "",
+          "room": "н-407",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-402K\t14.01.2027\t900\tКоллоидная химия\tГорбачук В.В.\tH-407"
+          "rawText": "Коллоидная химия Горбачук В.В. Кремлевская 29/1 н-407"
         },
         {
-          "id": "53b6292b740043b2",
+          "id": "2db387566a1ea604",
           "kind": "exam",
           "date": "2027-01-20",
           "dateLabel": "20.01.2027",
@@ -461,15 +478,15 @@
           "timeEnd": "",
           "subject": "Физическая химия",
           "teacher": "Мухаметзянов Т.А.",
-          "room": "H-407",
-          "building": "",
+          "room": "н-407",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-402K\t20.01.2027\t900\tФизическая химия\tМухаметзянов Т.А.\tH-407"
+          "rawText": "Физическая химия Мухаметзянов Т.А. Кремлевская 29/1 н-407"
         },
         {
-          "id": "4e0e171e838b1e2e",
+          "id": "8bba317ba12f4e8b",
           "kind": "exam",
           "date": "2027-01-25",
           "dateLabel": "25.01.2027",
@@ -478,12 +495,12 @@
           "timeEnd": "",
           "subject": "Органическая химия",
           "teacher": "Антипин И.С.",
-          "room": "232",
-          "building": "205",
+          "room": "205, 232",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-402K\t25.01.2027\t900\tОрганическая химия\tАнтипин И.С.\t205,232"
+          "rawText": "Органическая химия Антипин И.С. Кремлевская 29/1 205, 232"
         }
       ]
     },
@@ -494,7 +511,7 @@
       "major": "",
       "events": [
         {
-          "id": "e488c05fefdb145d",
+          "id": "727b122f89d8d2d5",
           "kind": "exam",
           "date": "2027-01-13",
           "dateLabel": "13.01.2027",
@@ -503,15 +520,15 @@
           "timeEnd": "",
           "subject": "Избранные главы органической химии",
           "teacher": "Сагитова Р.Н.",
-          "room": "H-311",
-          "building": "",
+          "room": "н-311",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-411\t13.01.2027\t900\tИзбранные главы органической химии\tСагитова Р.Н.\tH-311"
+          "rawText": "Избранные главы органической химии Сагитова Р.Н. Кремлевская 29/1 н-311"
         },
         {
-          "id": "95b00bfdd937307f",
+          "id": "dfa60abab2b2cfde",
           "kind": "exam",
           "date": "2027-01-18",
           "dateLabel": "18.01.2027",
@@ -520,12 +537,12 @@
           "timeEnd": "",
           "subject": "Избранные главы физической химии",
           "teacher": "Гильманшина С.И.",
-          "room": "H-311",
-          "building": "",
+          "room": "н-311",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-411\t18.01.2027\t900\tИзбранные главы физической химии\tГильманшина С.И.\tH-311"
+          "rawText": "Избранные главы физической химии Гильманшина С.И. Кремлевская 29/1 н-311"
         }
       ]
     },
@@ -536,7 +553,7 @@
       "major": "",
       "events": [
         {
-          "id": "772e84bd6e460ee3",
+          "id": "522e77c9b546b22a",
           "kind": "exam",
           "date": "2027-01-12",
           "dateLabel": "12.01.2027",
@@ -545,15 +562,15 @@
           "timeEnd": "",
           "subject": "Аналитическая химия",
           "teacher": "Медянцева Э.П.",
-          "room": "H-206/207, КЗХИ, H-107 H-307,H-310",
-          "building": "",
+          "room": "н-206/207, КЗХИ, н-107, н-307, н-310",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-506\t12.01.2027\t1000\tАналитическая химия\tМедянцева Э.П.\tH-206/207, КЗХИ, H-107 H-307,H-310"
+          "rawText": "Аналитическая химия Медянцева Э.П. Кремлевская 29/1 н-206/207, КЗХИ, н-107, н-307, н-310"
         },
         {
-          "id": "6fd9aec33fd6f58d",
+          "id": "15813ddf76884a6e",
           "kind": "exam",
           "date": "2027-01-18",
           "dateLabel": "18.01.2027",
@@ -562,12 +579,12 @@
           "timeEnd": "",
           "subject": "Физика",
           "teacher": "Монахова Н.И.",
-          "room": "H-309",
-          "building": "",
+          "room": "н-309",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-506\t18.01.2027\t900\tФизика\tМонахова Н.И.\tH-309"
+          "rawText": "Физика Монахова Н.И. Кремлевская 29/1 н-309"
         },
         {
           "id": "6138c99ddbf12c97",
@@ -580,11 +597,11 @@
           "subject": "Математика",
           "teacher": "Абзалилов Д.Ф.",
           "room": "КЗХИ",
-          "building": "",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-506\t22.01.2027\t900\tМатематика\tАбзалилов Д.Ф.\tКЗХИ"
+          "rawText": "Математика Абзалилов Д.Ф. Кремлевская 29/1 КЗХИ"
         }
       ]
     },
@@ -595,7 +612,7 @@
       "major": "",
       "events": [
         {
-          "id": "9a1a522c2b72f848",
+          "id": "eb9511ce95730a9b",
           "kind": "exam",
           "date": "2027-01-12",
           "dateLabel": "12.01.2027",
@@ -604,29 +621,29 @@
           "timeEnd": "",
           "subject": "Аналитическая химия",
           "teacher": "Медянцева Э.П.",
-          "room": "H-206/207, КЗХИ, H-107 H-307, H-310",
-          "building": "",
+          "room": "н-206/207, КЗХИ, н-107, н-307, н-310",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-507\t12.01.2027\t1000\tАналитическая химия\tМедянцева Э.П.\tH-206/207, КЗХИ, H-107 H-307, H-310"
+          "rawText": "Аналитическая химия Медянцева Э.П. Кремлевская 29/1 н-206/207, КЗХИ, н-107, н-307, н-310"
         },
         {
-          "id": "7e27d46a78498bb4",
+          "id": "ba40c52e18c632a7",
           "kind": "exam",
           "date": "2027-01-19",
           "dateLabel": "19.01.2027",
-          "time": "",
-          "timeStart": "",
+          "time": "09:00",
+          "timeStart": "09:00",
           "timeEnd": "",
           "subject": "Физика",
           "teacher": "Монахова Н.И.",
-          "room": "H-206/207",
-          "building": "",
+          "room": "н-206/207",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-507\t19.01.2027\t\tФизика\tМонахова Н.И.\tH-206/207"
+          "rawText": "Физика Монахова Н.И. Кремлевская 29/1 н-206/207"
         },
         {
           "id": "f62d9cb1ac8fbc3e",
@@ -639,11 +656,11 @@
           "subject": "Математика",
           "teacher": "Абзалилов Д.Ф.",
           "room": "КЗХИ",
-          "building": "",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-507\t23.01.2027\t900\tМатематика\tАбзалилов Д.Ф.\tКЗХИ"
+          "rawText": "Математика Абзалилов Д.Ф. Кремлевская 29/1 КЗХИ"
         }
       ]
     },
@@ -654,7 +671,7 @@
       "major": "",
       "events": [
         {
-          "id": "595531905226d58d",
+          "id": "d5b7a604ccd8017c",
           "kind": "exam",
           "date": "2027-01-12",
           "dateLabel": "12.01.2027",
@@ -663,12 +680,12 @@
           "timeEnd": "",
           "subject": "Аналитическая химия",
           "teacher": "Медянцева Э.П.",
-          "room": "H-206/207, КЗХИ, H-107 H-307,H-310",
-          "building": "",
+          "room": "н-206/207, КЗХИ, н-107, н-307, н-310",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-508\t12.01.2027\t1000\tАналитическая химия\tМедянцева Э.П.\tH-206/207, КЗХИ, H-107 H-307,H-310"
+          "rawText": "Аналитическая химия Медянцева Э.П. Кремлевская 29/1 н-206/207, КЗХИ, н-107, н-307, н-310"
         },
         {
           "id": "8a7e74e29f251f21",
@@ -681,11 +698,11 @@
           "subject": "Физика",
           "teacher": "Монахова Н.И.",
           "room": "304",
-          "building": "",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-508\t20.01.2027\t900\tФизика\tМонахова Н.И.\t304"
+          "rawText": "Физика Монахова Н.И. Кремлевская 29/1 304"
         },
         {
           "id": "b3672cf214059c1f",
@@ -698,11 +715,11 @@
           "subject": "Математика",
           "teacher": "Абзалилов Д.Ф.",
           "room": "КЗХИ",
-          "building": "",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-508\t25.01.2027\t900\tМатематика\tАбзалилов Д.Ф.\tКЗХИ"
+          "rawText": "Математика Абзалилов Д.Ф. Кремлевская 29/1 КЗХИ"
         }
       ]
     },
@@ -713,24 +730,24 @@
       "major": "",
       "events": [
         {
-          "id": "6a7d0f73a36f3c25",
+          "id": "c45fdcb4a132f148",
           "kind": "exam",
           "date": "2027-01-11",
           "dateLabel": "11.01.2027",
-          "time": "",
-          "timeStart": "",
+          "time": "09:00",
+          "timeStart": "09:00",
           "timeEnd": "",
           "subject": "Теории и практики воспитания",
           "teacher": "Яруллин И.Ф.",
-          "room": "1",
-          "building": "229 ул. М.Межлаука",
+          "room": "229",
+          "building": "М. Межлаука 1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-511\t11.01.2027\t006\tТеории и практики воспитания\tЯруллин И.Ф.\t229 ул. М.Межлаука, 1"
+          "rawText": "Теории и практики воспитания Яруллин И.Ф. М. Межлаука 1 229"
         },
         {
-          "id": "4cae72b1d917d0a8",
+          "id": "4c637d2c12cec727",
           "kind": "exam",
           "date": "2027-01-14",
           "dateLabel": "14.01.2027",
@@ -738,16 +755,16 @@
           "timeStart": "09:00",
           "timeEnd": "",
           "subject": "Методика химии",
-          "teacher": "Космодемьянская C.C.",
-          "room": "H-409",
-          "building": "",
+          "teacher": "Космодемьянская С.С.",
+          "room": "н-409",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-511\t14.01.2027\t900\tМетодика химии\tКосмодемьянская C.C.\tH-409"
+          "rawText": "Методика химии Космодемьянская С.С. Кремлевская 29/1 н-409"
         },
         {
-          "id": "1e2e365dd15e1f41",
+          "id": "29dee7454dbae3f0",
           "kind": "exam",
           "date": "2027-01-18",
           "dateLabel": "18.01.2027",
@@ -755,33 +772,33 @@
           "timeStart": "15:00",
           "timeEnd": "",
           "subject": "Методы психолого-педагогической диагностики и анализа данных",
-          "teacher": "Гарифуллин P.P.",
-          "room": "H-311",
-          "building": "",
+          "teacher": "Гарифуллин Р.Р.",
+          "room": "н-311",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-511\t18.01.2027\t1500\tМетоды психолого-педагогической диагностики и анализа данных\tГарифуллин P.P.\tH-311"
+          "rawText": "Методы психолого-педагогической диагностики и анализа данных Гарифуллин Р.Р. Кремлевская 29/1 н-311"
         },
         {
-          "id": "acb9be8649b52463",
+          "id": "6f41e86a984e15ee",
           "kind": "exam",
           "date": "2027-01-21",
           "dateLabel": "21.01.2027",
           "time": "09:00",
           "timeStart": "09:00",
           "timeEnd": "",
-          "subject": "Общие теоретические основы аналитической химии.Качественный анализ",
+          "subject": "Общие теоретические основы аналитической химии. Качественный анализ",
           "teacher": "Гильманшина С.И.",
-          "room": "H-311",
-          "building": "",
+          "room": "н-311",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-511\t21.01.2027\t900\tОбщие теоретические основы аналитической химии.Качественный анализ\tГильманшина С.И.\tH-311"
+          "rawText": "Общие теоретические основы аналитической химии. Качественный анализ Гильманшина С.И. Кремлевская 29/1 н-311"
         },
         {
-          "id": "bfc8f036970d95f6",
+          "id": "fc2ccb04f85a16c9",
           "kind": "exam",
           "date": "2027-01-25",
           "dateLabel": "25.01.2027",
@@ -790,12 +807,12 @@
           "timeEnd": "",
           "subject": "Педагогическая психология",
           "teacher": "Гилемханова Э.Н.",
-          "room": "H-311",
-          "building": "",
+          "room": "н-311",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-511\t25.01.2027\t900\tПедагогическая психология\tГилемханова Э.Н.\tH-311"
+          "rawText": "Педагогическая психология Гилемханова Э.Н. Кремлевская 29/1 н-311"
         }
       ]
     },
@@ -806,21 +823,72 @@
       "major": "",
       "events": [
         {
-          "id": "c1aef405a2ae633e",
+          "id": "de38008531928023",
           "kind": "exam",
           "date": "2027-01-12",
           "dateLabel": "12.01.2027",
-          "time": "",
-          "timeStart": "",
+          "time": "10:00",
+          "timeStart": "10:00",
           "timeEnd": "",
           "subject": "Избранные главы хроматографии",
-          "teacher": "Порфирьева А.B.",
+          "teacher": "Порфирьева А.В.",
           "room": "121",
-          "building": "",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-512\t12.01.2027\t000\tИзбранные главы хроматографии\tПорфирьева А.B.\t121"
+          "rawText": "Избранные главы хроматографии Порфирьева А.В. Кремлевская 29/1 121"
+        },
+        {
+          "id": "6a39d56a697a328c",
+          "kind": "exam",
+          "date": "2027-01-12",
+          "dateLabel": "12.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Функциональные коллоидные системы",
+          "teacher": "Заиров Р.Р.",
+          "room": "320",
+          "building": "Кремлевская 29/1",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Функциональные коллоидные системы Заиров Р.Р. Кремлевская 29/1 320"
+        },
+        {
+          "id": "0d06ac411d0c30c4",
+          "kind": "exam",
+          "date": "2027-01-12",
+          "dateLabel": "12.01.2027",
+          "time": "11:00",
+          "timeStart": "11:00",
+          "timeEnd": "",
+          "subject": "Технологические основы получения и переработки композиционных материалов",
+          "teacher": "Балькаев Д.А.",
+          "room": "н-003",
+          "building": "Кремлевская 29/1",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Технологические основы получения и переработки композиционных материалов Балькаев Д.А. Кремлевская 29/1 н-003"
+        },
+        {
+          "id": "263047e578f2ad85",
+          "kind": "exam",
+          "date": "2027-01-18",
+          "dateLabel": "18.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Основы нефтехимии",
+          "teacher": "Ильясов И.Р.",
+          "room": "320",
+          "building": "Кремлевская 29/1",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Основы нефтехимии Ильясов И.Р. Кремлевская 29/1 320"
         }
       ]
     },
@@ -831,7 +899,24 @@
       "major": "",
       "events": [
         {
-          "id": "febfe03ffc72343c",
+          "id": "0b65839c21732821",
+          "kind": "exam",
+          "date": "2027-01-15",
+          "dateLabel": "15.01.2027",
+          "time": "12:00",
+          "timeStart": "12:00",
+          "timeEnd": "",
+          "subject": "Хемоинформатика",
+          "teacher": "Афонина В.А.",
+          "room": "н-513",
+          "building": "Кремлевская 29/1",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Хемоинформатика Афонина В.А. Кремлевская 29/1 н-513"
+        },
+        {
+          "id": "0de53322dfde644f",
           "kind": "exam",
           "date": "2027-01-22",
           "dateLabel": "22.01.2027",
@@ -840,12 +925,12 @@
           "timeEnd": "",
           "subject": "Интеллектуальный анализ данных в химии",
           "teacher": "Лифанов А.Д.",
-          "room": "H-513",
-          "building": "",
+          "room": "н-513",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-513\t22.01.2027\t1200\tИнтеллектуальный анализ данных в химии\tЛифанов А.Д.\tH-513"
+          "rawText": "Интеллектуальный анализ данных в химии Лифанов А.Д. Кремлевская 29/1 н-513"
         }
       ]
     },
@@ -856,7 +941,41 @@
       "major": "",
       "events": [
         {
-          "id": "deb4437fd45282f8",
+          "id": "4a229376b22db1fb",
+          "kind": "exam",
+          "date": "2027-01-13",
+          "dateLabel": "13.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Коллоидные наносистемы: получение, свойства",
+          "teacher": "Якимова Л.С.",
+          "room": "218",
+          "building": "Кремлевская 29/1",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Коллоидные наносистемы: получение, свойства Якимова Л.С. Кремлевская 29/1 218"
+        },
+        {
+          "id": "7bad236fdd5b5d31",
+          "kind": "exam",
+          "date": "2027-01-13",
+          "dateLabel": "13.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Элементоорганические полимеры",
+          "teacher": "Давлетшина Н.В.",
+          "room": "н-603",
+          "building": "Кремлевская 29/1",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Элементоорганические полимеры Давлетшина Н.В. Кремлевская 29/1 н-603"
+        },
+        {
+          "id": "81ff83a12caa2dd4",
           "kind": "exam",
           "date": "2027-01-18",
           "dateLabel": "18.01.2027",
@@ -864,13 +983,30 @@
           "timeStart": "13:30",
           "timeEnd": "",
           "subject": "Методы скрининга физиологически активных веществ",
-          "teacher": "Агафонова М.H.",
-          "room": "H-716",
-          "building": "",
+          "teacher": "Агафонова М.Н.",
+          "room": "н-716",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-514\t18.01.2027\t1330\tМетоды скрининга физиологически активных веществ\tАгафонова М.H.\tH-716"
+          "rawText": "Методы скрининга физиологически активных веществ Агафонова М.Н. Кремлевская 29/1 н-716"
+        },
+        {
+          "id": "c57cc7913b3e4808",
+          "kind": "exam",
+          "date": "2027-01-22",
+          "dateLabel": "22.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Химия природных соединений",
+          "teacher": "Немтарев А.В. Бочкова О.Д.",
+          "room": "218",
+          "building": "Кремлевская 29/1",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Химия природных соединений Немтарев А.В. Бочкова О.Д. Кремлевская 29/1 218"
         }
       ]
     },
@@ -881,21 +1017,21 @@
       "major": "",
       "events": [
         {
-          "id": "ad4594f1c5c061aa",
+          "id": "3b480c1ac111e7bd",
           "kind": "exam",
           "date": "2027-01-12",
           "dateLabel": "12.01.2027",
           "time": "10:00",
           "timeStart": "10:00",
           "timeEnd": "",
-          "subject": "Избранные главы физколлоидной ХиМиИ",
+          "subject": "Избранные главы физколлоидной химии",
           "teacher": "Миннахметова В.А.",
-          "room": "H-402",
-          "building": "",
+          "room": "н-402",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-515\t12.01.2027\t1000\tИзбранные главы физколлоидной ХиМиИ\tМиннахметова В.А.\tH-402"
+          "rawText": "Избранные главы физколлоидной химии Миннахметова В.А. Кремлевская 29/1 н-402"
         }
       ]
     },
@@ -906,7 +1042,7 @@
       "major": "",
       "events": [
         {
-          "id": "5664edb0d6e50761",
+          "id": "acfd878923aba3af",
           "kind": "exam",
           "date": "2027-01-12",
           "dateLabel": "12.01.2027",
@@ -914,30 +1050,30 @@
           "timeStart": "15:00",
           "timeEnd": "",
           "subject": "Современный эксперимент в химическом образовании",
-          "teacher": "Гайфуллина А.3.",
-          "room": "H-303",
-          "building": "",
+          "teacher": "Гайфуллина А.З.",
+          "room": "н-303",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-516\t12.01.2027\t1500\tСовременный эксперимент в химическом образовании\tГайфуллина А.3.\tH-303"
+          "rawText": "Современный эксперимент в химическом образовании Гайфуллина А.З. Кремлевская 29/1 н-303"
         },
         {
-          "id": "defb108e5f1988ea",
+          "id": "353ca2c6d77c9c75",
           "kind": "exam",
           "date": "2027-01-16",
           "dateLabel": "16.01.2027",
           "time": "09:00",
           "timeStart": "09:00",
           "timeEnd": "",
-          "subject": "Методика решения и проектирования",
+          "subject": "Методика решения и проектирования задач по химии",
           "teacher": "Сагитова Р.Н.",
-          "room": "H-303",
-          "building": "",
+          "room": "н-303",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-516\t16.01.2027\t900\tМетодика решения и проектирования\tСагитова Р.Н.\tH-303"
+          "rawText": "Методика решения и проектирования задач по химии Сагитова Р.Н. Кремлевская 29/1 н-303"
         }
       ]
     },
@@ -958,14 +1094,14 @@
           "subject": "Математика",
           "teacher": "Абзалилов Д.Ф.",
           "room": "310",
-          "building": "",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-606\t12.01.2027\t900\tМатематика\tАбзалилов Д.Ф.\t310"
+          "rawText": "Математика Абзалилов Д.Ф. Кремлевская 29/1 310"
         },
         {
-          "id": "2b700afdd9c86d39",
+          "id": "83d348217f30552f",
           "kind": "exam",
           "date": "2027-01-18",
           "dateLabel": "18.01.2027",
@@ -973,13 +1109,13 @@
           "timeStart": "09:00",
           "timeEnd": "",
           "subject": "Неорганическая химия",
-          "teacher": "Амиров P.P.",
+          "teacher": "Амиров Р.Р.",
           "room": "301",
-          "building": "",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-606\t18.01.2027\t900\tНеорганическая химия\tАмиров P.P.\t301"
+          "rawText": "Неорганическая химия Амиров Р.Р. Кремлевская 29/1 301"
         },
         {
           "id": "e2b3641e105aff40",
@@ -992,11 +1128,11 @@
           "subject": "Химия в экологии",
           "teacher": "Журавлева Ю.И.",
           "room": "310",
-          "building": "",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-606\t22.01.2027\t900\tХимия в экологии\tЖуравлева Ю.И.\t310"
+          "rawText": "Химия в экологии Журавлева Ю.И. Кремлевская 29/1 310"
         }
       ]
     },
@@ -1017,14 +1153,14 @@
           "subject": "Математика",
           "teacher": "Абзалилов Д.Ф.",
           "room": "КЗХИ",
-          "building": "",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-607\t13.01.2027\t900\tМатематика\tАбзалилов Д.Ф.\tКЗХИ"
+          "rawText": "Математика Абзалилов Д.Ф. Кремлевская 29/1 КЗХИ"
         },
         {
-          "id": "23c01caa1120eebc",
+          "id": "5a8f8349e2d4737c",
           "kind": "exam",
           "date": "2027-01-18",
           "dateLabel": "18.01.2027",
@@ -1032,13 +1168,13 @@
           "timeStart": "09:00",
           "timeEnd": "",
           "subject": "Неорганическая химия",
-          "teacher": "Амиров P.P.",
-          "room": "304",
-          "building": "302",
+          "teacher": "Амиров Р.Р.",
+          "room": "302, 304",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-607\t18.01.2027\t900\tНеорганическая химия\tАмиров P.P.\t302,304"
+          "rawText": "Неорганическая химия Амиров Р.Р. Кремлевская 29/1 302, 304"
         },
         {
           "id": "4d29fb574793d425",
@@ -1051,11 +1187,11 @@
           "subject": "Химия в экологии",
           "teacher": "Журавлева Ю.И.",
           "room": "310",
-          "building": "",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-607\t22.01.2027\t900\tХимия в экологии\tЖуравлева Ю.И.\t310"
+          "rawText": "Химия в экологии Журавлева Ю.И. Кремлевская 29/1 310"
         }
       ]
     },
@@ -1076,28 +1212,28 @@
           "subject": "Математика",
           "teacher": "Абзалилов Д.Ф.",
           "room": "КЗХИ",
-          "building": "",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-608\t14.01.2027\t900\tМатематика\tАбзалилов Д.Ф.\tКЗХИ"
+          "rawText": "Математика Абзалилов Д.Ф. Кремлевская 29/1 КЗХИ"
         },
         {
-          "id": "4fcf995a3af96d8f",
+          "id": "ae1f224148c3df0e",
           "kind": "exam",
           "date": "2027-01-18",
           "dateLabel": "18.01.2027",
-          "time": "",
-          "timeStart": "",
+          "time": "09:00",
+          "timeStart": "09:00",
           "timeEnd": "",
           "subject": "Неорганическая химия",
-          "teacher": "Амиров P.P.",
-          "room": "308",
-          "building": "307",
+          "teacher": "Амиров Р.Р.",
+          "room": "307, 308",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-608\t18.01.2027\t9000\tНеорганическая химия\tАмиров P.P.\t307,308"
+          "rawText": "Неорганическая химия Амиров Р.Р. Кремлевская 29/1 307, 308"
         },
         {
           "id": "0a7ae224f7f33b44",
@@ -1110,11 +1246,11 @@
           "subject": "Химия в экологии",
           "teacher": "Журавлева Ю.И.",
           "room": "310",
-          "building": "",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-608\t22.01.2027\t900\tХимия в экологии\tЖуравлева Ю.И.\t310"
+          "rawText": "Химия в экологии Журавлева Ю.И. Кремлевская 29/1 310"
         }
       ]
     },
@@ -1125,7 +1261,7 @@
       "major": "",
       "events": [
         {
-          "id": "11d56d5814338c3a",
+          "id": "992d93caf46b4dfb",
           "kind": "exam",
           "date": "2027-01-11",
           "dateLabel": "11.01.2027",
@@ -1133,16 +1269,16 @@
           "timeStart": "15:00",
           "timeEnd": "",
           "subject": "Роль химии в развитии естественнонаучных знаний",
-          "teacher": "Гайфуллина А.3.",
-          "room": "H-311",
-          "building": "",
+          "teacher": "Гайфуллина А.З.",
+          "room": "н-311",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-611\t11.01.2027\t1500\tРоль химии в развитии естественнонаучных знаний\tГайфуллина А.3.\tH-311"
+          "rawText": "Роль химии в развитии естественнонаучных знаний Гайфуллина А.З. Кремлевская 29/1 н-311"
         },
         {
-          "id": "a7cba265019d2b76",
+          "id": "d3245152e430d579",
           "kind": "exam",
           "date": "2027-01-15",
           "dateLabel": "15.01.2027",
@@ -1151,15 +1287,15 @@
           "timeEnd": "",
           "subject": "Введение в неорганическую химию",
           "teacher": "Низамов И.Д.",
-          "room": "H-409",
-          "building": "",
+          "room": "н-409",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-611\t15.01.2027\t900\tВведение в неорганическую химию\tНизамов И.Д.\tH-409"
+          "rawText": "Введение в неорганическую химию Низамов И.Д. Кремлевская 29/1 н-409"
         },
         {
-          "id": "335be5f41b67fc7b",
+          "id": "5f161234b455111a",
           "kind": "exam",
           "date": "2027-01-19",
           "dateLabel": "19.01.2027",
@@ -1168,12 +1304,12 @@
           "timeEnd": "",
           "subject": "Химия элементов и их соединений",
           "teacher": "Низамов И.Д.",
-          "room": "H-409",
-          "building": "",
+          "room": "н-409",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-611\t19.01.2027\t900\tХимия элементов и их соединений\tНизамов И.Д.\tH-409"
+          "rawText": "Химия элементов и их соединений Низамов И.Д. Кремлевская 29/1 н-409"
         }
       ]
     },
@@ -1184,7 +1320,7 @@
       "major": "",
       "events": [
         {
-          "id": "8099604d549192f4",
+          "id": "d03fbecccd4af714",
           "kind": "exam",
           "date": "2027-01-13",
           "dateLabel": "13.01.2027",
@@ -1193,15 +1329,15 @@
           "timeEnd": "",
           "subject": "Избранные главы аналитической химии",
           "teacher": "Медянцева Э.П.",
-          "room": "H-309",
-          "building": "",
+          "room": "н-309",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-612\t13.01.2027\t1000\tИзбранные главы аналитической химии\tМедянцева Э.П.\tH-309"
+          "rawText": "Избранные главы аналитической химии Медянцева Э.П. Кремлевская 29/1 н-309"
         },
         {
-          "id": "e41e3e5b1489acaa",
+          "id": "017ef6a5c0ed83a6",
           "kind": "exam",
           "date": "2027-01-18",
           "dateLabel": "18.01.2027",
@@ -1209,13 +1345,47 @@
           "timeStart": "10:00",
           "timeEnd": "",
           "subject": "Вольтамперометрия в биологии и медицине",
-          "teacher": "Ильина М.A.",
+          "teacher": "Ильина М.А.",
           "room": "114",
-          "building": "",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-612\t18.01.2027\t1000\tВольтамперометрия в биологии и медицине\tИльина М.A.\t114"
+          "rawText": "Вольтамперометрия в биологии и медицине Ильина М.А. Кремлевская 29/1 114"
+        },
+        {
+          "id": "d344cc53f9333989",
+          "kind": "exam",
+          "date": "2027-01-18",
+          "dateLabel": "18.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Композиционные материалы",
+          "teacher": "Амирова Л.М.",
+          "room": "н-003",
+          "building": "Кремлевская 29/1",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Композиционные материалы Амирова Л.М. Кремлевская 29/1 н-003"
+        },
+        {
+          "id": "907bd9495ff7f1b9",
+          "kind": "exam",
+          "date": "2027-01-18",
+          "dateLabel": "18.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Основы термического анализа веществ и материалов",
+          "teacher": "Герасимов А.В.",
+          "room": "н-204",
+          "building": "Кремлевская 29/1",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "Основы термического анализа веществ и материалов Герасимов А.В. Кремлевская 29/1 н-204"
         }
       ]
     },
@@ -1236,28 +1406,28 @@
           "subject": "Биоорганическая химия",
           "teacher": "Казымова М.А.",
           "room": "218",
-          "building": "",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-613\t12.01.2027\t900\tБиоорганическая химия\tКазымова М.А.\t218"
+          "rawText": "Биоорганическая химия Казымова М.А. Кремлевская 29/1 218"
         },
         {
-          "id": "cd16fd4a81c70635",
+          "id": "b05a711465b85820",
           "kind": "exam",
           "date": "2027-01-18",
           "dateLabel": "18.01.2027",
-          "time": "",
-          "timeStart": "",
+          "time": "10:00",
+          "timeStart": "10:00",
           "timeEnd": "",
           "subject": "Математические методы в химии",
           "teacher": "Лернер Э.Ю.",
-          "room": "H-513",
-          "building": "",
+          "room": "н-513",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-613\t18.01.2027\t10000\tМатематические методы в химии\tЛернер Э.Ю.\tH-513"
+          "rawText": "Математические методы в химии Лернер Э.Ю. Кремлевская 29/1 н-513"
         }
       ]
     },
@@ -1268,7 +1438,7 @@
       "major": "",
       "events": [
         {
-          "id": "e4a6ed8b9bedb9ca",
+          "id": "cd298e3ffa9dd33a",
           "kind": "exam",
           "date": "2027-01-14",
           "dateLabel": "14.01.2027",
@@ -1277,29 +1447,29 @@
           "timeEnd": "",
           "subject": "Современная супрамолекулярная химия",
           "teacher": "Стойков И.И.",
-          "room": "H-717",
-          "building": "",
+          "room": "н-717",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-614\t14.01.2027\t900\tСовременная супрамолекулярная химия\tСтойков И.И.\tH-717"
+          "rawText": "Современная супрамолекулярная химия Стойков И.И. Кремлевская 29/1 н-717"
         },
         {
-          "id": "6301e4647f7f17f7",
+          "id": "ab800e26ab58eb1e",
           "kind": "exam",
           "date": "2027-01-18",
           "dateLabel": "18.01.2027",
-          "time": "",
-          "timeStart": "",
+          "time": "09:00",
+          "timeStart": "09:00",
           "timeEnd": "",
           "subject": "Современные проблемы элементоорганической химии",
           "teacher": "Бахтиярова Ю.В.",
-          "room": "H-603",
-          "building": "",
+          "room": "н-603",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-614\t18.01.2027\t006\tСовременные проблемы элементоорганической химии\tБахтиярова Ю.В.\tH-603"
+          "rawText": "Современные проблемы элементоорганической химии Бахтиярова Ю.В. Кремлевская 29/1 н-603"
         }
       ]
     },
@@ -1310,7 +1480,7 @@
       "major": "",
       "events": [
         {
-          "id": "f36a911996083d01",
+          "id": "a96547d6161dc3a3",
           "kind": "exam",
           "date": "2027-01-14",
           "dateLabel": "14.01.2027",
@@ -1319,15 +1489,15 @@
           "timeEnd": "",
           "subject": "Современная методика и технологии обучения химии",
           "teacher": "Миннахметова В.А.",
-          "room": "H-303",
-          "building": "",
+          "room": "н-303",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-615\t14.01.2027\t900\tСовременная методика и технологии обучения химии\tМиннахметова В.А.\tH-303"
+          "rawText": "Современная методика и технологии обучения химии Миннахметова В.А. Кремлевская 29/1 н-303"
         },
         {
-          "id": "551e1506e451bfc9",
+          "id": "b25ed84186b58b27",
           "kind": "exam",
           "date": "2027-01-21",
           "dateLabel": "21.01.2027",
@@ -1336,12 +1506,12 @@
           "timeEnd": "",
           "subject": "Избранные главы неорганической химии",
           "teacher": "Низамов И.Д.",
-          "room": "H-409",
-          "building": "",
+          "room": "н-409",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-615\t21.01.2027\t1000\tИзбранные главы неорганической химии\tНизамов И.Д.\tH-409"
+          "rawText": "Избранные главы неорганической химии Низамов И.Д. Кремлевская 29/1 н-409"
         }
       ]
     },
@@ -1352,7 +1522,7 @@
       "major": "",
       "events": [
         {
-          "id": "45717c32bd29bedb",
+          "id": "ce02193873093e17",
           "kind": "exam",
           "date": "2027-01-11",
           "dateLabel": "11.01.2027",
@@ -1361,15 +1531,15 @@
           "timeEnd": "",
           "subject": "Современные проблемы и инновации в образовании",
           "teacher": "Лихачева Д.Л.",
-          "room": "H-303",
-          "building": "",
+          "room": "н-303",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-616\t11.01.2027\t1530\tСовременные проблемы и инновации в образовании\tЛихачева Д.Л.\tH-303"
+          "rawText": "Современные проблемы и инновации в образовании Лихачева Д.Л. Кремлевская 29/1 н-303"
         },
         {
-          "id": "0c832f7ed8377a11",
+          "id": "e42b5795c52dc8d7",
           "kind": "exam",
           "date": "2027-01-15",
           "dateLabel": "15.01.2027",
@@ -1378,15 +1548,15 @@
           "timeEnd": "",
           "subject": "Методология и методы педагогических исследований",
           "teacher": "Сахиева Р.Г.",
-          "room": "1",
-          "building": "229 ул. М.Межлаука",
+          "room": "229",
+          "building": "М. Межлаука 1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-616\t15.01.2027\t1730\tМетодология и методы педагогических исследований\tСахиева Р.Г.\t229 ул. М.Межлаука, 1"
+          "rawText": "Методология и методы педагогических исследований Сахиева Р.Г. М. Межлаука 1 229"
         },
         {
-          "id": "eed9b0328febb98a",
+          "id": "d9866ded9985c2d2",
           "kind": "exam",
           "date": "2027-01-19",
           "dateLabel": "19.01.2027",
@@ -1395,15 +1565,15 @@
           "timeEnd": "",
           "subject": "Теоретико-методологические основы химического образования",
           "teacher": "Гильманшина С.И.",
-          "room": "H-303",
-          "building": "",
+          "room": "н-303",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-616\t19.01.2027\t1500\tТеоретико-методологические основы химического образования\tГильманшина С.И.\tH-303"
+          "rawText": "Теоретико-методологические основы химического образования Гильманшина С.И. Кремлевская 29/1 н-303"
         },
         {
-          "id": "11d088d938a02bdf",
+          "id": "3c2e0839ed50abff",
           "kind": "exam",
           "date": "2027-01-23",
           "dateLabel": "23.01.2027",
@@ -1412,12 +1582,12 @@
           "timeEnd": "",
           "subject": "Научные основы химического образования. Теоретические основы химии",
           "teacher": "Сагитова Р.Н.",
-          "room": "H-303",
-          "building": "",
+          "room": "н-303",
+          "building": "Кремлевская 29/1",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "07-616\t23.01.2027\t1500\tНаучные основы химического образования. Теоретические основы химии\tСагитова Р.Н.\tH-303"
+          "rawText": "Научные основы химического образования. Теоретические основы химии Сагитова Р.Н. Кремлевская 29/1 н-303"
         }
       ]
     }

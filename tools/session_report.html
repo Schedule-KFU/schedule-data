@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VPare · Winter session audit</title>
+<style>
+:root{color-scheme:light dark;--paper:#fafbf9;--ink:#1b2827;--dim:#52605d;--line:#d8e0dc;--link:#046854;--warn:#973916;--bg:#fbeee3}
+@media(prefers-color-scheme:dark){:root{--paper:#131c1b;--ink:#eef3f1;--dim:#a2b4b0;--line:#344742;--link:#6cddbf;--warn:#ffb187;--bg:#48291b}}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);font:15px/1.45 system-ui,sans-serif;margin:0 auto;max-width:1520px;padding:30px 4%}
+h1{font-size:clamp(26px,4vw,42px);letter-spacing:-.04em;line-height:1.1;margin:10px 0}
+p{max-width:880px;color:var(--dim)}header{color:var(--link);font-weight:700}
+#stats{display:flex;flex-wrap:wrap;gap:18px 36px;padding:16px 0;border-block:1px solid var(--line);color:var(--dim)}
+strong{display:block;font-size:26px;color:var(--ink);font-variant-numeric:tabular-nums}
+nav{display:flex;gap:10px;flex-wrap:wrap;padding:16px 0;align-items:center}
+select,input,button{padding:9px 12px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+input{flex:1;min-width:210px}button{cursor:pointer;color:var(--link)}button:disabled{opacity:.4;cursor:default}
+a{color:var(--link);text-underline-offset:3px}small{display:block;color:var(--dim);font-size:13px;margin-top:5px}
+table{width:100%;border-collapse:collapse;text-align:left;min-width:910px}td,th{padding:13px 12px;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--dim)}td:first-child,td:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}
+td:nth-child(3){max-width:380px}td:nth-child(4){max-width:300px}td:last-child{white-space:nowrap}
+mark{background:var(--bg);color:var(--warn);border-radius:4px;padding:1px 4px}summary{cursor:pointer;color:var(--link)}
+footer{padding:24px 0;color:var(--dim)}#list{overflow:auto}#count{margin-right:auto}
+</style>
+<header>VPare &nbsp; / &nbsp; KFU &nbsp; / &nbsp; Winter 2026–2027</header>
+<h1>Winter session audit</h1>
+<p>Winter credits, exams and consultations from 12 institutes. Page numbers count from the beginning of each source PDF.</p>
+<div id="stats"></div>
+<details><summary>How to read this report</summary>
+<p>The audit checks nearby group, date and subject text as well as the start time, instructor, room and building where present. A match cannot establish the exact cell, type of assessment or completeness.</p>
+<p>Other OCR values may belong to a neighboring cell. Missing fields are empty in the snapshot. Equal start times can indicate subgroups or shared classes. Instructors can share a surname and initials.</p>
+<p>Engineering and chemistry rows were checked against a page-by-page transcript. These rows are included in the match count.</p>
+</details>
+<nav><select id="faculty" aria-label="Institute"><option value="">All institutes</option></select>
+<select id="scope" aria-label="Filter">
+<option value="all">All events</option><option value="other">Alternative values from OCR</option><option value="conflicts">Overlapping start times</option>
+<option value="reviewed">Transcribed from PDF</option>
+<option value="time">No start time</option><option value="room">No room</option>
+<option value="core">Check group, date or subject</option>
+<option value="partial">Group, date and subject matched</option><option value="full">All populated fields matched</option>
+</select><input id="query" type="search" placeholder="Group, course, instructor…" aria-label="Search"></nav>
+<nav><span id="count"></span><button id="prev">← Previous</button><button id="next">Next →</button></nav>
+<div id="list"><table><thead><tr><th>Group</th><th>Date and time</th><th>Event</th><th>Review notes</th><th>Source</th></tr></thead><tbody></tbody></table></div>
+<footer>Checked locally. PDF links open the original documents.</footer>
+<script type="application/json" id="payload">__DATA__</script>
+<script>
+const $=s=>document.querySelector(s), {rows,names,pages}=JSON.parse($('#payload').textContent)
+const fields={group:'group',date:'date',subject:'subject',room:'room',building:'building',teacher:'instructor',timeStart:'start'}
+const kinds={exam:'Exam',consultation:'Consultation',credit:'Credit',diff_credit:'Graded credit'}
+function el(tag,txt,parent){const e=document.createElement(tag);e.textContent=txt;parent.append(e);return e}
+for(const [value,name] of Object.entries(names))el('option',name,$('#faculty')).value=value
+const tests={reviewed:r=>r.reviewed,all:()=>true,other:r=>!!r.other,conflicts:r=>!!r.conflicts,time:r=>!r.timeStart,room:r=>!r.room,core:r=>!r.core,partial:r=>r.core,full:r=>!r.unmatched}
+for(const [n,label] of [[rows.length,'events'],[pages,'pages in PDF'],[rows.filter(tests.partial).length,'group, date and subject matched'],[rows.filter(tests.other).length,'rows flagged by OCR'],[rows.filter(tests.conflicts).length,'events with overlaps']]){
+ const d=el('div','',$('#stats'));el('strong',n,d);d.append(label)}
+let page=0
+const labels=s=>s.split(',').map(x=>fields[x]).join(', ')
+function render(){
+ const q=$('#query').value.toLowerCase().trim(), f=$('#faculty').value
+ const hits=rows.filter(r=>(!f||r.institute===f)&&tests[$('#scope').value](r)&&(!q||[r.group,r.subject,r.teacher,r.room,r.building,r.date,r.id].join(' ').toLowerCase().includes(q)))
+ const start=page*50, body=$('tbody');body.replaceChildren()
+ $('#prev').disabled=!page;$('#next').disabled=start+50>=hits.length
+ $('#count').textContent=hits.length? (start+1)+'–'+Math.min(hits.length,start+50)+' of '+hits.length:'No results'
+ for(const r of hits.slice(start,start+50)){
+ const tr=el('tr','',body), g=el('td',r.group,tr);el('small',names[r.institute],g)
+ const date=el('td',r.date.split('-').reverse().join('.'),tr);el('small',r.timeStart||'Time missing',date)
+ const title=el('td',r.subject,tr);el('small',[kinds[r.kind],r.teacher,r.room&&'room '+r.room,r.building].filter(Boolean).join(' · '),title)
+ const note=el('td','',tr)
+ if(r.reviewed)el('small','Transcribed from PDF',note)
+ if(r.errors)el('mark',r.errors,note)
+ if(r.other)el('mark','OCR · '+r.other.split(',').map(v=>{const [k,val]=v.split('=');return fields[k]+' '+val}).join(', '),note)
+ if(r.conflicts)el('small','Overlap · '+labels(r.conflicts),note)
+ if(r.unmatched)el('small','No match · '+labels(r.unmatched),note)
+ else el('small','Populated fields matched',note)
+ if(r.missing)el('small','Missing · '+labels(r.missing),note)
+ const src=el('td','',tr)
+ if(r.page){const a=el('a','PDF · p. '+r.page,src);a.href=r.local+'#page='+r.page;a.target='_blank';a.rel='noopener'
+ const b=el('a','KFU ↗',el('small','',src));b.href=r.url;b.target='_blank';b.rel='noopener';el('small',r.source,src)}
+ }}
+for(const id of ['#query','#faculty','#scope'])$(id).oninput=()=>{page=0;render()}
+$('#prev').onclick=()=>{page--;render()};$('#next').onclick=()=>{page++;render()};render()
+</script>
+</html>

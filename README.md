@@ -45,6 +45,31 @@ The additional institute slugs are `imm`, `chemistry`, `geology`, `ecology`, `iu
   and schedules of assessments for the apps. Add `--check` to compare them
   to the JSON snapshots without writing.
 
+### Offline winter session audit
+
+Engineering and chemistry use [page transcriptions](reviewed/) for the exact PDFs listed
+in [portal_session_review.py](portal_session_review.py). A new file digest triggers normal
+extraction. Review revised scans before updating any digest. The current chemistry publication
+for 04.05.01 repeats the 04.03.01 table, leaving the specialist program unverified.
+
+Keep local copies of the original PDFs in `.codex/kfu/<document key>.pdf`. Use the document
+keys in the source manifest. In the session parser environment, install the optional OCR
+dependencies and place the Russian [Tesseract language model](https://github.com/tesseract-ocr/tessdata_fast/blob/main/rus.traineddata)
+in `.codex/tessdata/rus.traineddata`.
+
+```sh
+python -m pip install tesserocr opencv-python-headless
+python tools/session_ocr.py .codex/kfu .codex/tessdata --jobs 4
+python audit_sessions.py .codex/kfu
+```
+
+The second OCR pass resumes by document digest. To reuse first-pass extraction caches from
+the same PDFs, add `--grid-cache .codex/kfu` to the audit command. Otherwise the audit
+replays the portal parser. Open `.codex/session-audit/index.html` for local PDF links,
+`summary.md` for counts or `events.csv` for individual checks. Nearby OCR matches and
+coincident start times are review aids. The audit cannot prove row alignment or find every
+missing event. These offline commands do not run in the scheduled update workflows.
+
 ## API Endpoints
 
 ### 📅 Schedule Endpoints

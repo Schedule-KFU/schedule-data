@@ -3,7 +3,7 @@
   "kind": "exams",
   "sourceFile": "isfn0, isfn1",
   "sourceUrl": "https://kpfu.ru/isfnmk/uchebnyj-process/raspisanie-zanyatij-i-ekzamenov",
-  "updatedAt": "2026-12-28T13:02:29Z",
+  "updatedAt": "2026-12-28T17:54:50Z",
   "academicYear": "2026/2027",
   "semester": "1 семестр 2026/2027",
   "groups": [
@@ -505,6 +505,124 @@
       ]
     },
     {
+      "id": "13.1-503",
+      "group": "13.1-503",
+      "course": "2 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "f49c67084c5c90ad",
+          "kind": "exam",
+          "date": "2027-01-09",
+          "dateLabel": "09.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Иностранный язык в профессиональной коммуникации",
+          "teacher": "Мелас С. Ноц4",
+          "room": "",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "09.00 Иностранный язык в профессиональной коммуникации Мелас С. Ноц4"
+        },
+        {
+          "id": "5c76aa4dc0cbe416",
+          "kind": "exam",
+          "date": "2027-01-12",
+          "dateLabel": "12.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Религиозная ситуация в регионах России",
+          "teacher": "Погасий А.К.",
+          "room": "1304",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "09.00 Религиозная ситуация в регионах России Погасий А.К. ауд. 1304"
+        },
+        {
+          "id": "4c4b5a6004955607",
+          "kind": "exam",
+          "date": "2027-01-15",
+          "dateLabel": "15.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Религии и конфликты в современном мире",
+          "teacher": "ГибадуллинаМ.Р. ноц4",
+          "room": "",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "09.00 Религии и конфликты в современном мире ГибадуллинаМ.Р. ноц4"
+        }
+      ]
+    },
+    {
+      "id": "13.1-504",
+      "group": "13.1-504",
+      "course": "2 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "4a732a9b05445c41",
+          "kind": "exam",
+          "date": "2027-01-09",
+          "dateLabel": "09.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Иностранный язык в профессиональной коммуникации",
+          "teacher": "Мелас С. Ноц4",
+          "room": "",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "09.00 Иностранный язык в профессиональной коммуникации Мелас С. Ноц4"
+        },
+        {
+          "id": "4ffe565c83fb4485",
+          "kind": "exam",
+          "date": "2027-01-12",
+          "dateLabel": "12.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Религиозная ситуация в регионах России",
+          "teacher": "Погасий А.К.",
+          "room": "1304",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "09.00 Религиозная ситуация в регионах России Погасий А.К. ауд. 1304"
+        },
+        {
+          "id": "c432a9cedc58caa1",
+          "kind": "exam",
+          "date": "2027-01-15",
+          "dateLabel": "15.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Религии и конфликты в современном мире",
+          "teacher": "ГибадуллинаМ.Р. ноц4",
+          "room": "",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "09.00 Религии и конфликты в современном мире ГибадуллинаМ.Р. ноц4"
+        }
+      ]
+    },
+    {
       "id": "13.1-505",
       "group": "13.1-505",
       "course": "2 курс (магистратура)",
@@ -707,6 +825,56 @@
       ]
     },
     {
+      "id": "13.1-603",
+      "group": "13.1-603",
+      "course": "1 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "374235437bcde227",
+          "kind": "exam",
+          "date": "2027-01-13",
+          "dateLabel": "13.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "История религий",
+          "teacher": "Александрова Н.Н. ноц!",
+          "room": "",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "09.00 История религий Александрова Н.Н. ноц!"
+        }
+      ]
+    },
+    {
+      "id": "13.1-604",
+      "group": "13.1-604",
+      "course": "1 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "5c52fe82a913c91c",
+          "kind": "exam",
+          "date": "2027-01-13",
+          "dateLabel": "13.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "История религий",
+          "teacher": "Александрова Н.Н. ноц!",
+          "room": "",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "09.00 История религий Александрова Н.Н. ноц!"
+        }
+      ]
+    },
+    {
       "id": "13.1-605",
       "group": "13.1-605",
       "course": "1 курс (магистратура)",
@@ -808,6 +976,31 @@
       ]
     },
     {
+      "id": "13.2-300",
+      "group": "13.2-300",
+      "course": "4 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "1d1be95570294979",
+          "kind": "exam",
+          "date": "2027-01-12",
+          "dateLabel": "12.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Проектная деятельность в организации",
+          "teacher": "Берман С.С.",
+          "room": "1513",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "09.00 Проектная деятельность в организации Берман С.С. ауд.1513"
+        }
+      ]
+    },
+    {
       "id": "13.2-301А",
       "group": "13.2-301А",
       "course": "4 курс",
@@ -863,6 +1056,48 @@
           "subgroup": null,
           "isElective": false,
           "rawText": "о9.оо Местное самоуправление и муниципальная политика Фазулов А.Р. ауд.1303"
+        }
+      ]
+    },
+    {
+      "id": "13.2-302",
+      "group": "13.2-302",
+      "course": "4 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "b461225c353c8ff1",
+          "kind": "exam",
+          "date": "2027-01-12",
+          "dateLabel": "12.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Этносоциология",
+          "teacher": "Низамова Л.Р.",
+          "room": "1608",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "09.00 Этносоциология Низамова Л.Р. aуд.1608"
+        },
+        {
+          "id": "cb06ecdaffea4c91",
+          "kind": "exam",
+          "date": "2027-01-15",
+          "dateLabel": "15.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Маркетинг (маркетинговые исследования)",
+          "teacher": "Гарифзянова А.Р.",
+          "room": "1608",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "09.00 Маркетинг (маркетинговые исследования) Гарифзянова А.Р. aуд.1608"
         }
       ]
     },
@@ -926,6 +1161,31 @@
       ]
     },
     {
+      "id": "13.2-400",
+      "group": "13.2-400",
+      "course": "3 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "a70a3cfdfd5787df",
+          "kind": "exam",
+          "date": "2027-01-12",
+          "dateLabel": "12.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Политическая конфликтология Мансуров Т.3. Рахматуллина-1",
+          "teacher": "",
+          "room": "3",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "09.00 Политическая конфликтология Мансуров Т.3. Рахматуллина-1 ауд.3"
+        }
+      ]
+    },
+    {
       "id": "13.2-401А",
       "group": "13.2-401А",
       "course": "3 курс",
@@ -964,6 +1224,31 @@
           "subgroup": null,
           "isElective": false,
           "rawText": "09.00 Политический менеджмент Зарипова А.Р. ауд.1302"
+        }
+      ]
+    },
+    {
+      "id": "13.2-402",
+      "group": "13.2-402",
+      "course": "3 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "5a2e7d847f53baef",
+          "kind": "exam",
+          "date": "2027-01-14",
+          "dateLabel": "14.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Социальная антропология",
+          "teacher": "Козлов В.Е.",
+          "room": "1608",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "09.00 Социальная антропология Козлов В.Е. ауд.1608"
         }
       ]
     },
@@ -1052,6 +1337,31 @@
       ]
     },
     {
+      "id": "13.2-502",
+      "group": "13.2-502",
+      "course": "2 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "1703876cab49aa2f",
+          "kind": "exam",
+          "date": "2027-01-14",
+          "dateLabel": "14.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Социальная психология",
+          "teacher": "Шамсутдинова И.И.",
+          "room": "1607",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "09.00 Социальная психология Шамсутдинова И.И. ауд.1607"
+        }
+      ]
+    },
+    {
       "id": "13.2-503",
       "group": "13.2-503",
       "course": "2 курс",
@@ -1119,6 +1429,48 @@
       ]
     },
     {
+      "id": "13.2-505",
+      "group": "13.2-505",
+      "course": "2 курс (магистратура)",
+      "major": "",
+      "events": [
+        {
+          "id": "00b864b100cbf739",
+          "kind": "exam",
+          "date": "2027-01-11",
+          "dateLabel": "11.01.2027",
+          "time": "17:30",
+          "timeStart": "17:30",
+          "timeEnd": "",
+          "subject": "Бизнес-медиация: процедура,документационное обеспечение и супервизия",
+          "teacher": "Маврин О.В.",
+          "room": "",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "17.30 Бизнес-медиация: процедура,документационное обеспечение и супервизия Маврин О.В."
+        },
+        {
+          "id": "7efb431283a9a3d6",
+          "kind": "exam",
+          "date": "2027-01-14",
+          "dateLabel": "14.01.2027",
+          "time": "17:30",
+          "timeStart": "17:30",
+          "timeEnd": "",
+          "subject": "Конфликты в денежной и банковской сфере",
+          "teacher": "Авдонина С.Г. Рахматуллина-1",
+          "room": "1",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "17.30 Конфликты в денежной и банковской сфере Авдонина С.Г. Рахматуллина-1 aud.1"
+        }
+      ]
+    },
+    {
       "id": "13.2-507",
       "group": "13.2-507",
       "course": "2 курс (магистратура)",
@@ -1174,6 +1526,48 @@
           "subgroup": null,
           "isElective": false,
           "rawText": "17.30 Инновационные технологии конструирования медиаобразов Липатова А.В. ауд.1608"
+        }
+      ]
+    },
+    {
+      "id": "13.2-600",
+      "group": "13.2-600",
+      "course": "1 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "e6df73cb88ed8bac",
+          "kind": "exam",
+          "date": "2027-01-11",
+          "dateLabel": "11.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Введение в конфликтологию Мансуров Т.3.",
+          "teacher": "",
+          "room": "1301",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "09.00 Введение в конфликтологию Мансуров Т.3. ayд.1301"
+        },
+        {
+          "id": "f4d5688f72c9679d",
+          "kind": "exam",
+          "date": "2027-01-14",
+          "dateLabel": "14.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Основы переговоров и посредничества",
+          "teacher": "Павлова В.А. Рахматуллина-1",
+          "room": "3",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "09.00 Основы переговоров и посредничества Павлова В.А. Рахматуллина-1 ауд.3"
         }
       ]
     },
@@ -1262,6 +1656,48 @@
       ]
     },
     {
+      "id": "13.2-602Б",
+      "group": "13.2-602Б",
+      "course": "1 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "c427e996f596fad7",
+          "kind": "exam",
+          "date": "2027-01-12",
+          "dateLabel": "12.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "История социологии",
+          "teacher": "Максимова О.А.",
+          "room": "1607",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "09.00 История социологии Максимова О.А. ауд.1607"
+        },
+        {
+          "id": "6a7d7a3b9e902915",
+          "kind": "exam",
+          "date": "2027-01-15",
+          "dateLabel": "15.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Введение в специальность",
+          "teacher": "Шамсутдинова И.И.",
+          "room": "1607",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "09.00 Введение в специальность Шамсутдинова И.И. ауд.1607"
+        }
+      ]
+    },
+    {
       "id": "13.2-603",
       "group": "13.2-603",
       "course": "1 курс",
@@ -1325,6 +1761,31 @@
           "subgroup": null,
           "isElective": false,
           "rawText": "о9.0о Основы переговоров и посредничества Павлова В.А. Рахматуллина-1 ауд.1"
+        }
+      ]
+    },
+    {
+      "id": "13.2-605",
+      "group": "13.2-605",
+      "course": "1 курс (магистратура)",
+      "major": "",
+      "events": [
+        {
+          "id": "dffd2a9f35c48a7e",
+          "kind": "exam",
+          "date": "2027-01-13",
+          "dateLabel": "13.01.2027",
+          "time": "17:30",
+          "timeStart": "17:30",
+          "timeEnd": "",
+          "subject": "Научно-исследовательская работа в сфере конфликтологии Мансуров Т.3. Рахматуллина-1",
+          "teacher": "",
+          "room": "1",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "17.30 Научно-исследовательская работа в сфере конфликтологии Мансуров Т.3. Рахматуллина-1 aud.1"
         }
       ]
     },

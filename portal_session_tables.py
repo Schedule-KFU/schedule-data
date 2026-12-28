@@ -79,11 +79,24 @@ def grid(doc, lines):
     for line in lines:
         cells = line.split("\t")
         header = re.sub(r"(?<=\d) +(?=[.\d-])|(?<=[.-]) +(?=\d)", "", line)
+        if doc.startswith("isfn"):
+            # OCR inserts spaces inside individual IDs. Keep adjacent IDs separate.
+            header = re.sub(r"1 *3 *\. *[12] *- *\d *\d *\d[А-Яа-яA-Za-z]?",
+                            lambda m: m[0].replace(" ", ""), line)
         if doc.startswith("iuef"):
             header = re.sub(r"(?<!\d)14([165])-(?=\d{3})", r"14.\1-", header)
         if GROUP.search(header):
             columns = {i: GROUP.findall(cell) for i, cell in enumerate(header.split("\t")) if GROUP.search(cell)}
-            if doc.startswith("iuef"):
+            if doc.startswith("isfn") and len(cells) == 1:
+                # The sociology table prints both subdivisions in one header.
+                columns = {}
+                for gid in GROUP.findall(header):
+                    last = columns.get(len(columns), [])
+                    if last and last[0].lower().endswith(("a", "а")) and gid[:-1] == last[0][:-1] and gid[-1] in "6бБ":
+                        last.append(gid[:-1] + "Б")
+                    else:
+                        columns[len(columns) + 1] = [gid]
+            elif doc.startswith("iuef"):
                 columns = {i: ids for i, ids in columns.items() if i and len(ids) == 1}
             elif len(cells) == 1:
                 ids = GROUP.findall(header)
@@ -92,7 +105,23 @@ def grid(doc, lines):
             continue
         if not columns:
             continue
-        if doc == "imm0":
+        if doc.startswith("isfn") and min(columns) == 2:
+            # The left border sometimes produces a phantom column in only part
+            # of the page. Anchor each fragment to its own date column.
+            first = min(columns)
+            if max(columns) - first + 1 != len(columns):
+                continue
+            offset = 1 if not cells[0].strip() and len(cells) > 1 else 0
+            day = parse_day(cells[offset])
+            values = cells[offset+1:]
+            if len(values) > len(columns):
+                filled = [c for c in values if c.strip()]
+                if len(filled) == len(columns):
+                    values = filled
+                elif any(c.strip() for c in values[len(columns):]):
+                    continue
+            cells = [""] * first + values
+        elif doc == "imm0":
             # The second printed sheet begins with subjects, with dates down the middle.
             dates = {parse_day(c) for c in cells if re.match(r"^\d{1,2}\.01\s", c)}
             day = next(iter(dates)) if len(dates) == 1 else None
@@ -121,13 +150,25 @@ def grid(doc, lines):
 def row_tables(doc, lines):
     """Explicit group rows and six-column lists under an individual group heading."""
     group = None
+    graded = False
     for line in lines:
+        if doc.startswith("ifmk"):
+            # Scanned faculty codes sometimes have a zero in place of the dot.
+            # Restrict correction to the three known departments in these lists.
+            line = re.sub(r"(?<!\d)100([123])-(?=\d{3}\b)", r"10.\1-", line)
+            line = re.sub(r"(?<!\d)10Л-(?=\d{3}\b)", "10.1-", line)
+            line = re.sub(r"(?<!\d)10-?3-(?=\d{3}\b)", "10.3-", line)
+            heading = " ".join(line.lower().replace("ё", "е").split())
+            if re.fullmatch(r"зачеты?( с оценкой)?", heading):
+                graded = "оценкой" in heading
+                continue
         cells = [c.strip() for c in line.split("\t")]
         if doc.startswith(("ipo", "ifmk")):
             # Unreadable heading must invalidate the preceding group, including on the same page.
             if GROUP.search(line) or re.search(r"групп[аы]|курс,?\s*гр|10[.Л,]?-\d{3}", line, re.I):
                 ids = GROUP.findall(line)
                 group = ids[0] if len(ids) == 1 else None
+                graded = False
                 continue
         else:
             group = cells[0] if GROUP.fullmatch(cells[0]) else None
@@ -148,7 +189,10 @@ def row_tables(doc, lines):
                 _, subject, place, teacher, dt, time = cells
         else:
             _, subject, teacher, dt, time, place = cells
-        yield group, event(doc, parse_day(dt), subject, teacher, time, place, line)
+        item = event(doc, parse_day(dt), subject, teacher, time, place, line)
+        if item and graded and item["kind"] == "credit":
+            item["kind"] = "diff_credit"
+        yield group, item
 
 
 def international(doc, lines):

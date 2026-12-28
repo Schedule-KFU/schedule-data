@@ -3,10 +3,103 @@
   "kind": "exams",
   "sourceFile": "ifmk1, ifmk4, ifmk6",
   "sourceUrl": "https://drive.google.com/drive/folders/1NkE2dqI0MJNIr8pX2gKBrTcdqy2B8iBI?usp=sharing",
-  "updatedAt": "2026-12-28T13:04:22Z",
+  "updatedAt": "2026-12-28T17:50:57Z",
   "academicYear": "2026/2027",
   "semester": "1 семестр 2026/2027",
   "groups": [
+    {
+      "id": "10.1-205",
+      "group": "10.1-205",
+      "course": "5 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "87c838e3a25ba7de",
+          "kind": "exam",
+          "date": "2027-01-09",
+          "dateLabel": "09.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Практический курс второго иностранногоязыка",
+          "teacher": "Тулусина Е.А. Мухамадьярова А.Ф.",
+          "room": "423 443",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "З\tПрактический курс второго иностранногоязыка\t09.01.2027\t10:00\t423 443\tТулусина Е.А. Мухамадьярова А.Ф."
+        },
+        {
+          "id": "a5ee5e940a7e4423",
+          "kind": "exam",
+          "date": "2027-01-12",
+          "dateLabel": "12.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Практический курс английского языка",
+          "teacher": "Яшина М.Е.",
+          "room": "443",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tПрактический курс английского языка\t12.01.2027\tА: 09:00 в: 13:00\t443\tЯшина М.Е."
+        },
+        {
+          "id": "9ab32e90c73300a1",
+          "kind": "exam",
+          "date": "2027-01-15",
+          "dateLabel": "15.01.2027",
+          "time": "12:10",
+          "timeStart": "12:10",
+          "timeEnd": "",
+          "subject": "Теоретический курс второго иностранногоязыка",
+          "teacher": "ИвановаТ.К.",
+          "room": "504",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "4\tТеоретический курс второго иностранногоязыка\t15.01.2027\t12:10\t504\tИвановаТ.К."
+        },
+        {
+          "id": "4a761db20324c7a1",
+          "kind": "exam",
+          "date": "2027-01-18",
+          "dateLabel": "18.01.2027",
+          "time": "13:50",
+          "timeStart": "13:50",
+          "timeEnd": "",
+          "subject": "Лингвострановеден ие (английский язык)",
+          "teacher": "Гурьянова КА.",
+          "room": "504",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "2\tЛингвострановеден ие (английский язык)\t18.01.2027\t13:50\t504\tГурьянова КА."
+        },
+        {
+          "id": "d304baecfec24ccb",
+          "kind": "exam",
+          "date": "2027-01-21",
+          "dateLabel": "21.01.2027",
+          "time": "14:00",
+          "timeStart": "14:00",
+          "timeEnd": "",
+          "subject": "Цифровые в ресурсы обучении иностранным языкам",
+          "teacher": "Яшина МОЕ.",
+          "room": "403",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "5\tЦифровые в ресурсы обучении иностранным языкам\t21.01.2027\t14:00\t403\tЯшина МОЕ."
+        }
+      ]
+    },
     {
       "id": "10.1-206",
       "group": "10.1-206",
@@ -97,6 +190,48 @@
           "subgroup": null,
           "isElective": false,
           "rawText": "\tПрактический курс второго иностранногоязыка\t22.01.2027\t13:50\t423 404\tНазарова геи. НадияДуликун"
+        }
+      ]
+    },
+    {
+      "id": "10.1-207",
+      "group": "10.1-207",
+      "course": "5 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "58d0f80beed3683a",
+          "kind": "exam",
+          "date": "2027-01-11",
+          "dateLabel": "11.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Практический курс английского языка",
+          "teacher": "Гатиятуллина Г.М.",
+          "room": "421",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tПрактический курс английского языка\t11.01.2027\t9:00\t421\tГатиятуллина Г.М."
+        },
+        {
+          "id": "698fcf0c0abd4178",
+          "kind": "exam",
+          "date": "2027-01-25",
+          "dateLabel": "25.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Лингвострановеден (английский ие язык)",
+          "teacher": "Гурьянова К.-А.",
+          "room": "421",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "2\tЛингвострановеден (английский ие язык)\t25.01.2027\t9:00\t421\tГурьянова К.-А."
         }
       ]
     },
@@ -328,6 +463,99 @@
       ]
     },
     {
+      "id": "10.1-401",
+      "group": "10.1-401",
+      "course": "3 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "f978821ae87902f5",
+          "kind": "exam",
+          "date": "2027-01-11",
+          "dateLabel": "11.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Практическая грамматика английскогоязыка",
+          "teacher": "Жмурко лес.",
+          "room": "406",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "З\tПрактическая грамматика английскогоязыка\t11.01.2027\t9:00\t406\tЖмурко лес."
+        },
+        {
+          "id": "3cead2ef86aa86bd",
+          "kind": "exam",
+          "date": "2027-01-15",
+          "dateLabel": "15.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Литература рубежа XIX ХХ веков",
+          "teacher": "Несмелова0.0.",
+          "room": "407",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "2\tЛитература рубежа XIX ХХ веков\t15.01.2027\t9:00\t407\tНесмелова0.0."
+        },
+        {
+          "id": "9969441ec7ca2128",
+          "kind": "exam",
+          "date": "2027-01-19",
+          "dateLabel": "19.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Историярусской литературы",
+          "teacher": "Афанасьев А.С.",
+          "room": "406",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "4\tИсториярусской литературы\t19.01.2027\t9:00\t406\tАфанасьев А.С."
+        },
+        {
+          "id": "6d4d7a1cc7d01854",
+          "kind": "exam",
+          "date": "2027-01-22",
+          "dateLabel": "22.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Стилистика английскогоязыка",
+          "teacher": "Гималетдинова Г.К.",
+          "room": "401",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tСтилистика английскогоязыка\t22.01.2027\t9:00\t401\tГималетдинова Г.К."
+        },
+        {
+          "id": "4707643106845a07",
+          "kind": "exam",
+          "date": "2027-01-25",
+          "dateLabel": "25.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Практический курс английского языка",
+          "teacher": "Халитова Л.К.",
+          "room": "401",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "5\tПрактический курс английского языка\t25.01.2027\t9:00\t401\tХалитова Л.К."
+        }
+      ]
+    },
+    {
       "id": "10.1-403",
       "group": "10.1-403",
       "course": "3 курс",
@@ -366,6 +594,31 @@
           "subgroup": null,
           "isElective": false,
           "rawText": "5\tМетодикаобучения и воспитания в области второгоиностранного языка\t25.01.2027\tА: 09.00 в: 12.10\t404 406\tМухамадьярова А.Ф. Назарова геи."
+        }
+      ]
+    },
+    {
+      "id": "10.1-404",
+      "group": "10.1-404",
+      "course": "3 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "d919bfbaadc81a4d",
+          "kind": "exam",
+          "date": "2027-01-09",
+          "dateLabel": "09.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Практический курс английского языка",
+          "teacher": "Муфазалова Н,И,",
+          "room": "428",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tПрактический курс английского языка\t09.01.2027\t10:00\t428\tМуфазалова Н,И,"
         }
       ]
     },
@@ -657,6 +910,31 @@
       ]
     },
     {
+      "id": "10.1-502",
+      "group": "10.1-502",
+      "course": "2 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "333a271c13d5dc2b",
+          "kind": "exam",
+          "date": "2027-01-15",
+          "dateLabel": "15.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Иностранный язык",
+          "teacher": "ЖмуркоЛС",
+          "room": "406",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "З\tИностранный язык\t15.01.2027\t10:00\t406\tЖмуркоЛС"
+        }
+      ]
+    },
+    {
       "id": "10.1-503",
       "group": "10.1-503",
       "course": "2 курс",
@@ -729,6 +1007,82 @@
           "subgroup": null,
           "isElective": false,
           "rawText": "2\tМетодыпсихолого- педагогической диагностики и анализа данных\t22.01.2027\t9:00\t406\tХаматвалееваД.Гв"
+        }
+      ]
+    },
+    {
+      "id": "10.1-504",
+      "group": "10.1-504",
+      "course": "2 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "54e45680a1bc6b02",
+          "kind": "exam",
+          "date": "2027-01-12",
+          "dateLabel": "12.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Практический курс второгоиностранного языка",
+          "teacher": "Мамаева А.Д. Тулусина ЕВА.",
+          "room": "421 408",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "4\tПрактический курс второгоиностранного языка\t12.01.2027\t9:00\t421 408\tМамаева А.Д. Тулусина ЕВА."
+        },
+        {
+          "id": "7400d984edeefd10",
+          "kind": "exam",
+          "date": "2027-01-15",
+          "dateLabel": "15.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Практический курс английского языка",
+          "teacher": "ПавловаЮ.И.",
+          "room": "421",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tПрактический курс английского языка\t15.01.2027\t9:00\t421\tПавловаЮ.И."
+        },
+        {
+          "id": "14c969127f0086e7",
+          "kind": "exam",
+          "date": "2027-01-18",
+          "dateLabel": "18.01.2027",
+          "time": "12:10",
+          "timeStart": "12:10",
+          "timeEnd": "",
+          "subject": "Теория и практики воспитания",
+          "teacher": "Ахмадуллина Р.М,",
+          "room": "421",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "\tТеория и практики воспитания\t18.01.2027\t12:10\t421\tАхмадуллина Р.М,"
+        },
+        {
+          "id": "6e036ded0ced419a",
+          "kind": "exam",
+          "date": "2027-01-21",
+          "dateLabel": "21.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Методыпсихолого- педагогической диагностики и анализа данных",
+          "teacher": "ХаматвапееваДОГ.",
+          "room": "402",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "2\tМетодыпсихолого- педагогической диагностики и анализа данных\t21.01.2027\t9:00\t402\tХаматвапееваДОГ."
         }
       ]
     },
@@ -834,6 +1188,48 @@
       ]
     },
     {
+      "id": "10.1-507",
+      "group": "10.1-507",
+      "course": "2 курс (магистратура)",
+      "major": "",
+      "events": [
+        {
+          "id": "1a150f5a9e3ffe4c",
+          "kind": "exam",
+          "date": "2027-01-11",
+          "dateLabel": "11.01.2027",
+          "time": "",
+          "timeStart": "",
+          "timeEnd": "",
+          "subject": "Деловойиностранный язык",
+          "teacher": "Мартынова ЕВ.",
+          "room": "407",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tДеловойиностранный язык\t11.01.2027\t15,50\t407\tМартынова ЕВ."
+        },
+        {
+          "id": "ba0988f8a06c5e9c",
+          "kind": "exam",
+          "date": "2027-01-18",
+          "dateLabel": "18.01.2027",
+          "time": "15:50",
+          "timeStart": "15:50",
+          "timeEnd": "",
+          "subject": "Методылингвистических исследований",
+          "teacher": "Гафиятова Э.В.",
+          "room": "421",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "2\tМетодылингвистических исследований\t18.01.2027\t15:50\t421\tГафиятова Э.В."
+        }
+      ]
+    },
+    {
       "id": "10.1-508",
       "group": "10.1-508",
       "course": "2 курс (магистратура)",
@@ -910,6 +1306,99 @@
       ]
     },
     {
+      "id": "10.1-512",
+      "group": "10.1-512",
+      "course": "2 курс (магистратура)",
+      "major": "",
+      "events": [
+        {
+          "id": "c0ba450461fde55b",
+          "kind": "exam",
+          "date": "2027-01-11",
+          "dateLabel": "11.01.2027",
+          "time": "15:50",
+          "timeStart": "15:50",
+          "timeEnd": "",
+          "subject": "Инновационныетехнологии в обучении иностранным языкам",
+          "teacher": "ЛитвиненкоЕ.В.",
+          "room": "421",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "з\tИнновационныетехнологии в обучении иностранным языкам\t11.01.2027\t15.50\t421\tЛитвиненкоЕ.В."
+        },
+        {
+          "id": "fe74d4d2cfadcf45",
+          "kind": "exam",
+          "date": "2027-01-16",
+          "dateLabel": "16.01.2027",
+          "time": "12:00",
+          "timeStart": "12:00",
+          "timeEnd": "",
+          "subject": "К/В Английский язык",
+          "teacher": "Антех ДжойсДеден",
+          "room": "403",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tК/В Английский язык\t16.01.2027\t12:00\t403\tАнтех ДжойсДеден"
+        },
+        {
+          "id": "7587a71aef65cd1e",
+          "kind": "exam",
+          "date": "2027-01-16",
+          "dateLabel": "16.01.2027",
+          "time": "12:00",
+          "timeStart": "12:00",
+          "timeEnd": "",
+          "subject": "К/В Китайский язык",
+          "teacher": "МадинаХабудуаси",
+          "room": "404",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "2\tК/В Китайский язык\t16.01.2027\t12:00\t404\tМадинаХабудуаси"
+        },
+        {
+          "id": "d521584ec03c19ae",
+          "kind": "exam",
+          "date": "2027-01-20",
+          "dateLabel": "20.01.2027",
+          "time": "15:50",
+          "timeStart": "15:50",
+          "timeEnd": "",
+          "subject": "Тренингпрофессионального общенияна иностранном языке",
+          "teacher": "ФархадБадур",
+          "room": "407",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "5\tТренингпрофессионального общенияна иностранном языке\t20.01.2027\t15:50\t407\tФархадБадур"
+        },
+        {
+          "id": "13e2fc34ac636885",
+          "kind": "exam",
+          "date": "2027-01-23",
+          "dateLabel": "23.01.2027",
+          "time": "12:10",
+          "timeStart": "12:10",
+          "timeEnd": "",
+          "subject": "Современные прагматические и дискурсивныеисследования",
+          "teacher": "Насибуллова Г.Р.",
+          "room": "406",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "4\tСовременные прагматические и дискурсивныеисследования\t23.01.2027\t12:10\t406\tНасибуллова Г.Р."
+        }
+      ]
+    },
+    {
       "id": "10.1-514",
       "group": "10.1-514",
       "course": "2 курс (магистратура)",
@@ -982,6 +1471,48 @@
           "subgroup": null,
           "isElective": false,
           "rawText": "1\tДеловойиностранный язык\t21.01.2027\t15:50\t421\tНурутдинова АР,"
+        }
+      ]
+    },
+    {
+      "id": "10.1-515",
+      "group": "10.1-515",
+      "course": "2 курс (магистратура)",
+      "major": "",
+      "events": [
+        {
+          "id": "8bdbd5f6666dc8d2",
+          "kind": "exam",
+          "date": "2027-01-12",
+          "dateLabel": "12.01.2027",
+          "time": "15:50",
+          "timeStart": "15:50",
+          "timeEnd": "",
+          "subject": "Мониторинг результатов подготовки к международномуэкзамену Teaching knowledge Test (ТКТ)",
+          "teacher": "Букач ООВ,",
+          "room": "406",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "2\tМониторинг результатов подготовки к международномуэкзамену Teaching knowledge Test (ТКТ)\t12.01.2027\t15:50\t406\tБукач ООВ,"
+        },
+        {
+          "id": "a5496b7e0b8c436f",
+          "kind": "exam",
+          "date": "2027-01-15",
+          "dateLabel": "15.01.2027",
+          "time": "",
+          "timeStart": "",
+          "timeEnd": "",
+          "subject": "Практический курс английского языка",
+          "teacher": "Валиуллина Фам.",
+          "room": "406",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tПрактический курс английского языка\t15.01.2027\t15030\t406\tВалиуллина Фам."
         }
       ]
     },
@@ -1264,6 +1795,90 @@
       ]
     },
     {
+      "id": "10.1-612",
+      "group": "10.1-612",
+      "course": "1 курс (магистратура)",
+      "major": "",
+      "events": [
+        {
+          "id": "5a1daf301ff718b6",
+          "kind": "exam",
+          "date": "2027-01-13",
+          "dateLabel": "13.01.2027",
+          "time": "15:50",
+          "timeStart": "15:50",
+          "timeEnd": "",
+          "subject": "Современные проблемы и инновации в образовании",
+          "teacher": "Ахмадуллина Рам.",
+          "room": "401",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tСовременные проблемы и инновации в образовании\t13.01.2027\t1550\t401\tАхмадуллина Рам."
+        },
+        {
+          "id": "a95253c48c287d98",
+          "kind": "exam",
+          "date": "2027-01-19",
+          "dateLabel": "19.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Научные основы образования в областианглийского языка",
+          "teacher": "ГазизоваА.И.",
+          "room": "401",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "З\tНаучные основы образования в областианглийского языка\t19.01.2027\t9:00\t401\tГазизоваА.И."
+        }
+      ]
+    },
+    {
+      "id": "10.1-614",
+      "group": "10.1-614",
+      "course": "1 курс (магистратура)",
+      "major": "",
+      "events": [
+        {
+          "id": "b6e80f497eab4b51",
+          "kind": "exam",
+          "date": "2027-01-11",
+          "dateLabel": "11.01.2027",
+          "time": "15:50",
+          "timeStart": "15:50",
+          "timeEnd": "",
+          "subject": "История и методология науки",
+          "teacher": "Шакирова Даша",
+          "room": "406",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "2\tИстория и методология науки\t11.01.2027\t15.50\t406\tШакирова Даша"
+        },
+        {
+          "id": "804cb0f1ab66976a",
+          "kind": "exam",
+          "date": "2027-01-20",
+          "dateLabel": "20.01.2027",
+          "time": "15:50",
+          "timeStart": "15:50",
+          "timeEnd": "",
+          "subject": "Филология в системе современного гуманитарного знания",
+          "teacher": "Денмухаметова ЭН.",
+          "room": "403",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tФилология в системе современного гуманитарного знания\t20.01.2027\t15.50\t403\tДенмухаметова ЭН."
+        }
+      ]
+    },
+    {
       "id": "10.2-202",
       "group": "10.2-202",
       "course": "5 курс",
@@ -1287,7 +1902,32 @@
           "rawText": "1\tТатарская литература 1965-85 годов\t11.01.2027\t\t104\tЮсупова НОМ. , Гайнуллина Г.Р."
         },
         {
-          "id": "d6a90a7ef7c21ea8",
+          "id": "bfd6424ad37f94c9",
+          "kind": "exam",
+          "date": "2027-01-18",
+          "dateLabel": "18.01.2027",
+          "time": "13:50",
+          "timeStart": "13:50",
+          "timeEnd": "",
+          "subject": "Методикаобучения как татарскомуязыку неродному",
+          "teacher": "Шакирова Г.Р.",
+          "room": "107",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "З\tМетодикаобучения как татарскомуязыку неродному\t18.01.2027\t13:50\t107\tШакирова Г.Р."
+        }
+      ]
+    },
+    {
+      "id": "10.2-220",
+      "group": "10.2-220",
+      "course": "5 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "5325136f841f1805",
           "kind": "exam",
           "date": "2027-01-12",
           "dateLabel": "12.01.2027",
@@ -1304,7 +1944,7 @@
           "rawText": "1\tПрактический курс английского языка\t12.01.2027\t12:00\t106\tМакаров И.М."
         },
         {
-          "id": "cf3e8e5013c1238c",
+          "id": "2cc3f08190e62002",
           "kind": "exam",
           "date": "2027-01-15",
           "dateLabel": "15.01.2027",
@@ -1319,23 +1959,65 @@
           "subgroup": null,
           "isElective": false,
           "rawText": "2\tПрактический курс второго иностранногоязыка\t15.01.2027\t14:00\t109\tШакирова Д.Ш."
-        },
+        }
+      ]
+    },
+    {
+      "id": "10.2-221",
+      "group": "10.2-221",
+      "course": "5 курс",
+      "major": "",
+      "events": [
         {
-          "id": "bfd6424ad37f94c9",
+          "id": "61294ff17416ca13",
           "kind": "exam",
-          "date": "2027-01-18",
-          "dateLabel": "18.01.2027",
-          "time": "13:50",
-          "timeStart": "13:50",
+          "date": "2027-01-11",
+          "dateLabel": "11.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
           "timeEnd": "",
-          "subject": "Методикаобучения как татарскомуязыку неродному",
-          "teacher": "Шакирова Г.Р.",
-          "room": "107",
+          "subject": "Теориявероятностей и математическая статистика",
+          "teacher": "Гарипов И,Б.",
+          "room": "331",
           "building": "",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "З\tМетодикаобучения как татарскомуязыку неродному\t18.01.2027\t13:50\t107\tШакирова Г.Р."
+          "rawText": "1\tТеориявероятностей и математическая статистика\t11.01.2027\t09:00\t331\tГарипов И,Б."
+        },
+        {
+          "id": "e4548a2fdf31bea2",
+          "kind": "exam",
+          "date": "2027-01-14",
+          "dateLabel": "14.01.2027",
+          "time": "14:00",
+          "timeStart": "14:00",
+          "timeEnd": "",
+          "subject": "Практический курс английского языка",
+          "teacher": "ГабитоваЛОХ.",
+          "room": "109",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "З\tПрактический курс английского языка\t14.01.2027\t14:00\t109\tГабитоваЛОХ."
+        },
+        {
+          "id": "d452594181b6f43c",
+          "kind": "exam",
+          "date": "2027-01-19",
+          "dateLabel": "19.01.2027",
+          "time": "14:00",
+          "timeStart": "14:00",
+          "timeEnd": "",
+          "subject": "Численные методы",
+          "teacher": "Данилов А.В.",
+          "room": "330",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "2\tЧисленные методы\t19.01.2027\t14:00\t330\tДанилов А.В."
         }
       ]
     },
@@ -1479,6 +2161,107 @@
           "subgroup": null,
           "isElective": false,
           "rawText": "1\tКласс хорового дирижированияи чтения хоровыхпартитур\t19.01.2027\t10:00\t447\tАкбарова Г.Н."
+        }
+      ]
+    },
+    {
+      "id": "10.2-301",
+      "group": "10.2-301",
+      "course": "4 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "2392cc527b6e4b07",
+          "kind": "exam",
+          "date": "2027-01-11",
+          "dateLabel": "11.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Стилистикаи культура речи татарскогоязыка",
+          "teacher": "ЮсуповА.Ф.",
+          "room": "123",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "2\tСтилистикаи культура речи татарскогоязыка\t11.01.2027\t09:00\t123\tЮсуповА.Ф."
+        },
+        {
+          "id": "78ded5aef3eda286",
+          "kind": "exam",
+          "date": "2027-01-14",
+          "dateLabel": "14.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "История татарской половины литературы ХХ века второй",
+          "teacher": "Юсупова ?-I.M. Гайнуллина Г.Р.",
+          "room": "109",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "З\tИстория татарской половины литературы ХХ века второй\t14.01.2027\t09:00\t109\tЮсупова ?-I.M. Гайнуллина Г.Р."
+        },
+        {
+          "id": "ce7ad41b77572f92",
+          "kind": "exam",
+          "date": "2027-01-20",
+          "dateLabel": "20.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Теория литературы",
+          "teacher": "Сайфулина ФС.",
+          "room": "",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tТеория литературы\t20.01.2027\t09:00\t\tСайфулина ФС."
+        }
+      ]
+    },
+    {
+      "id": "10.2-302",
+      "group": "10.2-302",
+      "course": "4 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "a3f7cb7c29c27c5a",
+          "kind": "exam",
+          "date": "2027-01-18",
+          "dateLabel": "18.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Методикаобучения и воспитания в области татарскогоязыка",
+          "teacher": "Хуснутдинов Д.Х.",
+          "room": "239",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "З\tМетодикаобучения и воспитания в области татарскогоязыка\t18.01.2027\t09:00\t239\tХуснутдинов Д.Х."
+        },
+        {
+          "id": "419a4e3df3af80a3",
+          "kind": "exam",
+          "date": "2027-01-21",
+          "dateLabel": "21.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Практический курс английского языка",
+          "teacher": "ШаяхметоваЛОХ., Мухарлямова ЛОР.",
+          "room": "1 14 122",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tПрактический курс английского языка\t21.01.2027\t09:00\t1 14 122\tШаяхметоваЛОХ., Мухарлямова ЛОР."
         }
       ]
     },
@@ -1656,6 +2439,82 @@
           "subgroup": null,
           "isElective": false,
           "rawText": "1\tПравовое регулированиев сфере рекламыи коммуникаций\t15.01.2027\t10:10\t258\tНикитин дово"
+        }
+      ]
+    },
+    {
+      "id": "10.2-312",
+      "group": "10.2-312",
+      "course": "4 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "fba409315cc8a067",
+          "kind": "exam",
+          "date": "2027-01-12",
+          "dateLabel": "12.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Основы г а ического иск сства",
+          "teacher": "Атнюхина Г.П.",
+          "room": "464",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "3\tОсновы г а ического иск сства\t12.01.2027\t10:00\t464\tАтнюхина Г.П."
+        },
+        {
+          "id": "9fe52960aa668693",
+          "kind": "exam",
+          "date": "2027-01-15",
+          "dateLabel": "15.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Живописнаяпрактика в иллюстрировании",
+          "teacher": "Валиуллин ФР.",
+          "room": "171",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "4\tЖивописнаяпрактика в иллюстрировании\t15.01.2027\t10:00\t171\tВалиуллин ФР."
+        },
+        {
+          "id": "f19d1cd51bdd043f",
+          "kind": "exam",
+          "date": "2027-01-19",
+          "dateLabel": "19.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Стилистикаи к ль а ечи",
+          "teacher": "К зьмина Х.Х,",
+          "room": "114",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tСтилистикаи к ль а ечи\t19.01.2027\t10:00\t114\tК зьмина Х.Х,"
+        },
+        {
+          "id": "2bc424875d33ce27",
+          "kind": "exam",
+          "date": "2027-01-22",
+          "dateLabel": "22.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Основы композиции и дизайна",
+          "teacher": "Ахметшина Г.Р.",
+          "room": "171",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "2\tОсновы композиции и дизайна\t22.01.2027\t09:00\t171\tАхметшина Г.Р."
         }
       ]
     },
@@ -1947,6 +2806,82 @@
       ]
     },
     {
+      "id": "10.2-324",
+      "group": "10.2-324",
+      "course": "4 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "3670b6f06faa6a13",
+          "kind": "exam",
+          "date": "2027-01-11",
+          "dateLabel": "11.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Музыка народовПоволжья",
+          "teacher": "Нургаянова Н.Х.",
+          "room": "473",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "5\tМузыка народовПоволжья\t11.01.2027\t10:00\t473\tНургаянова Н.Х."
+        },
+        {
+          "id": "478a410f0b1e8060",
+          "kind": "exam",
+          "date": "2027-01-18",
+          "dateLabel": "18.01.2027",
+          "time": "13:00",
+          "timeStart": "13:00",
+          "timeEnd": "",
+          "subject": "Класс хоровогодирижирования и чтения хоровыхпартитур",
+          "teacher": "Акбарова ГОН.",
+          "room": "447",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "З\tКласс хоровогодирижирования и чтения хоровыхпартитур\t18.01.2027\t13:00\t447\tАкбарова ГОН."
+        },
+        {
+          "id": "6a8d4ab9ce30bc00",
+          "kind": "exam",
+          "date": "2027-01-21",
+          "dateLabel": "21.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Гармония и полифония",
+          "teacher": "Файзрахманова Л.Т.",
+          "room": "464",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "4\tГармония и полифония\t21.01.2027\t10:00\t464\tФайзрахманова Л.Т."
+        },
+        {
+          "id": "d2cca5c7750a28c4",
+          "kind": "exam",
+          "date": "2027-01-25",
+          "dateLabel": "25.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Класс основного музыкального инструмента",
+          "teacher": "Батыршина Г.И.",
+          "room": "245",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "2\tКласс основного музыкального инструмента\t25.01.2027\t10:00\t245\tБатыршина Г.И."
+        }
+      ]
+    },
+    {
       "id": "10.2-401",
       "group": "10.2-401",
       "course": "3 курс",
@@ -2198,23 +3133,6 @@
           "rawText": "З\tТеория музыкального об азования\t09.01.2027\t12:00\t475\tБатыршина Г.И,"
         },
         {
-          "id": "d3e47ae35dbf4014",
-          "kind": "exam",
-          "date": "2027-01-11",
-          "dateLabel": "11.01.2027",
-          "time": "10:10",
-          "timeStart": "10:10",
-          "timeEnd": "",
-          "subject": "Маркетинг",
-          "teacher": "Яруллина Л.Ф,",
-          "room": "256",
-          "building": "",
-          "isDistance": false,
-          "subgroup": null,
-          "isElective": false,
-          "rawText": "2\tМаркетинг\t11.01.2027\t10:10\t256\tЯруллина Л.Ф,"
-        },
-        {
           "id": "5fa5507fb24c50de",
           "kind": "exam",
           "date": "2027-01-12",
@@ -2264,9 +3182,34 @@
           "subgroup": null,
           "isElective": false,
           "rawText": "2\tОсновы музыкально- тео етических знаний\t19.01.2027\t10:00\t464\tФайзрахманова Л.Т."
+        }
+      ]
+    },
+    {
+      "id": "10.2-410",
+      "group": "10.2-410",
+      "course": "3 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "6c8c09ee7b0373ea",
+          "kind": "exam",
+          "date": "2027-01-11",
+          "dateLabel": "11.01.2027",
+          "time": "10:10",
+          "timeStart": "10:10",
+          "timeEnd": "",
+          "subject": "Маркетинг",
+          "teacher": "Яруллина Л.Ф,",
+          "room": "256",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "2\tМаркетинг\t11.01.2027\t10:10\t256\tЯруллина Л.Ф,"
         },
         {
-          "id": "a57499a28a44f653",
+          "id": "e64af028bf8ddda4",
           "kind": "exam",
           "date": "2027-01-19",
           "dateLabel": "19.01.2027",
@@ -2460,23 +3403,6 @@
           "rawText": "3\tИмиджелогия и репутационные ст атегии\t09.01.2027\t10:00\t256\tДавлетшина Я.М."
         },
         {
-          "id": "60d7921fc1c18a40",
-          "kind": "exam",
-          "date": "2027-01-11",
-          "dateLabel": "11.01.2027",
-          "time": "11:00",
-          "timeStart": "11:00",
-          "timeEnd": "",
-          "subject": "Редактирование газетно- журнальных текстов",
-          "teacher": "Сайфулина ФОС",
-          "room": "104",
-          "building": "",
-          "isDistance": false,
-          "subgroup": null,
-          "isElective": false,
-          "rawText": "4\tРедактирование газетно- журнальных текстов\t11.01.2027\t11:00\t104\tСайфулина ФОС"
-        },
-        {
           "id": "aa6b497a3060c99e",
           "kind": "exam",
           "date": "2027-01-13",
@@ -2492,23 +3418,6 @@
           "subgroup": null,
           "isElective": false,
           "rawText": "4\tМаркетинг\t13.01.2027\t10:00\t256\tЯруллина Л.Ф."
-        },
-        {
-          "id": "3d227c21da3956f4",
-          "kind": "exam",
-          "date": "2027-01-14",
-          "dateLabel": "14.01.2027",
-          "time": "09:00",
-          "timeStart": "09:00",
-          "timeEnd": "",
-          "subject": "Публицистические жанры",
-          "teacher": "Сайфулина Ф.С.",
-          "room": "104",
-          "building": "",
-          "isDistance": false,
-          "subgroup": null,
-          "isElective": false,
-          "rawText": "З\tПублицистические жанры\t14.01.2027\t09:00\t104\tСайфулина Ф.С."
         },
         {
           "id": "4aad8bd390b26a00",
@@ -2528,7 +3437,66 @@
           "rawText": "1\tАудиальные и музыкальные технологии в рекламе\t16,01.2027\t10:00\t256\tБатыршина Г.И."
         },
         {
-          "id": "d6eee7c3924623a8",
+          "id": "7a96761a6cc62150",
+          "kind": "exam",
+          "date": "2027-01-22",
+          "dateLabel": "22.01.2027",
+          "time": "16:00",
+          "timeStart": "16:00",
+          "timeEnd": "",
+          "subject": "Брендинг полик ль территориив ной с еде",
+          "teacher": "Давлетшина Я.М.",
+          "room": "475",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "2\tБрендинг полик ль территориив ной с еде\t22.01.2027\t16:00\t475\tДавлетшина Я.М."
+        }
+      ]
+    },
+    {
+      "id": "10.2-414",
+      "group": "10.2-414",
+      "course": "3 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "9b0519454e609ff3",
+          "kind": "exam",
+          "date": "2027-01-11",
+          "dateLabel": "11.01.2027",
+          "time": "11:00",
+          "timeStart": "11:00",
+          "timeEnd": "",
+          "subject": "Редактирование газетно- журнальных текстов",
+          "teacher": "Сайфулина ФОС",
+          "room": "104",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "4\tРедактирование газетно- журнальных текстов\t11.01.2027\t11:00\t104\tСайфулина ФОС"
+        },
+        {
+          "id": "ff9cc1e885355bf0",
+          "kind": "exam",
+          "date": "2027-01-14",
+          "dateLabel": "14.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Публицистические жанры",
+          "teacher": "Сайфулина Ф.С.",
+          "room": "104",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "З\tПублицистические жанры\t14.01.2027\t09:00\t104\tСайфулина Ф.С."
+        },
+        {
+          "id": "daedc6a27f285796",
           "kind": "exam",
           "date": "2027-01-18",
           "dateLabel": "18.01.2027",
@@ -2545,7 +3513,7 @@
           "rawText": "2\tПрограммные средства обработки информации\t18,01.2027\t10:00\t474\tКамалиеваГВ."
         },
         {
-          "id": "44db84d08cda902f",
+          "id": "5c792bf1737fb1fc",
           "kind": "exam",
           "date": "2027-01-22",
           "dateLabel": "22.01.2027",
@@ -2562,24 +3530,7 @@
           "rawText": "5\tТехнологииполиграфии\t22.01.2027\t10:00\t474\tКамалиеваГоз."
         },
         {
-          "id": "7a96761a6cc62150",
-          "kind": "exam",
-          "date": "2027-01-22",
-          "dateLabel": "22.01.2027",
-          "time": "16:00",
-          "timeStart": "16:00",
-          "timeEnd": "",
-          "subject": "Брендинг полик ль территориив ной с еде",
-          "teacher": "Давлетшина Я.М.",
-          "room": "475",
-          "building": "",
-          "isDistance": false,
-          "subgroup": null,
-          "isElective": false,
-          "rawText": "2\tБрендинг полик ль территориив ной с еде\t22.01.2027\t16:00\t475\tДавлетшина Я.М."
-        },
-        {
-          "id": "f3079016ce6b8f7b",
+          "id": "3d7fa3af5c637f4a",
           "kind": "exam",
           "date": "2027-01-25",
           "dateLabel": "25.01.2027",
@@ -2750,6 +3701,48 @@
       ]
     },
     {
+      "id": "10.2-420",
+      "group": "10.2-420",
+      "course": "3 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "d05ce7e24e5ef7e4",
+          "kind": "exam",
+          "date": "2027-01-11",
+          "dateLabel": "11.01.2027",
+          "time": "12:00",
+          "timeStart": "12:00",
+          "timeEnd": "",
+          "subject": "Практический курс английского языка",
+          "teacher": "Макаров И.М., ГабитовА.И.",
+          "room": "445 103",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tПрактический курс английского языка\t11.01.2027\t12:00 10:10\t445 103\tМакаров И.М., ГабитовА.И."
+        },
+        {
+          "id": "2dad93617720e196",
+          "kind": "exam",
+          "date": "2027-01-14",
+          "dateLabel": "14.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Практический курс второго иностранногоязыка",
+          "teacher": "Шакирова Д.Ш.",
+          "room": "445",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "2\tПрактический курс второго иностранногоязыка\t14.01.2027\t10:00\t445\tШакирова Д.Ш."
+        }
+      ]
+    },
+    {
       "id": "10.2-421",
       "group": "10.2-421",
       "course": "3 курс",
@@ -2773,23 +3766,6 @@
           "rawText": "4\tИстория татарскогонародас древнейших времендо середины ХМ века\t12.01.2027\t11:00\t239\tГатин М.С."
         },
         {
-          "id": "5ece6c5713712cb9",
-          "kind": "exam",
-          "date": "2027-01-13",
-          "dateLabel": "13.01.2027",
-          "time": "10:00",
-          "timeStart": "10:00",
-          "timeEnd": "",
-          "subject": "Практический курс английского языка",
-          "teacher": "Плотникова ЛА.",
-          "room": "334(2",
-          "building": "",
-          "isDistance": false,
-          "subgroup": null,
-          "isElective": false,
-          "rawText": "1\tПрактический курс английского языка\t13.01.2027\t10:00\t334(2)\tПлотникова ЛА."
-        },
-        {
           "id": "f1165c09027b47dd",
           "kind": "exam",
           "date": "2027-01-15",
@@ -2805,23 +3781,6 @@
           "subgroup": null,
           "isElective": false,
           "rawText": "З\tПрактический курс английского языка\t15.01.2027\t12:00\t103\tМакаров И.М."
-        },
-        {
-          "id": "8571594986574e32",
-          "kind": "exam",
-          "date": "2027-01-16",
-          "dateLabel": "16.01.2027",
-          "time": "12:10",
-          "timeStart": "12:10",
-          "timeEnd": "",
-          "subject": "Основы информационной культуры",
-          "teacher": "Лукоянова МА.",
-          "room": "326",
-          "building": "",
-          "isDistance": false,
-          "subgroup": null,
-          "isElective": false,
-          "rawText": "2\tОсновы информационной культуры\t16.01.2027\t12:10\t326\tЛукоянова МА."
         },
         {
           "id": "472101c835263af4",
@@ -2856,6 +3815,48 @@
           "subgroup": null,
           "isElective": false,
           "rawText": "1\tИстория странВостока в средние века\t21.01.2027\t11:00\t106\tАхмадиевФОН."
+        }
+      ]
+    },
+    {
+      "id": "10.2-422",
+      "group": "10.2-422",
+      "course": "3 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "2d46af48c3e78835",
+          "kind": "exam",
+          "date": "2027-01-13",
+          "dateLabel": "13.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Практический курс английского языка",
+          "teacher": "Плотникова ЛА.",
+          "room": "334(2",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tПрактический курс английского языка\t13.01.2027\t10:00\t334(2)\tПлотникова ЛА."
+        },
+        {
+          "id": "860d503a9b4e0180",
+          "kind": "exam",
+          "date": "2027-01-16",
+          "dateLabel": "16.01.2027",
+          "time": "12:10",
+          "timeStart": "12:10",
+          "timeEnd": "",
+          "subject": "Основы информационной культуры",
+          "teacher": "Лукоянова МА.",
+          "room": "326",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "2\tОсновы информационной культуры\t16.01.2027\t12:10\t326\tЛукоянова МА."
         }
       ]
     },
@@ -2925,6 +3926,23 @@
       "major": "",
       "events": [
         {
+          "id": "c7c3f667ad6153b9",
+          "kind": "exam",
+          "date": "2027-01-11",
+          "dateLabel": "11.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Аналитическаягеометрия",
+          "teacher": "Нигмедзянова АВМ.",
+          "room": "334(5",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tАналитическаягеометрия\t11.01.2027\t09:00\t334(5)\tНигмедзянова АВМ."
+        },
+        {
           "id": "89eed5b074758321",
           "kind": "exam",
           "date": "2027-01-11",
@@ -2940,74 +3958,6 @@
           "subgroup": null,
           "isElective": false,
           "rawText": "1\tАналитическаягеометрия\t11.01.2027\t09:00\t334(5)\tНигмедзянова АЛЛО"
-        },
-        {
-          "id": "065478bc78b03931",
-          "kind": "exam",
-          "date": "2027-01-11",
-          "dateLabel": "11.01.2027",
-          "time": "09:00",
-          "timeStart": "09:00",
-          "timeEnd": "",
-          "subject": "Стилистикаи культура речи татарскогоязыка",
-          "teacher": "ЮсуповА.Ф.",
-          "room": "123",
-          "building": "",
-          "isDistance": false,
-          "subgroup": null,
-          "isElective": false,
-          "rawText": "2\tСтилистикаи культура речи татарскогоязыка\t11.01.2027\t09:00\t123\tЮсуповА.Ф."
-        },
-        {
-          "id": "907f3c9065208b4c",
-          "kind": "exam",
-          "date": "2027-01-11",
-          "dateLabel": "11.01.2027",
-          "time": "12:00",
-          "timeStart": "12:00",
-          "timeEnd": "",
-          "subject": "Практический курс английского языка",
-          "teacher": "Макаров ИМ., ГабитовАИ.",
-          "room": "445 103",
-          "building": "",
-          "isDistance": false,
-          "subgroup": null,
-          "isElective": false,
-          "rawText": "1\tПрактический курс английского языка\t11.01.2027\t12:00 10:10\t445 103\tМакаров ИМ., ГабитовАИ."
-        },
-        {
-          "id": "03050b9b8a2f1dff",
-          "kind": "exam",
-          "date": "2027-01-14",
-          "dateLabel": "14.01.2027",
-          "time": "09:00",
-          "timeStart": "09:00",
-          "timeEnd": "",
-          "subject": "История татарской половины литературы ХХ века второй",
-          "teacher": "Юсупова ?-I.M. Гайнуллина Г.Р.",
-          "room": "109",
-          "building": "",
-          "isDistance": false,
-          "subgroup": null,
-          "isElective": false,
-          "rawText": "З\tИстория татарской половины литературы ХХ века второй\t14.01.2027\t09:00\t109\tЮсупова ?-I.M. Гайнуллина Г.Р."
-        },
-        {
-          "id": "0fd374599ed4a006",
-          "kind": "exam",
-          "date": "2027-01-14",
-          "dateLabel": "14.01.2027",
-          "time": "10:00",
-          "timeStart": "10:00",
-          "timeEnd": "",
-          "subject": "Практический курс второго иност анного языка",
-          "teacher": "Латыпов ?„И.",
-          "room": "122",
-          "building": "",
-          "isDistance": false,
-          "subgroup": null,
-          "isElective": false,
-          "rawText": "2\tПрактический курс второго иност анного языка\t14.01.2027\t10:00\t122\tЛатыпов ?„И."
         },
         {
           "id": "17e43f71b1f5f110",
@@ -3027,6 +3977,23 @@
           "rawText": "2\tДифференциальные уравнения\t15.01.2027\t10:00\t331\tМавлявиевРОМ."
         },
         {
+          "id": "0111ab556a8f0322",
+          "kind": "exam",
+          "date": "2027-01-18",
+          "dateLabel": "18.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Электричество и магнетизм",
+          "teacher": "НизамоваЭФИ.",
+          "room": "330",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "З\tЭлектричество и магнетизм\t18.01.2027\t10:00\t330\tНизамоваЭФИ."
+        },
+        {
           "id": "cc406577960a9b2e",
           "kind": "exam",
           "date": "2027-01-19",
@@ -3042,23 +4009,48 @@
           "subgroup": null,
           "isElective": false,
           "rawText": "З\tПрограммирование\t19.01.2027\t10:00\t330\tДанилов ЖАВ."
-        },
+        }
+      ]
+    },
+    {
+      "id": "10.2-425",
+      "group": "10.2-425",
+      "course": "3 курс",
+      "major": "",
+      "events": [
         {
-          "id": "d0b858020fdc8d37",
+          "id": "dd161fef8d72f9ed",
           "kind": "exam",
-          "date": "2027-01-20",
-          "dateLabel": "20.01.2027",
-          "time": "09:00",
-          "timeStart": "09:00",
+          "date": "2027-01-11",
+          "dateLabel": "11.01.2027",
+          "time": "12:00",
+          "timeStart": "12:00",
           "timeEnd": "",
-          "subject": "Теория литературы",
-          "teacher": "Сайфулина ФС.",
-          "room": "",
+          "subject": "Практический курс английского языка",
+          "teacher": "Макаров ИМ., ГабитовАИ.",
+          "room": "445 103",
           "building": "",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "1\tТеория литературы\t20.01.2027\t09:00\t\tСайфулина ФС."
+          "rawText": "1\tПрактический курс английского языка\t11.01.2027\t12:00 10:10\t445 103\tМакаров ИМ., ГабитовАИ."
+        },
+        {
+          "id": "223b0f07d197695a",
+          "kind": "exam",
+          "date": "2027-01-14",
+          "dateLabel": "14.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Практический курс второго иност анного языка",
+          "teacher": "Латыпов ?„И.",
+          "room": "122",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "2\tПрактический курс второго иност анного языка\t14.01.2027\t10:00\t122\tЛатыпов ?„И."
         }
       ]
     },
@@ -3215,6 +4207,82 @@
       ]
     },
     {
+      "id": "10.2-503",
+      "group": "10.2-503",
+      "course": "2 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "dd34482da4dca92e",
+          "kind": "exam",
+          "date": "2027-01-09",
+          "dateLabel": "09.01.2027",
+          "time": "08:30",
+          "timeStart": "08:30",
+          "timeEnd": "",
+          "subject": "Грамматика английского языка",
+          "teacher": "ГабитовА.И.",
+          "room": "",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "4\tГрамматика английского языка\t09.01.2027\t08:30\t\tГабитовА.И."
+        },
+        {
+          "id": "73717d019b8f5603",
+          "kind": "exam",
+          "date": "2027-01-13",
+          "dateLabel": "13.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Фонетика английского языка",
+          "teacher": "Безуглова О.А.",
+          "room": "429",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "5\tФонетика английского языка\t13.01.2027\t10:00\t429\tБезуглова О.А."
+        },
+        {
+          "id": "8dc987575b4d1642",
+          "kind": "exam",
+          "date": "2027-01-16",
+          "dateLabel": "16.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Теория и практики воспитания",
+          "teacher": "Ахмадуллина РОМ.",
+          "room": "",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tТеория и практики воспитания\t16.01.2027\t09:00\t\tАхмадуллина РОМ."
+        },
+        {
+          "id": "63f36a108d2e6588",
+          "kind": "exam",
+          "date": "2027-01-19",
+          "dateLabel": "19.01.2027",
+          "time": "15:00",
+          "timeStart": "15:00",
+          "timeEnd": "",
+          "subject": "Методыпсихолого- педагогическойдиагностики и анализа данных",
+          "teacher": "Гарифуллин ЕР.",
+          "room": "429",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "2\tМетодыпсихолого- педагогическойдиагностики и анализа данных\t19.01.2027\t15:00\t429\tГарифуллин ЕР."
+        }
+      ]
+    },
+    {
       "id": "10.2-504",
       "group": "10.2-504",
       "course": "2 курс",
@@ -3312,6 +4380,48 @@
           "subgroup": null,
           "isElective": false,
           "rawText": "2\tТюркская лексикография\t14.01.2027\t15:00\t106\tЮсупова АЛИ,"
+        }
+      ]
+    },
+    {
+      "id": "10.2-508",
+      "group": "10.2-508",
+      "course": "2 курс (магистратура)",
+      "major": "",
+      "events": [
+        {
+          "id": "6f84424cc5b5fd5e",
+          "kind": "exam",
+          "date": "2027-01-11",
+          "dateLabel": "11.01.2027",
+          "time": "14:00",
+          "timeStart": "14:00",
+          "timeEnd": "",
+          "subject": "Современные психолого- педагогические технологии оценивания результатов об чения",
+          "teacher": "Каркина СВ.",
+          "room": "429",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "2\tСовременные психолого- педагогические технологии оценивания результатов об чения\t11.01.2027\t14:00\t429\tКаркина СВ."
+        },
+        {
+          "id": "22e4b51cf9d77a49",
+          "kind": "exam",
+          "date": "2027-01-14",
+          "dateLabel": "14.01.2027",
+          "time": "14:00",
+          "timeStart": "14:00",
+          "timeEnd": "",
+          "subject": "Технологии создания образовательных сайтов и по талов",
+          "teacher": "Насибуллов Р.Р.",
+          "room": "444",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tТехнологии создания образовательных сайтов и по талов\t14.01.2027\t14:00\t444\tНасибуллов Р.Р."
         }
       ]
     },
@@ -3438,6 +4548,158 @@
           "subgroup": null,
           "isElective": false,
           "rawText": "2\tФотографика\t25.01.2027\t13:50\t210\tШамсутдинов РОН."
+        }
+      ]
+    },
+    {
+      "id": "10.2-512",
+      "group": "10.2-512",
+      "course": "2 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "ce69b1d787e78fb1",
+          "kind": "exam",
+          "date": "2027-01-09",
+          "dateLabel": "09.01.2027",
+          "time": "17:00",
+          "timeStart": "17:00",
+          "timeEnd": "",
+          "subject": "Копирайтинг: типология текстов и этапы работы над ними",
+          "teacher": "Бакиров Р.А.",
+          "room": "429",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "5\tКопирайтинг: типология текстов и этапы работы над ними\t09.01.2027\t17:00\t429\tБакиров Р.А."
+        },
+        {
+          "id": "55dadb88d1c38cd3",
+          "kind": "exam",
+          "date": "2027-01-15",
+          "dateLabel": "15.01.2027",
+          "time": "08:30",
+          "timeStart": "08:30",
+          "timeEnd": "",
+          "subject": "История формирования и становления литературно- издательского процесса",
+          "teacher": "Хабутдинова М.М.",
+          "room": "262",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tИстория формирования и становления литературно- издательского процесса\t15.01.2027\t08:30\t262\tХабутдинова М.М."
+        },
+        {
+          "id": "bf0d397ba7781e8f",
+          "kind": "exam",
+          "date": "2027-01-18",
+          "dateLabel": "18.01.2027",
+          "time": "08:30",
+          "timeStart": "08:30",
+          "timeEnd": "",
+          "subject": "Редактирование книжных изданий",
+          "teacher": "Хабутдинова М.М.",
+          "room": "262",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "4\tРедактирование книжных изданий\t18.01.2027\t08:30\t262\tХабутдинова М.М."
+        },
+        {
+          "id": "31be783ebb7da69b",
+          "kind": "exam",
+          "date": "2027-01-21",
+          "dateLabel": "21.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Риторика и технология спичрайтинга",
+          "teacher": "Гайнуллина Г.Р.",
+          "room": "429",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "З\tРиторика и технология спичрайтинга\t21.01.2027\t09:00\t429\tГайнуллина Г.Р."
+        }
+      ]
+    },
+    {
+      "id": "10.2-513",
+      "group": "10.2-513",
+      "course": "2 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "d2f41efa0782a968",
+          "kind": "exam",
+          "date": "2027-01-12",
+          "dateLabel": "12.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Татарский язык",
+          "teacher": "СалаховаР.Р., Кириллова ЗОН.",
+          "room": "261 262",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "2\tТатарский язык\t12.01.2027\t10:00\t261 262\tСалаховаР.Р., Кириллова ЗОН."
+        },
+        {
+          "id": "43517086a5380753",
+          "kind": "exam",
+          "date": "2027-01-15",
+          "dateLabel": "15.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Введение в интерактивный дизайни в разработку игр",
+          "teacher": "ЛучкинАХ.",
+          "room": "444",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "4\tВведение в интерактивный дизайни в разработку игр\t15.01.2027\t09:00\t444\tЛучкинАХ."
+        },
+        {
+          "id": "eeed0c13250c6dc2",
+          "kind": "exam",
+          "date": "2027-01-18",
+          "dateLabel": "18.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Программные средства компьютерныхигр",
+          "teacher": "ЮнусовМВ.",
+          "room": "213",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "З\tПрограммные средства компьютерныхигр\t18.01.2027\t10:00\t213\tЮнусовМВ."
+        },
+        {
+          "id": "be299cd3ebb1ea1b",
+          "kind": "exam",
+          "date": "2027-01-21",
+          "dateLabel": "21.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Дизайн-моделирование",
+          "teacher": "Низамутдинова 30.",
+          "room": "444",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "5\tДизайн-моделирование\t21.01.2027\t10:00\t444\tНизамутдинова 30."
         }
       ]
     },
@@ -3921,23 +5183,6 @@
       "major": "",
       "events": [
         {
-          "id": "d126f52cf34c6b2f",
-          "kind": "exam",
-          "date": "2027-01-12",
-          "dateLabel": "12.01.2027",
-          "time": "15:00",
-          "timeStart": "15:00",
-          "timeEnd": "",
-          "subject": "Основы искусственного интеллекта",
-          "teacher": "ГалимзяновБОН.",
-          "room": "444",
-          "building": "",
-          "isDistance": false,
-          "subgroup": null,
-          "isElective": false,
-          "rawText": "З\tОсновы искусственного интеллекта\t12.01.2027\t15:00\t444\tГалимзяновБОН."
-        },
-        {
           "id": "64838bdfa68fa4e0",
           "kind": "exam",
           "date": "2027-01-13",
@@ -3955,7 +5200,49 @@
           "rawText": "2\tГрамматика английскогоязыка\t13.01.2027\t10:10\t107 122\tШаяхметоваЛ,Х., ГабитоваЛХ."
         },
         {
-          "id": "a82841a57c05ecf7",
+          "id": "4c46c619fbad6688",
+          "kind": "exam",
+          "date": "2027-01-18",
+          "dateLabel": "18.01.2027",
+          "time": "10:10",
+          "timeStart": "10:10",
+          "timeEnd": "",
+          "subject": "Вокальный класс",
+          "teacher": "Нургаянова Н,Х.",
+          "room": "447",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tВокальный класс\t18.01.2027\t10:10\t447\tНургаянова Н,Х."
+        }
+      ]
+    },
+    {
+      "id": "10.2-605",
+      "group": "10.2-605",
+      "course": "1 курс (магистратура)",
+      "major": "",
+      "events": [
+        {
+          "id": "5da8f6a8e03e0a95",
+          "kind": "exam",
+          "date": "2027-01-12",
+          "dateLabel": "12.01.2027",
+          "time": "15:00",
+          "timeStart": "15:00",
+          "timeEnd": "",
+          "subject": "Основы искусственного интеллекта",
+          "teacher": "ГалимзяновБОН.",
+          "room": "444",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "З\tОсновы искусственного интеллекта\t12.01.2027\t15:00\t444\tГалимзяновБОН."
+        },
+        {
+          "id": "acaaa998824fdea5",
           "kind": "exam",
           "date": "2027-01-15",
           "dateLabel": "15.01.2027",
@@ -3972,7 +5259,7 @@
           "rawText": "1\tТюркское языкознание\t15.01.2027\t14:30\t107\tЮсупова А.Ш."
         },
         {
-          "id": "7daa5949aaa50395",
+          "id": "72e69ea84556339e",
           "kind": "exam",
           "date": "2027-01-18",
           "dateLabel": "18.01.2027",
@@ -3987,23 +5274,6 @@
           "subgroup": null,
           "isElective": false,
           "rawText": "2\tФилология в системе современногогуманитарного знания\t18.01.2027\t10:00\t107\tДенмухаметова ЭОН."
-        },
-        {
-          "id": "4c46c619fbad6688",
-          "kind": "exam",
-          "date": "2027-01-18",
-          "dateLabel": "18.01.2027",
-          "time": "10:10",
-          "timeStart": "10:10",
-          "timeEnd": "",
-          "subject": "Вокальный класс",
-          "teacher": "Нургаянова Н,Х.",
-          "room": "447",
-          "building": "",
-          "isDistance": false,
-          "subgroup": null,
-          "isElective": false,
-          "rawText": "1\tВокальный класс\t18.01.2027\t10:10\t447\tНургаянова Н,Х."
         }
       ]
     },
@@ -4098,23 +5368,6 @@
       "major": "",
       "events": [
         {
-          "id": "76fc95ddf74e5e9b",
-          "kind": "exam",
-          "date": "2027-01-14",
-          "dateLabel": "14.01.2027",
-          "time": "10:10",
-          "timeStart": "10:10",
-          "timeEnd": "",
-          "subject": "Основы графической бренд- коммуникации",
-          "teacher": "Мишалина М.А.",
-          "room": "444",
-          "building": "",
-          "isDistance": false,
-          "subgroup": null,
-          "isElective": false,
-          "rawText": "4\tОсновы графической бренд- коммуникации\t14.01.2027\t10:10\t444\tМишалина М.А."
-        },
-        {
           "id": "a69e3e48512fd49e",
           "kind": "exam",
           "date": "2027-01-14",
@@ -4132,7 +5385,49 @@
           "rawText": "1\tМетодология и методы педагогических исследований\t14.01.2027\t15:00\t107\tФахрутдинова РАО"
         },
         {
-          "id": "46907d285853b8fb",
+          "id": "f22bf59e152567ab",
+          "kind": "exam",
+          "date": "2027-01-18",
+          "dateLabel": "18.01.2027",
+          "time": "15:20",
+          "timeStart": "15:20",
+          "timeEnd": "",
+          "subject": "Научные основы образования в областицифровых технологий и нейросетей",
+          "teacher": "Зарипова ЕР.",
+          "room": "330",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "3\tНаучные основы образования в областицифровых технологий и нейросетей\t18.01.2027\t15:20\t330\tЗарипова ЕР."
+        }
+      ]
+    },
+    {
+      "id": "10.2-610",
+      "group": "10.2-610",
+      "course": "1 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "170436b7ceb5b5eb",
+          "kind": "exam",
+          "date": "2027-01-14",
+          "dateLabel": "14.01.2027",
+          "time": "10:10",
+          "timeStart": "10:10",
+          "timeEnd": "",
+          "subject": "Основы графической бренд- коммуникации",
+          "teacher": "Мишалина М.А.",
+          "room": "444",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "4\tОсновы графической бренд- коммуникации\t14.01.2027\t10:10\t444\tМишалина М.А."
+        },
+        {
+          "id": "6f2798e1f8c35e55",
           "kind": "exam",
           "date": "2027-01-18",
           "dateLabel": "18.01.2027",
@@ -4149,24 +5444,7 @@
           "rawText": "2\tВведение в специальность\t18.01.2027\t12:30\t444\tДавлетшина Я.М."
         },
         {
-          "id": "f22bf59e152567ab",
-          "kind": "exam",
-          "date": "2027-01-18",
-          "dateLabel": "18.01.2027",
-          "time": "15:20",
-          "timeStart": "15:20",
-          "timeEnd": "",
-          "subject": "Научные основы образования в областицифровых технологий и нейросетей",
-          "teacher": "Зарипова ЕР.",
-          "room": "330",
-          "building": "",
-          "isDistance": false,
-          "subgroup": null,
-          "isElective": false,
-          "rawText": "3\tНаучные основы образования в областицифровых технологий и нейросетей\t18.01.2027\t15:20\t330\tЗарипова ЕР."
-        },
-        {
-          "id": "54b5b76d97bb1522",
+          "id": "a6924c8785aa3e30",
           "kind": "exam",
           "date": "2027-01-21",
           "dateLabel": "21.01.2027",
@@ -4191,23 +5469,6 @@
       "major": "",
       "events": [
         {
-          "id": "26f3ed1bffc17139",
-          "kind": "exam",
-          "date": "2027-01-11",
-          "dateLabel": "11.01.2027",
-          "time": "10:00",
-          "timeStart": "10:00",
-          "timeEnd": "",
-          "subject": "Практический курс второго иност анного языка",
-          "teacher": "Тагиров Р.М., УЛИК Н.",
-          "room": "122 429",
-          "building": "",
-          "isDistance": false,
-          "subgroup": null,
-          "isElective": false,
-          "rawText": "\tПрактический курс второго иност анного языка\t11.01.2027\t10:00\t122 429\tТагиров Р.М., УЛИК Н."
-        },
-        {
           "id": "d64daa65a3a1f399",
           "kind": "exam",
           "date": "2027-01-11",
@@ -4225,23 +5486,6 @@
           "rawText": "1\tВведение в специальность\t11.01.2027\t11:00\t444\tГилазев 33."
         },
         {
-          "id": "c7a3a0acd7c3fdd6",
-          "kind": "exam",
-          "date": "2027-01-15",
-          "dateLabel": "15.01.2027",
-          "time": "09:00",
-          "timeStart": "09:00",
-          "timeEnd": "",
-          "subject": "Практический курс английского языка",
-          "teacher": "ГабитоваЛ,Х., Щепачева ИОВ.",
-          "room": "107 429",
-          "building": "",
-          "isDistance": false,
-          "subgroup": null,
-          "isElective": false,
-          "rawText": "2\tПрактический курс английского языка\t15.01.2027\t09:00\t107 429\tГабитоваЛ,Х., Щепачева ИОВ."
-        },
-        {
           "id": "afbe82a40ba5c5f1",
           "kind": "exam",
           "date": "2027-01-18",
@@ -4257,6 +5501,48 @@
           "subgroup": null,
           "isElective": false,
           "rawText": "2\tПакеты прикладных программи профессиональной деятельности\t18.01.2027\t12:10\t473\tАхметшина Г.Р."
+        }
+      ]
+    },
+    {
+      "id": "10.2-620",
+      "group": "10.2-620",
+      "course": "1 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "ed5a8a27a75b2cd9",
+          "kind": "exam",
+          "date": "2027-01-11",
+          "dateLabel": "11.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Практический курс второго иност анного языка",
+          "teacher": "Тагиров Р.М., УЛИК Н.",
+          "room": "122 429",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "\tПрактический курс второго иност анного языка\t11.01.2027\t10:00\t122 429\tТагиров Р.М., УЛИК Н."
+        },
+        {
+          "id": "17e05f21aeee8e81",
+          "kind": "exam",
+          "date": "2027-01-15",
+          "dateLabel": "15.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Практический курс английского языка",
+          "teacher": "ГабитоваЛ,Х., Щепачева ИОВ.",
+          "room": "107 429",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "2\tПрактический курс английского языка\t15.01.2027\t09:00\t107 429\tГабитоваЛ,Х., Щепачева ИОВ."
         }
       ]
     },
@@ -5542,6 +6828,31 @@
       ]
     },
     {
+      "id": "10.3-345",
+      "group": "10.3-345",
+      "course": "4 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "2f42bd7a6c65d9c5",
+          "kind": "exam",
+          "date": "2027-01-20",
+          "dateLabel": "20.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Стилистика русскогоязыка",
+          "teacher": "Файзуллина Н.И. 242473255078",
+          "room": "249(2",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tСтилистика русскогоязыка\t20.01.2027\t9.00\t249(2)\tФайзуллина Н.И. 242473255078"
+        }
+      ]
+    },
+    {
       "id": "10.3-351",
       "group": "10.3-351",
       "course": "4 курс",
@@ -5770,6 +7081,99 @@
       ]
     },
     {
+      "id": "10.3-362",
+      "group": "10.3-362",
+      "course": "4 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "057d55752f0e6adb",
+          "kind": "exam",
+          "date": "2027-01-12",
+          "dateLabel": "12.01.2027",
+          "time": "13:00",
+          "timeStart": "13:00",
+          "timeEnd": "",
+          "subject": "Историярусскоголитературногоязыка",
+          "teacher": "Лукоянова Ю.К.",
+          "room": "243/244",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tИсториярусскоголитературногоязыка\t12.01 2027\t13.00\t243/244\tЛукоянова Ю.К."
+        },
+        {
+          "id": "159f0191e85dd2bb",
+          "kind": "exam",
+          "date": "2027-01-15",
+          "dateLabel": "15.01.2027",
+          "time": "13:00",
+          "timeStart": "13:00",
+          "timeEnd": "",
+          "subject": "Синтаксис русскогоязыка",
+          "teacher": "Сафонова С.С.",
+          "room": "243/244",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "2\tСинтаксис русскогоязыка\t15.01.2027\t13.00\t243/244\tСафонова С.С."
+        },
+        {
+          "id": "1e56f77fa52c4f39",
+          "kind": "exam",
+          "date": "2027-01-18",
+          "dateLabel": "18.01.2027",
+          "time": "13:00",
+          "timeStart": "13:00",
+          "timeEnd": "",
+          "subject": "Методикаобучения видам речевой деятельности (в области русскогоязыка)",
+          "teacher": "КазанцеваА.М.",
+          "room": "302",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "\tМетодикаобучения видам речевой деятельности (в области русскогоязыка)\t18.01.2027\t13.00\t302\tКазанцеваА.М."
+        },
+        {
+          "id": "7d37530e96f2bb7e",
+          "kind": "exam",
+          "date": "2027-01-21",
+          "dateLabel": "21.01.2027",
+          "time": "13:00",
+          "timeStart": "13:00",
+          "timeEnd": "",
+          "subject": "Теория и методика обучения в областилитературы",
+          "teacher": "Махинина Н.Г .",
+          "room": "306",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "5\tТеория и методика обучения в областилитературы\t21.01.2027\t13.00\t306\tМахинина Н.Г ."
+        },
+        {
+          "id": "83bf8a1ad1c35eef",
+          "kind": "exam",
+          "date": "2027-01-25",
+          "dateLabel": "25.01.2027",
+          "time": "14:00",
+          "timeStart": "14:00",
+          "timeEnd": "",
+          "subject": "Теория и методика обучения русскомуязыку",
+          "teacher": "Давлатова М.М.",
+          "room": "216",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "4\tТеория и методика обучения русскомуязыку\t25.01 2027\t14.00\t216\tДавлатова М.М."
+        }
+      ]
+    },
+    {
       "id": "10.3-417",
       "group": "10.3-417",
       "course": "3 курс",
@@ -5901,6 +7305,99 @@
           "subgroup": null,
           "isElective": false,
           "rawText": "4\tМетодикапреподаваниярусскогоязыка как иностранного\t25.01.2027\t14:00\tЗ14\tМифтакова А.Н."
+        }
+      ]
+    },
+    {
+      "id": "10.3-422",
+      "group": "10.3-422",
+      "course": "3 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "3be6a521c0a11c2c",
+          "kind": "exam",
+          "date": "2027-01-11",
+          "dateLabel": "11.01.2027",
+          "time": "13:00",
+          "timeStart": "13:00",
+          "timeEnd": "",
+          "subject": "Русская литератураХХ века",
+          "teacher": "Сорокина Т.В.",
+          "room": "308",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "5\tРусская литератураХХ века\t11.01.2027\t13:00\t308\tСорокина Т.В."
+        },
+        {
+          "id": "782f3d9c59d77fbe",
+          "kind": "exam",
+          "date": "2027-01-15",
+          "dateLabel": "15.01.2027",
+          "time": "15:50",
+          "timeStart": "15:50",
+          "timeEnd": "",
+          "subject": "Коммуникативный практикум",
+          "teacher": "А - Языкова А.Ю. Б - Хасиюва Р.И.",
+          "room": "305 308",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tКоммуникативный практикум\t15.01.2027\t15.50\t305 308\tА - Языкова А.Ю. Б - Хасиюва Р.И."
+        },
+        {
+          "id": "f1b448790758276d",
+          "kind": "exam",
+          "date": "2027-01-18",
+          "dateLabel": "18.01.2027",
+          "time": "14:00",
+          "timeStart": "14:00",
+          "timeEnd": "",
+          "subject": "Практическая грамматика",
+          "teacher": "Хасанова Р.И.",
+          "room": "307",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "2\tПрактическая грамматика\t18.01.2027\t14.00\t307\tХасанова Р.И."
+        },
+        {
+          "id": "16f602fd8156f482",
+          "kind": "exam",
+          "date": "2027-01-21",
+          "dateLabel": "21.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Теоретическая грамматикарусскогоязыка",
+          "teacher": "Залятва Р.Р.",
+          "room": "307",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "\tТеоретическая грамматикарусскогоязыка\t21.01.2027\t9.00\t307\tЗалятва Р.Р."
+        },
+        {
+          "id": "7fa04fbc9bf4cdac",
+          "kind": "exam",
+          "date": "2027-01-25",
+          "dateLabel": "25.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Методикапреподаваниярусскогоязыка как иностранного",
+          "teacher": "Мифтажова А.Н.",
+          "room": "314",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "4\tМетодикапреподаваниярусскогоязыка как иностранного\t25.01.2027\t10:00\t314\tМифтажова А.Н."
         }
       ]
     },
@@ -7796,6 +9293,82 @@
       ]
     },
     {
+      "id": "10.3-561",
+      "group": "10.3-561",
+      "course": "2 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "4166d1afe55cb4f7",
+          "kind": "exam",
+          "date": "2027-01-11",
+          "dateLabel": "11.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Тео ия и актики воспитания",
+          "teacher": "Ахм ллина Р.М.",
+          "room": "304",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tТео ия и актики воспитания\t11.01.2027\t9:00\t304\tАхм ллина Р.М."
+        },
+        {
+          "id": "e7f5646538ffa12b",
+          "kind": "exam",
+          "date": "2027-01-14",
+          "dateLabel": "14.01.2027",
+          "time": "09:00",
+          "timeStart": "09:00",
+          "timeEnd": "",
+          "subject": "Мзтодыпсихолого-педагогической диагностики и анализа ДЖНЫХ",
+          "teacher": "ХаматвалееваД.Г.",
+          "room": "216",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "2\tМзтодыпсихолого-педагогической диагностики и анализа ДЖНЫХ\t14.01.2027\t9.00\t216\tХаматвалееваД.Г."
+        },
+        {
+          "id": "b37221ee40c33530",
+          "kind": "exam",
+          "date": "2027-01-18",
+          "dateLabel": "18.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "сская лит а aXVIII века",
+          "teacher": "Галим ллина А.Ф.",
+          "room": "216",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "4\tсская лит а aXVIII века\t18.01.2027\t10.00\t216\tГалим ллина А.Ф."
+        },
+        {
+          "id": "2a653649fec3c2ed",
+          "kind": "exam",
+          "date": "2027-01-23",
+          "dateLabel": "23.01.2027",
+          "time": "14:00",
+          "timeStart": "14:00",
+          "timeEnd": "",
+          "subject": "Историческая фонетика Е грамматикарусскогоязыка",
+          "teacher": "Карасева А.И,",
+          "room": "350",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "з\tИсторическая фонетика Е грамматикарусскогоязыка\t23.01.2027\t14:00\t350\tКарасева А.И,"
+        }
+      ]
+    },
+    {
       "id": "10.3-562",
       "group": "10.3-562",
       "course": "2 курс",
@@ -7994,6 +9567,82 @@
           "subgroup": null,
           "isElective": false,
           "rawText": "1\tФилология в системе современногогуманитарногознания\t15.01.2027\t9.00\t310\tДенмухаметова Э.Н."
+        }
+      ]
+    },
+    {
+      "id": "10.3-617",
+      "group": "10.3-617",
+      "course": "1 курс",
+      "major": "",
+      "events": [
+        {
+          "id": "40d27210747d8739",
+          "kind": "exam",
+          "date": "2027-01-14",
+          "dateLabel": "14.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Введение в языкознание",
+          "teacher": "Болгарова Р.М.",
+          "room": "350",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "\tВведение в языкознание\t14.01.2027\t10.00\t350\tБолгарова Р.М."
+        },
+        {
+          "id": "22186524a3e25d12",
+          "kind": "exam",
+          "date": "2027-01-19",
+          "dateLabel": "19.01.2027",
+          "time": "14:00",
+          "timeStart": "14:00",
+          "timeEnd": "",
+          "subject": "Теоретический курс иностранногоязыка",
+          "teacher": "Халитова Л.К.",
+          "room": "307",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "4\tТеоретический курс иностранногоязыка\t19.01.2027\t14:00\t307\tХалитова Л.К."
+        },
+        {
+          "id": "450526baf39c5b0b",
+          "kind": "exam",
+          "date": "2027-01-22",
+          "dateLabel": "22.01.2027",
+          "time": "10:00",
+          "timeStart": "10:00",
+          "timeEnd": "",
+          "subject": "Фонетика русскогоязыка",
+          "teacher": "Галиулина И.Р.",
+          "room": "308",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "2\tФонетика русскогоязыка\t22.01.2027\t10:00\t308\tГалиулина И.Р."
+        },
+        {
+          "id": "4b3bf7c6330c8717",
+          "kind": "exam",
+          "date": "2027-01-25",
+          "dateLabel": "25.01.2027",
+          "time": "13:00",
+          "timeStart": "13:00",
+          "timeEnd": "",
+          "subject": "История России",
+          "teacher": "Суслов А.Ю.",
+          "room": "318",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "1\tИстория России\t25.01.2027\t13:00\t318\tСуслов А.Ю."
         }
       ]
     },

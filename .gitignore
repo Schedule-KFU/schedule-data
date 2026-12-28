@@ -27,5 +27,6 @@ AGENTS.MD
 .gemini/
 .agents/
 .cursor/
+.serena/
 *.log
 *.tmp
