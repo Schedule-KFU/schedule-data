@@ -17,6 +17,7 @@ on:
           - physics
           - ifmib
           - itis
+          - portal
           - sessions_ivmiit
 
 permissions:
@@ -29,7 +30,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
 
     steps:
       - name: Checkout repository
@@ -67,12 +68,12 @@ jobs:
       - name: Run unit tests
         run: python -m unittest discover tests
 
-      - name: Merge schedules (IVMIIT + Physics + IFMiB + ITIS)
-        if: github.event_name == 'schedule' || inputs.target == 'all' || inputs.target == 'ivmiit' || inputs.target == 'physics' || inputs.target == 'ifmib' || inputs.target == 'itis'
-        run: python merge_schedules.py
+      - name: Merge schedules including additional KFU faculties
+        if: github.event_name == 'schedule' || inputs.target == 'all' || inputs.target == 'ivmiit' || inputs.target == 'physics' || inputs.target == 'ifmib' || inputs.target == 'itis' || inputs.target == 'portal'
+        run: python merge_schedules.py ${{ (github.event_name == 'schedule' || inputs.target == 'all' || inputs.target == 'portal') && '--refresh-portal' || '' }}
 
       - name: Validate merged schedule sanity
-        if: github.event_name == 'schedule' || inputs.target == 'all' || inputs.target == 'ivmiit' || inputs.target == 'physics' || inputs.target == 'ifmib' || inputs.target == 'itis'
+        if: github.event_name == 'schedule' || inputs.target == 'all' || inputs.target == 'ivmiit' || inputs.target == 'physics' || inputs.target == 'ifmib' || inputs.target == 'itis' || inputs.target == 'portal'
         run: |
           python -c "
           import json, sys

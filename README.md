@@ -5,7 +5,21 @@ Automated schedule provider, session parser, and curriculum parser for:
 - **Institute of Physics** (`06-xxx`)
 - **Institute of Fundamental Medicine and Biology (IFMiB)** (`01-xxx`, `01.2-xxx`)
 - **Institute of Information Technology and Intelligent Systems (ITIS)** (`11-xxx`, `11.1-xxx`)
-at Kazan Federal University (KFU).
+
+The combined schedule also covers mathematics and mechanics, chemistry, geology, ecology,
+management and economics, international relations, philology, psychology, social sciences,
+journalism, design and AI/robotics. These additions provide classes only. A missing major
+is represented by an empty string. Preserve trailing dots, letters and slash suffixes in group IDs.
+
+Run `python merge_schedules.py --refresh-portal` to refresh all additional faculties from the
+[KFU group schedule](https://kpfu.ru/subject_schedule_web.schedule_type_study). The scheduled workflow
+and manual targets `all` and `portal` do this automatically. A partial merge keeps the previous portal
+groups for the same semester. Journalism uses the 13.3 groups in the social sciences directory.
+The two international relations directories are checked independently for semester dates.
+
+For local releases with all three client checkouts alongside this repository, run
+`python sync_app_schedules.py` after merging. This packs the full directory into each
+client's offline assets. Run `python sync_app_schedules.py --check` to detect stale bundles.
 
 ## API Endpoints
 

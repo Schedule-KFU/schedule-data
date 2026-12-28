@@ -169,6 +169,7 @@ def parse_itis_cell_html(
     sem_start: date,
     max_weeks: int,
     academic_year: str,
+    sem_end: date | None = None,
 ) -> list[dict]:
     """Parse all lesson blocks inside a single day/time <td> cell from KFU web schedule."""
     blocks = re.split(r"(?=<span[^>]*font-weight:bold)", cell_html, flags=re.I)
@@ -271,7 +272,21 @@ def parse_itis_cell_html(
         week_start = 1
         week_end = max_weeks
         m_per = PERIOD_RE.search(period_chunk)
-        if m_per:
+        if sem_end and period_chunk:
+            # A single portal date is not a weekly class. Keep January dates
+            # beyond the usual 18 teaching weeks distinct from week 18.
+            if m_per:
+                first = datetime.strptime(".".join(m_per.groups()[:3]), "%d.%m.%Y").date()
+                last = datetime.strptime(".".join(m_per.groups()[3:]), "%d.%m.%Y").date()
+            else:
+                first = last = datetime.strptime(period_chunk, "%d.%m.%Y").date()
+            if last < sem_start or first > sem_end:
+                continue
+            week_start = (max(first, sem_start) - sem_start).days // 7 + 1
+            week_end = (min(last, sem_end) - sem_start).days // 7 + 1
+            if first == last:
+                explicit_weeks = [week_start]
+        elif m_per:
             try:
                 p_start = date(int(m_per.group(3)), int(m_per.group(2)), int(m_per.group(1)))
                 p_end = date(int(m_per.group(6)), int(m_per.group(5)), int(m_per.group(4)))
@@ -341,21 +356,28 @@ def parse_itis_group_html(
     sem_start: date,
     max_weeks: int,
     academic_year: str,
+    sem_end: date | None = None,
 ) -> dict:
-    """Parse one ITIS group's HTML schedule page into a Rule-4 GroupSchedule dict."""
+    """Parse one portal group's HTML schedule page into a Rule-4 GroupSchedule dict."""
     tables = re.findall(r"<table[^>]*>.*?</table>", page_html, re.S | re.I)
     days_map: dict[int, list[dict]] = {i: [] for i in range(1, 7)}
 
+    if sem_end and len(tables) < 3:
+        raise ValueError(f"Missing schedule table for {group_info['group']}")
     if len(tables) >= 3:
         sched_table = tables[2]
         rows = re.findall(r"<tr[^>]*>(.*?)</tr>", sched_table, re.S | re.I)
         for row in rows:
             tds = re.findall(r"<td[^>]*>(.*?)</td>", row, re.S | re.I)
+            if sem_end and len(tds) != 7:
+                raise ValueError(f"Unexpected day columns for {group_info['group']}: {len(tds)}")
             if len(tds) < 2:
                 continue
             time_raw = _clean_html_text(tds[0])
             m_t = TIME_SLOT_RE.search(time_raw)
             if not m_t:
+                if sem_end:
+                    raise ValueError(f"Invalid time for {group_info['group']}: {time_raw!r}")
                 continue
             time_start = f"{int(m_t.group(1)):02d}:{m_t.group(2)}"
             time_end = f"{int(m_t.group(3)):02d}:{m_t.group(4)}"
@@ -365,7 +387,7 @@ def parse_itis_group_html(
                 if "font-weight:bold" not in td.lower():
                     continue
                 cell_lessons = parse_itis_cell_html(
-                    td, time_display, time_start, time_end, sem_start, max_weeks, academic_year
+                    td, time_display, time_start, time_end, sem_start, max_weeks, academic_year, sem_end
                 )
                 days_map[day_idx].extend(cell_lessons)
 
