@@ -8,7 +8,7 @@ Automated schedule provider, session parser, and curriculum parser for:
 
 The combined schedule also covers mathematics and mechanics, chemistry, geology, ecology,
 management and economics, international relations, philology, psychology, social sciences,
-journalism, design and AI/robotics. These additions provide classes only. A missing major
+journalism, design and AI/robotics. All 16 institutes also have curriculum files. A missing major
 is represented by an empty string. Preserve trailing dots, letters and slash suffixes in group IDs.
 
 Run `python merge_schedules.py --refresh-portal` to refresh all additional faculties from the
@@ -20,6 +20,30 @@ The two international relations directories are checked independently for semest
 For local releases with all three client checkouts alongside this repository, run
 `python sync_app_schedules.py` after merging. This packs the full directory into each
 client's offline assets. Run `python sync_app_schedules.py --check` to detect stale bundles.
+
+### Portal curricula and winter sessions
+
+The additional institute slugs are `imm`, `chemistry`, `geology`, `ecology`, `iuef`,
+`imo`, `ifmk`, `ipo`, `isfn`, `journalism`, `design` and `ai`.
+
+- `python curriculum_parser_portal.py` refreshes `curriculum_<slug>.json` weekly via
+  Update Curriculum. Pass one or more slugs for a local subset. Some plans appear
+  in both the journalism and social sciences directories.
+- `python session_parser_portal.py` uses the published winter 2026/27 PDFs in
+  [the source manifest](portal_session_sources.json). Install `requirements-sessions.txt`
+  first. The separate manual `sessions_portal` target has a 90-minute budget for OCR.
+  Daily session updates keep their 20-minute budget. Review the manifest, term guard
+  and date rules before importing a different semester.
+- `sessions_<slug>.json` contains dated exams and consultations for the 12 institutes.
+  Dated `credits_<slug>.json` files are available for `ecology`, `imo`, `ifmk`, `ipo`,
+  `isfn` and `ai`. A missing group or date does not establish that a student has
+  no assessments. Scans are incomplete and OCR can misread fields. Check the
+  linked department publication before relying on a result. ITIS lists forms
+  of assessment without credit dates, so it has no generated credit calendar.
+- With all four client and bot repositories next to this checkout, run
+  `python sync_academic_assets.py` to package curricula for the apps and bot,
+  and schedules of assessments for the apps. Add `--check` to compare them
+  to the JSON snapshots without writing.
 
 ## API Endpoints
 

@@ -3561,6 +3561,42 @@ static std::string reconstruct_grid_page_internal(
             }
         }
 
+        // Chemistry and geology publish six-column lists with vertically merged
+        // group cells. Only spread a single identifier between visible borders.
+        // A missing OCR label or an ambiguous span must not inherit a neighbour.
+        if (ncols == 6 && t.v_lines[1] - t.v_lines[0] > 24) {
+            const int x0 = t.v_lines[0] + 6;
+            const int x1 = t.v_lines[1] - 6;
+            auto has_border = [&](int y) {
+                int ink = 0;
+                for (int x = x0; x < x1; ++x) {
+                    for (int dy = -3; dy <= 3; ++dy) {
+                        if (is_dark(x, y + dy)) { ++ink; break; }
+                    }
+                }
+                return ink * 2 >= x1 - x0;
+            };
+            size_t first = 0;
+            for (size_t end = 1; end <= nrows; ++end) {
+                if (!has_border(t.h_lines[end])) continue;
+                if (end - first >= 2 && end - first <= 6 && has_border(t.h_lines[first])) {
+                    size_t label = end, count = 0;
+                    for (size_t i = first; i < end; ++i) {
+                        if (!grid[i][0].empty()) { label = i; ++count; }
+                    }
+                    if (count == 1 && grid[label][0].size() == 1) {
+                        const auto& text = grid[label][0][0].text;
+                        if (text.starts_with("03-") || text.starts_with("07-")) {
+                            for (size_t i = first; i < end; ++i) {
+                                if (i != label) grid[i][0] = grid[label][0];
+                            }
+                        }
+                    }
+                }
+                first = end;
+            }
+        }
+
         std::string tbl_text = "===TABLE_START===\n";
         if (!synth_hdr_row.empty()) {
             std::string hline;

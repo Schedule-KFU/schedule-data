@@ -17,6 +17,7 @@ on:
           - sessions_physics
           - sessions_ifmib
           - sessions_itis
+          - sessions_portal
 
 permissions:
   contents: write
@@ -28,7 +29,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: ${{ inputs.target == 'sessions_portal' && 90 || 20 }}
 
     steps:
       - name: Checkout repository
@@ -70,6 +71,11 @@ jobs:
         if: github.event_name == 'schedule' || inputs.target == 'all' || inputs.target == 'sessions_itis'
         run: python session_parser_itis.py
 
+      # Keep the large scanned-document batch out of the daily 20-minute job.
+      - name: Import portal session documents
+        if: inputs.target == 'sessions_portal'
+        run: python session_parser_portal.py
+
       - name: Run unit tests
         run: python -m unittest discover tests
 
@@ -77,9 +83,7 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          for f in sessions_ivmiit.json credits_ivmiit.json sessions_physics.json credits_physics.json sessions_ifmib.json credits_ifmib.json sessions_itis.json; do
-            [ -f "$f" ] && git add "$f" || true
-          done
+          git add sessions_*.json credits_*.json
           if git diff --staged --quiet; then
             echo "No changes in session schedules."
           else

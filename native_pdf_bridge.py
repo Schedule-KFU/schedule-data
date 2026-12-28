@@ -228,10 +228,11 @@ def _reconstruct_grid_page(gray_bytes: bytes, width: int, height: int, boxes: li
         lib.vpare_free_string(ptr)
 
 
-def extract_pdf_payload(pdf_bytes: bytes, dpi: int = 200) -> tuple[str, int, int]:
+def extract_pdf_payload(pdf_bytes: bytes, dpi: int = 200, *, force_ocr: bool = False, box_pages: list | None = None) -> tuple[str, int, int]:
     """Extract structured table/text payload from any PDF (text or scanned).
 
-    Returns (payload_utf8, page_count, ocr_pages_count).
+    Returns (payload_utf8, page_count, ocr_pages_count). When box_pages is
+    supplied it receives normalized OCR coordinates instead of flattened text.
     """
     import numpy as np
     import pymupdf
@@ -259,7 +260,7 @@ def extract_pdf_payload(pdf_bytes: bytes, dpi: int = 200) -> tuple[str, int, int
             gw, gh = gray_pix.width, gray_pix.height
 
             boxes: list[tuple[float, float, float, float, str]] = []
-            if len(meaningful_words) >= 15:
+            if not force_ocr and len(meaningful_words) >= 15:
                 for x0, y0, x1, y1, text, *_ in meaningful_words:
                     cleaned = " ".join(str(text).split())
                     if not cleaned:
@@ -292,6 +293,9 @@ def extract_pdf_payload(pdf_bytes: bytes, dpi: int = 200) -> tuple[str, int, int
                         nh = max(0.004, min(1.0 - ny, (y1 - y0) / rh))
                         boxes.append((nx, ny, nw, nh, cleaned))
 
+            if box_pages is not None:
+                box_pages.append(boxes)
+                continue
             reconstructed = _reconstruct_grid_page(gray_bytes, gw, gh, boxes)
             if reconstructed.strip():
                 page_payloads.append(reconstructed.strip())

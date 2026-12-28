@@ -17,6 +17,7 @@ on:
           - curriculum_physics
           - curriculum_ifmib
           - curriculum_itis
+          - curriculum_portal
 
 permissions:
   contents: write
@@ -28,7 +29,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
 
     steps:
       - name: Checkout repository
@@ -59,6 +60,10 @@ jobs:
         if: github.event_name == 'schedule' || inputs.target == 'all' || inputs.target == 'curriculum_itis'
         run: python curriculum_parser_itis.py
 
+      - name: Run portal curriculum parsers
+        if: github.event_name == 'schedule' || inputs.target == 'all' || inputs.target == 'curriculum_portal'
+        run: python curriculum_parser_portal.py
+
       - name: Run unit tests
         run: python -m unittest discover tests
 
@@ -66,7 +71,7 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add curriculum_ivmiit.json curriculum_physics.json curriculum_ifmib.json curriculum_itis.json
+          git add curriculum_*.json
           if git diff --staged --quiet; then
             echo "No changes in curriculum."
           else
