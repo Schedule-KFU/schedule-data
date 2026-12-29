@@ -3,7 +3,7 @@
   "kind": "exams",
   "sourceFile": "isfn0, isfn1",
   "sourceUrl": "https://kpfu.ru/isfnmk/uchebnyj-process/raspisanie-zanyatij-i-ekzamenov",
-  "updatedAt": "2026-12-28T17:54:50Z",
+  "updatedAt": "2026-12-29T12:21:52Z",
   "academicYear": "2026/2027",
   "semester": "1 семестр 2026/2027",
   "groups": [
@@ -1125,7 +1125,7 @@
           "rawText": "09.00 Документоведение и документальное сопровождение работы с молодежью Дудочников А.И. ауд.1608"
         },
         {
-          "id": "da7f526dfd46d9d5",
+          "id": "49bdcf54bd0f8c96",
           "kind": "exam",
           "date": "2027-01-12",
           "dateLabel": "12.01.2027",
@@ -1134,12 +1134,12 @@
           "timeEnd": "",
           "subject": "Региональная и муниципальная молодежная политика",
           "teacher": "Виноградова Ю.В.",
-          "room": "601",
-          "building": "кск кфу уникс",
+          "room": "60",
+          "building": "1 кск кфу уникс",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "09.00 Региональная и муниципальная молодежная политика Виноградова Ю.В. ауд.601 кск кфу уникс"
+          "rawText": "09.00 Региональная и муниципальная молодежная политика Виноградова Ю.В. ауд.60 1 кск кфу уникс"
         },
         {
           "id": "3740c1221aff200c",
@@ -1368,7 +1368,7 @@
       "major": "",
       "events": [
         {
-          "id": "197d2acefc8cb119",
+          "id": "d74baab50361dded",
           "kind": "exam",
           "date": "2027-01-12",
           "dateLabel": "12.01.2027",
@@ -1376,13 +1376,13 @@
           "timeStart": "09:00",
           "timeEnd": "",
           "subject": "Социология управления",
-          "teacher": "Бurгаnоva Л.A.",
+          "teacher": "Бurгаnova Л.A.",
           "room": "1604",
           "building": "",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "09.00 Социология управления Бurгаnоva Л.A. ауd.1604"
+          "rawText": "09.00 Социология управления Бurгаnova Л.A. ауd.1604"
         },
         {
           "id": "30ff6d6d3934c939",
@@ -1550,7 +1550,7 @@
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "09.00 Введение в конфликтологию Мансуров Т.3. ayд.1301"
+          "rawText": "09.00 Введение в конфликтологию Мансуров Т.3. aуд.1301"
         },
         {
           "id": "f4d5688f72c9679d",
@@ -1746,21 +1746,21 @@
       "major": "",
       "events": [
         {
-          "id": "2cb30cbd470ca731",
+          "id": "9c87876fc478b62d",
           "kind": "exam",
           "date": "2027-01-11",
           "dateLabel": "11.01.2027",
           "time": "",
           "timeStart": "",
           "timeEnd": "",
-          "subject": "о9.0о Основы переговоров и посредничества",
+          "subject": "09.0о Основы переговоров и посредничества",
           "teacher": "Павлова В.А. Рахматуллина-1",
           "room": "1",
           "building": "",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "о9.0о Основы переговоров и посредничества Павлова В.А. Рахматуллина-1 ауд.1"
+          "rawText": "09.0о Основы переговоров и посредничества Павлова В.А. Рахматуллина-1 ауд.1"
         }
       ]
     },

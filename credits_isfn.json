@@ -3,7 +3,7 @@
   "kind": "credits",
   "sourceFile": "isfn0, isfn1",
   "sourceUrl": "https://kpfu.ru/isfnmk/uchebnyj-process/raspisanie-zanyatij-i-ekzamenov",
-  "updatedAt": "2026-12-28T17:54:50Z",
+  "updatedAt": "2026-12-29T12:21:52Z",
   "academicYear": "2026/2027",
   "semester": "1 семестр 2026/2027",
   "groups": [
@@ -2949,21 +2949,21 @@
       "major": "",
       "events": [
         {
-          "id": "e29e30fcd34bb8b6",
+          "id": "280a49ef101cdeef",
           "kind": "credit",
           "date": "2026-12-25",
           "dateLabel": "25.12.2026",
           "time": "10:10",
           "timeStart": "10:10",
           "timeEnd": "",
-          "subject": "Безопасность жизнедеятельности Маnсyr Hyp",
+          "subject": "Безопасность жизнедеятельности Маncyr Hyp",
           "teacher": "",
           "room": "1513",
           "building": "",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "10.10 Безопасность жизнедеятельности Маnсyr Hyp auд.1513"
+          "rawText": "10.10 Безопасность жизнедеятельности Маncyr Hyp auд.1513"
         },
         {
           "id": "f97f3f1abb24d2c6",
@@ -3313,6 +3313,23 @@
           "rawText": "17.30 Региональные конфликты. Денисов А.Е. ауд.1603"
         },
         {
+          "id": "404d412a04e541aa",
+          "kind": "credit",
+          "date": "2026-12-28",
+          "dateLabel": "28.12.2026",
+          "time": "17:30",
+          "timeStart": "17:30",
+          "timeEnd": "",
+          "subject": "Современные этнополитические процессы в России",
+          "teacher": "Сергеев С.A.",
+          "room": "801",
+          "building": "",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "17.30 Современные этнополитические процессы в России Сергеев С.A. ауд.801"
+        },
+        {
           "id": "e66834d82b4a27ff",
           "kind": "credit",
           "date": "2026-12-29",
@@ -3592,7 +3609,7 @@
           "rawText": "10.10 История России Тугушева Р.Г. ауд.1608"
         },
         {
-          "id": "9137520e6de5da72",
+          "id": "19edd752c7547338",
           "kind": "credit",
           "date": "2026-12-29",
           "dateLabel": "29.12.2026",
@@ -3600,13 +3617,13 @@
           "timeStart": "08:30",
           "timeEnd": "",
           "subject": "Философия",
-          "teacher": "Маслов Е.С. Рахматуллина-1",
-          "room": "1",
+          "teacher": "Маслов Е.С. Рахматуллина-1 ауд.I",
+          "room": "",
           "building": "",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "08.30 Философия Маслов Е.С. Рахматуллина-1 ауд.1"
+          "rawText": "08.30 Философия Маслов Е.С. Рахматуллина-1 ауд.I"
         }
       ]
     },

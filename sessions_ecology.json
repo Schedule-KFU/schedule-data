@@ -3,7 +3,7 @@
   "kind": "exams",
   "sourceFile": "ecology1, ecology3",
   "sourceUrl": "https://kpfu.ru/ecology/raspisanie-zanyatij-i-ekzamenov",
-  "updatedAt": "2026-12-28T13:02:29Z",
+  "updatedAt": "2026-12-29T12:17:22Z",
   "academicYear": "2026/2027",
   "semester": "1 семестр 2026/2027",
   "groups": [
@@ -109,31 +109,6 @@
       ]
     },
     {
-      "id": "02-306",
-      "group": "02-306",
-      "course": "4 курс",
-      "major": "",
-      "events": [
-        {
-          "id": "ae5ed4b57beb5941",
-          "kind": "exam",
-          "date": "2027-01-11",
-          "dateLabel": "11.01.2027",
-          "time": "10:00",
-          "timeStart": "10:00",
-          "timeEnd": "",
-          "subject": "Аэрология",
-          "teacher": "Аухадеев Т.P.",
-          "room": "108",
-          "building": "\tул. Товарищеская, д.5",
-          "isDistance": false,
-          "subgroup": null,
-          "isElective": false,
-          "rawText": "02-306 Аэрология\tАухадеев Т.P.\t11.01.2027\t10:00\tул. Товарищеская, д.5, ауд. 108"
-        }
-      ]
-    },
-    {
       "id": "02-307",
       "group": "02-307",
       "course": "4 курс",
@@ -182,7 +157,7 @@
       "major": "",
       "events": [
         {
-          "id": "20d4bab087fcf5ab",
+          "id": "816cec2a844287a7",
           "kind": "exam",
           "date": "2027-01-11",
           "dateLabel": "11.01.2027",
@@ -190,13 +165,13 @@
           "timeStart": "10:00",
           "timeEnd": "",
           "subject": "Агротехника культур защищенного рпунта",
-          "teacher": "НИИНИ",
+          "teacher": "",
           "room": "",
           "building": "ул. Кремлевская, д. 18 к. 5, ауд. п-33",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "02-308\tАгротехника культур защищенного рпунта\tНИИНИ\t11.01.2027\t10:00\tул. Кремлевская, д. 18 к. 5, ауд. п-33"
+          "rawText": "02-308\tАгротехника культур защищенного рпунта\t\t11.01.2027\t10:00\tул. Кремлевская, д. 18 к. 5, ауд. п-33"
         },
         {
           "id": "a360e9acec2d417c",
@@ -257,6 +232,23 @@
       "course": "4 курс",
       "major": "",
       "events": [
+        {
+          "id": "e26326dd61efc3df",
+          "kind": "exam",
+          "date": "2027-01-09",
+          "dateLabel": "09.01.2027",
+          "time": "11:00",
+          "timeStart": "11:00",
+          "timeEnd": "",
+          "subject": "Природоохранные биотехнологии",
+          "teacher": "Бикташева Л.Р.",
+          "room": "104",
+          "building": "ул. Товарищеская, д.5",
+          "isDistance": false,
+          "subgroup": null,
+          "isElective": false,
+          "rawText": "02-309\tПриродоохранные биотехнологии\tБикташева Л.Р.\t09.01.2027\t11:00\tул. Товарищеская, д.5, ауд. 104"
+        },
         {
           "id": "6d84fd04500c8627",
           "kind": "exam",
@@ -1465,7 +1457,7 @@
       "major": "",
       "events": [
         {
-          "id": "d19a57b3e525a794",
+          "id": "525cb2355676e4d1",
           "kind": "exam",
           "date": "2027-01-16",
           "dateLabel": "16.01.2027",
@@ -1473,13 +1465,13 @@
           "timeStart": "10:30",
           "timeEnd": "",
           "subject": "Взаимодействие стратосферы и тропосферы",
-          "teacher": "Гypьянов В.B.",
+          "teacher": "Гyрьянов В.B.",
           "room": "314",
           "building": "ул. Товарищеская, д.5",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "02-525\tВзаимодействие стратосферы и тропосферы\tГypьянов В.B.\t16.01.2027\t10:30\tул. Товарищеская, д.5, ауд. 314"
+          "rawText": "02-525\tВзаимодействие стратосферы и тропосферы\tГyрьянов В.B.\t16.01.2027\t10:30\tул. Товарищеская, д.5, ауд. 314"
         },
         {
           "id": "dc08c9052bc9eb2b",
@@ -2351,7 +2343,7 @@
       "major": "",
       "events": [
         {
-          "id": "5088eb8375fe8764",
+          "id": "535b92843b98ad20",
           "kind": "exam",
           "date": "2027-01-12",
           "dateLabel": "12.01.2027",
@@ -2359,13 +2351,13 @@
           "timeStart": "13:00",
           "timeEnd": "",
           "subject": "фи мира",
-          "teacher": "Смирнова Е.В.",
+          "teacher": "Смирнова Е.B.",
           "room": "",
           "building": "ул. Кремлевская, д. 18 к.5, ауд. П-33",
           "isDistance": false,
           "subgroup": null,
           "isElective": false,
-          "rawText": "02-626\tфи мира\tСмирнова Е.В.\t12.01.2027\t13:00\tул. Кремлевская, д. 18 к.5, ауд. П-33"
+          "rawText": "02-626\tфи мира\tСмирнова Е.B.\t12.01.2027\t13:00\tул. Кремлевская, д. 18 к.5, ауд. П-33"
         },
         {
           "id": "06022bbd9423b9f7",
