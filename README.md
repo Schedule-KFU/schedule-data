@@ -31,9 +31,18 @@ The additional institute slugs are `imm`, `chemistry`, `geology`, `ecology`, `iu
   in both the journalism and social sciences directories.
 - `python session_parser_portal.py` uses the published winter 2026/27 PDFs in
   [the source manifest](portal_session_sources.json). Install `requirements-sessions.txt`
-  first. The separate manual `sessions_portal` target has a 90-minute budget for OCR.
-  Daily session updates keep their 20-minute budget. Review the manifest, term guard
-  and date rules before importing a different semester.
+  first. Review the manifest, term guard and date rules before importing a different semester.
+- Update Sessions runs all 16 institutes daily at 07:00 Kazan time. Manual runs accept
+  `sessions_<slug>` for one institute, `sessions_portal` for the 12 portal institutes,
+  or `all`. Up to three institutes run concurrently. Each dedicated parser has 20 minutes
+  and each portal parser has 90 minutes to handle uncached scans.
+- Portal jobs download each listed PDF on every run. Unchanged documents reuse parsed
+  rows when the parser and document fingerprints match. The group lookup is rebuilt
+  from the current schedule. Run `python session_parser_portal.py ifmk --cache-dir .session-cache`
+  to use the same mechanism locally. New source URLs still require a manifest update.
+- A failed job leaves its previous snapshot in place. A single publishing job collects
+  complete results from successful jobs, runs the full test suite and pushes one commit
+  if anything changed. A partial refresh still reports the failing job in Actions.
 - `sessions_<slug>.json` contains dated exams and consultations for the 12 institutes.
   Dated `credits_<slug>.json` files are available for `ecology`, `imo`, `ifmk`, `ipo`,
   `isfn` and `ai`. A missing group or date does not establish that a student has

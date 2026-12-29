@@ -4,6 +4,7 @@ import hashlib
 import json
 import re
 from collections import defaultdict
+from functools import lru_cache
 from pathlib import Path
 
 from base_parser import HEADERS, safe_http_get
@@ -12,6 +13,7 @@ from portal_session_tables import parse_document
 from portal_session_engineering import engineering_events
 from portal_session_review import reviewed_pages
 from portal_session_journalism import journalism_events
+from session_jobs import CREDITS
 from session_parser_itis import _download_bytes, _resolve_yandex_pdfs
 from session_parser_ivmiit import save_session_database
 
@@ -43,7 +45,7 @@ def group_index(groups, slug):
     return {key: matches[0] for key, matches in index.items() if len(matches) == 1}
 
 
-def read_document(doc, url):
+def download_document(doc, url):
     if url.startswith("https://disk.yandex.ru/"):
         files = _resolve_yandex_pdfs(url)
         if len(files) != 1:
@@ -54,11 +56,19 @@ def read_document(doc, url):
                                 allowed_hosts={"kpfu.ru", "drive.usercontent.google.com"},
                                 allowed_host_suffixes=("googleusercontent.com",),
                                 max_bytes=110 * 1024**2)
+    return data
+
+
+def decode_document(doc, data):
     digest = hashlib.sha256(data).hexdigest()
     reviewed = reviewed_pages(doc, digest)
     if reviewed is not None:
         return reviewed
     return reviewed_payload(doc, extract_document(doc, data), digest)
+
+
+def read_document(doc, url):
+    return decode_document(doc, download_document(doc, url))
 
 
 def extract_document(doc, data):
@@ -100,18 +110,63 @@ def reviewed_payload(doc, payload, digest):
     return payload
 
 
-def databases(slug, groups, read=read_document):
+def document_entries(slug, doc, payload):
+    if isinstance(payload, dict):
+        return [pair for page in payload.values() for pair in page]
+    parse = {"ai": engineering_events, "journalism": journalism_events}.get(slug, parse_document)
+    return list(parse(doc, payload))
+
+
+@lru_cache(maxsize=1)
+def parser_version():
+    # Changes in code, dependencies or a reviewed table invalidate cached rows.
+    digest = hashlib.sha256()
+    for pattern in ("portal_session_*.py", "session_parser_portal.py", "native_pdf_bridge.py",
+                    "native_parser/src/*.cpp", "native_parser/include/*.h*", "requirements*.txt",
+                    "base_parser.py", "reviewed/*.csv"):
+        for path in sorted(ROOT.glob(pattern)):
+            digest.update(path.name.encode())
+            digest.update(path.read_bytes())
+    return digest.hexdigest()
+
+
+def cached_entries(slug, doc, url, cache_dir):
+    # Always check the published bytes. A failed download must fail this job.
+    data = download_document(doc, url)
+    fingerprint = [slug, doc, parser_version(), hashlib.sha256(data).hexdigest()]
+    path = cache_dir / f"{doc}.json"
+    if path.exists():
+        try:
+            cached = json.loads(path.read_bytes())
+            if cached["fingerprint"] == fingerprint and cached["entries"]:
+                print(f"{doc} unchanged, reusing parsed rows")
+                return cached["entries"]
+        except (ValueError, TypeError, KeyError):
+            pass
+    print(f"Extracting {doc}")
+    entries = document_entries(slug, doc, decode_document(doc, data))
+    # Cache only structured rows. Never retain PDFs, raw OCR pages or meeting links.
+    encoded = json.dumps(dict(fingerprint=fingerprint, entries=entries), ensure_ascii=False)
+    if entries and not re.search(r"https?://|telemost|mts- ?link|meetup-join|vk\.(ru|com)/call", encoded, re.I):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(encoded, encoding="utf-8")
+    else:
+        path.unlink(missing_ok=True)
+    return entries
+
+
+def databases(slug, groups, read=read_document, *, cache_dir=None):
     spec = SOURCES[slug]
     known = group_index(groups, slug)
     result = defaultdict(dict)
     sources = defaultdict(set)
-    parse = {"ai": engineering_events, "journalism": journalism_events}.get(slug, parse_document)
     for doc, url in spec["documents"].items():
-        payload = read(doc, url)
-        if isinstance(payload, dict):
-            entries = (pair for page in payload.values() for pair in page)
+        if cache_dir is not None:
+            entries = cached_entries(slug, doc, url, cache_dir)
         else:
-            entries = parse(doc, payload)
+            entries = document_entries(slug, doc, read(doc, url))
+        if not entries:
+            raise ValueError(f"No session rows extracted from {doc}. Keeping previous snapshot.")
         for group, item in entries:
             record = known.get(group_key(group))
             if not record:
@@ -124,7 +179,7 @@ def databases(slug, groups, read=read_document):
             })
             row["events"].append(item)
     expected = {"exams"}
-    if slug in {"ecology", "imo", "ifmk", "ipo", "isfn", "ai"}:
+    if slug in CREDITS:
         expected.add("credits")
     if not expected.issubset(result):
         raise ValueError(f"Missing {expected.difference(result)} for {slug}")
@@ -138,12 +193,13 @@ def databases(slug, groups, read=read_document):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("institutes", nargs="*", help=", ".join(SOURCES))
+    parser.add_argument("--cache-dir", type=Path, help="Reuse parsed rows while checking every PDF digest")
     args = parser.parse_args()
     schedule = json.loads((ROOT / "schedule_combined.json").read_bytes())
     if schedule["semester"] != SEMESTER:
         raise SystemExit("Update the session source manifest and dates for the new semester first.")
     for slug in args.institutes or SOURCES:
-        for name, db in databases(slug, schedule["groups"]):
+        for name, db in databases(slug, schedule["groups"], cache_dir=args.cache_dir):
             save_session_database(db, str(ROOT / name))
 
 

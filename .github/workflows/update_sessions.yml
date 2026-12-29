@@ -2,7 +2,7 @@ name: Update Sessions (Exams & Credits)
 
 on:
   schedule:
-    # Daily at 07:00 Moscow / Kazan time (UTC+3) -> 04:00 UTC
+    # Daily at 07:00 Moscow / Kazan time (UTC+3).
     - cron: '0 4 * * *'
   workflow_dispatch:
     inputs:
@@ -18,75 +18,132 @@ on:
           - sessions_ifmib
           - sessions_itis
           - sessions_portal
+          - sessions_imm
+          - sessions_chemistry
+          - sessions_geology
+          - sessions_ecology
+          - sessions_iuef
+          - sessions_imo
+          - sessions_ifmk
+          - sessions_ipo
+          - sessions_isfn
+          - sessions_journalism
+          - sessions_design
+          - sessions_ai
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: schedule-data-update
   cancel-in-progress: false
 
 jobs:
-  update:
+  plan:
     runs-on: ubuntu-latest
-    timeout-minutes: ${{ inputs.target == 'sessions_portal' && 90 || 20 }}
-
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.select.outputs.matrix }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
         with:
-          python-version: '3.11'
-          cache: 'pip'
-          cache-dependency-path: requirements-sessions.txt
-
-      - name: Install session OCR dependencies
-        run: pip install -r requirements-sessions.txt
-
-      - name: Build native C++20 parser library
+          persist-credentials: false
+      - id: select
+        env:
+          TARGET: ${{ inputs.target || 'all' }}
         run: |
-          mkdir -p -m 700 "$RUNNER_TEMP/vpare_parser"
-          g++ -O2 -std=c++20 -shared -fPIC \
-            -Inative_parser/include \
-            native_parser/src/vpare_parser.cpp \
-            -o "$RUNNER_TEMP/vpare_parser/libvpare_parser.so"
-          chmod 700 "$RUNNER_TEMP/vpare_parser/libvpare_parser.so"
-          echo "VPARE_PARSER_LIB=$RUNNER_TEMP/vpare_parser/libvpare_parser.so" >> "$GITHUB_ENV"
+          selection=$(python3 session_jobs.py "$TARGET")
+          echo "matrix=$selection" >> "$GITHUB_OUTPUT"
 
-      - name: Run session parser (IVMIIT)
-        if: github.event_name == 'schedule' || inputs.target == 'all' || inputs.target == 'sessions_ivmiit'
-        run: python session_parser_ivmiit.py
+  parse:
+    name: Sessions / ${{ matrix.slug }}
+    needs: plan
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ matrix.portal && 90 || 20 }}
+    env:
+      SLUG: ${{ matrix.slug }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/session-setup
 
-      - name: Run session parser (Physics PDF)
-        if: github.event_name == 'schedule' || inputs.target == 'all' || inputs.target == 'sessions_physics'
-        run: python session_parser_physics.py
+      - name: Restore parsed document rows
+        if: matrix.portal
+        id: restore
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: .session-cache
+          key: session-rows-v1-${{ matrix.slug }}-latest
+          restore-keys: session-rows-v1-${{ matrix.slug }}-
 
-      - name: Run session parser (IFMiB PDF)
-        if: github.event_name == 'schedule' || inputs.target == 'all' || inputs.target == 'sessions_ifmib'
-        run: python session_parser_ifmib.py
+      - name: Refresh institute
+        if: matrix.portal
+        run: python session_parser_portal.py "$SLUG" --cache-dir .session-cache
+      - name: Run dedicated parser
+        if: ${{ !matrix.portal }}
+        run: python "session_parser_${SLUG}.py"
 
-      - name: Run session parser (ITIS PDF)
-        if: github.event_name == 'schedule' || inputs.target == 'all' || inputs.target == 'sessions_itis'
-        run: python session_parser_itis.py
+      - name: Validate session snapshots
+        run: python -m unittest discover tests -p test_schema_and_safeguards.py -k published_session_files
 
-      # Keep the large scanned-document batch out of the daily 20-minute job.
-      - name: Import portal session documents
-        if: inputs.target == 'sessions_portal'
-        run: python session_parser_portal.py
+      - name: Save changed document rows
+        if: >-
+          matrix.portal && hashFiles('.session-cache/*.json') != '' &&
+          steps.restore.outputs.cache-matched-key != format('session-rows-v1-{0}-{1}', matrix.slug, hashFiles('.session-cache/*.json'))
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: .session-cache
+          key: session-rows-v1-${{ matrix.slug }}-${{ hashFiles('.session-cache/*.json') }}
 
-      - name: Run unit tests
-        run: python -m unittest discover tests
+      - name: Upload only this institute's results
+        uses: actions/upload-artifact@v4
+        with:
+          name: session-${{ matrix.slug }}
+          path: |
+            sessions_${{ matrix.slug }}.json
+            credits_${{ matrix.slug }}.json
+          if-no-files-found: error
+          retention-days: 1
 
+  publish:
+    name: Publish successful institutes
+    needs: [plan, parse]
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/session-setup
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: session-*
+          path: ${{ runner.temp }}/sessions
+          merge-multiple: true
+      - name: Apply completed results and test the combined snapshot
+        env:
+          TARGET: ${{ inputs.target || 'all' }}
+        run: |
+          python session_jobs.py "$TARGET" --collect "$RUNNER_TEMP/sessions"
+          python -m unittest discover tests
       - name: Commit and push if changed
+        env:
+          TARGET: ${{ inputs.target || 'all' }}
         run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
           git add sessions_*.json credits_*.json
           if git diff --staged --quiet; then
             echo "No changes in session schedules."
           else
-            git commit -m "Automated sessions update (target: ${{ github.event_name == 'schedule' && 'all' || inputs.target }}) [skip ci]"
+            git commit -m "Automated sessions update (target: $TARGET) [skip ci]"
             git push
           fi

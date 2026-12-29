@@ -3,6 +3,7 @@ from pathlib import Path
 import unittest
 
 from base_parser import is_calendar_year, validate_kfu_url
+from session_jobs import PORTAL, outputs
 
 ROOT = Path(__file__).resolve().parents[1]
 VALID_LESSON_TYPES = {"lecture", "practice", "lab", "distance", "eor", "cor", "other"}
@@ -15,6 +16,7 @@ SCHEDULE_FILES = [
 ]
 SESSION_FILES = [
     "sessions_ivmiit.json",
+    *(name for slug in PORTAL for name in outputs(slug)),
 ]
 OPTIONAL_SESSION_FILES = [
     "credits_ivmiit.json",

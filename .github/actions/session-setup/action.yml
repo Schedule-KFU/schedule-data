@@ -1,0 +1,26 @@
+name: Set up session parsers
+description: Install the Python OCR stack and build the native library
+runs:
+  using: composite
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+        cache: 'pip'
+        cache-dependency-path: requirements-sessions.txt
+
+    - name: Install session OCR dependencies
+      shell: bash
+      run: pip install -r requirements-sessions.txt
+
+    - name: Build native C++20 parser library
+      shell: bash
+      run: |
+        mkdir -p -m 700 "$RUNNER_TEMP/vpare_parser"
+        g++ -O2 -std=c++20 -shared -fPIC \
+          -Inative_parser/include \
+          native_parser/src/vpare_parser.cpp \
+          -o "$RUNNER_TEMP/vpare_parser/libvpare_parser.so"
+        chmod 700 "$RUNNER_TEMP/vpare_parser/libvpare_parser.so"
+        echo "VPARE_PARSER_LIB=$RUNNER_TEMP/vpare_parser/libvpare_parser.so" >> "$GITHUB_ENV"
